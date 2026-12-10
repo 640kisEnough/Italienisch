@@ -12,6 +12,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         ".mjs": "text/javascript",
         ".css": "text/css",
         ".html": "text/html; charset=utf-8",
+        ".json": "application/json",
     }
 
 

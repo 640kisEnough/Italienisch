@@ -1,12 +1,21 @@
 const reloadStamp = new URL(import.meta.url).searchParams.get("neu");
-const islandDataUrl = new URL("./data/islands.js", import.meta.url);
-if (reloadStamp) islandDataUrl.searchParams.set("neu", reloadStamp);
-const { islands, wordNotes } = await import(islandDataUrl.href);
+const contentUrl = new URL("./data/inhalt.json", import.meta.url);
+if (reloadStamp) contentUrl.searchParams.set("neu", reloadStamp);
+const content = await fetch(contentUrl).then((response) => response.json());
+const islands = content.kapitel;
+const wordNotes = content.woerter;
+
+const icons = {
+  tavolo: '<svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="10" width="25" height="8" rx="2" fill="#d6a36b" stroke="currentColor" stroke-width="1.5"/><path d="M8 18 6 29M24 18l2 11" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>',
+  caffe: '<svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="12" ry="10" fill="#9a6145" stroke="currentColor" stroke-width="1.5"/><path d="M9 22c8-2 7-10 15-12" fill="none" stroke="#f3d8b5" stroke-width="2"/></svg>',
+  cornetto: '<svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 25C6 10 18 4 29 6c1 10-7 19-26 19Z" fill="#e6b77d" stroke="currentColor" stroke-width="1.5"/><path d="m9 22 13-12" stroke="#c96f4a" stroke-width="1.5"/></svg>',
+  conto: '<svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="8" width="21" height="17" rx="4" fill="#e6f0ea" stroke="currentColor" stroke-width="1.5"/><path d="M24 12h3a4 4 0 0 1 0 9h-3M7 5V2m6 3V1m6 4V2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>',
+};
 
 const page = document.getElementById("page");
 const dialog = document.getElementById("wordDialog");
 const live = document.getElementById("liveStatus");
-const islandId = page.dataset.island || "";
+const islandId = new URLSearchParams(location.search).get("kapitel") || "";
 const island = islandId
   ? islands.find((item) => item.id === islandId && item.ready)
   : null;
@@ -164,7 +173,7 @@ function renderHome() {
   islands.filter((item) => item.ready).forEach((item) => {
     const link = document.createElement("a");
     link.className = "lesson-card";
-    link.href = withReloadStamp(item.href);
+    link.href = withReloadStamp(`index.html?kapitel=${encodeURIComponent(item.id)}`);
     const num = document.createElement("span");
     num.className = "num";
     num.textContent = item.number;
@@ -362,7 +371,7 @@ function renderVocabulary() {
     const card = document.createElement("div");
     card.className = "vocab-card";
     const holder = document.createElement("div");
-    holder.innerHTML = entry.svg;
+    holder.innerHTML = icons[entry.icon] || "";
     const icon = holder.querySelector("svg");
     if (icon) card.append(icon);
     const italian = document.createElement("div");

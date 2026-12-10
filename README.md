@@ -2,7 +2,7 @@
 
 Kleine, statische Lernseite für Italienisch im Urlaub. Eine **Lektion** ist ein kurzer, vorbereiteter Redebeitrag zu einem konkreten Gesprächsanlass: wenige Sätze laut sprechen, aus dem Gedächtnis abrufen, danach auf Rückfragen reagieren.
 
-Die Übersicht ist `index.html`. Die erste Lektion ist **Ordinare un caffè** (Espresso und Gebäck bestellen).
+Die Übersicht ist `index.html`. Jede Lektion nutzt dieselbe Seite, aufgerufen als `index.html?kapitel=…`. Die erste Lektion ist **Ordinare un caffè** (Espresso und Gebäck bestellen).
 
 ## Lernschritte
 
@@ -16,14 +16,13 @@ Beim Üben bleiben die deutsche Übersetzung und die Aussprache sichtbar. Italie
 
 ## Neue Lektion hinzufügen
 
-Alles Inhaltliche steht in `src/data/islands.js`. Die Übersicht listet jeden Eintrag mit `ready: true`.
+Der Text steht in `src/data/inhalt.json`. Form und Verhalten stehen in `index.html`, `src/main.js` und `styles.css` und gelten für jede Lektion. Die Übersicht listet jedes Kapitel mit `ready: true`.
 
-1. Ein Objekt in `islands` anlegen: `id`, `href`, `ready: true`, Titel, Sätze (`italian`, `pronunciation`, `german`), Grammatik, Vokabeln, Kontext, Quellen.
-2. Jede vorkommende italienische Wortform in `wordNotes` eintragen: `pronunciation`, `meaning`, `grammar`, optional `note` und `source`.
-3. Eine HTML-Datei wie `ordinare-un-caffe.html` anlegen und `data-island` auf die neue `id` setzen. Styles und Skript bleiben dieselben relativen Pfade.
-4. `href` der Lektion auf diese Datei zeigen lassen.
+1. Ein Objekt in `kapitel` anlegen: `id`, `ready: true`, Titel, Sätze (`italian`, `pronunciation`, `german`), Grammatik, Vokabeln, Kontext, Quellen.
+2. Jede vorkommende italienische Wortform in `woerter` eintragen: `pronunciation`, `meaning`, `grammar`, optional `note` und `source`.
+3. Bei einer Vokabel optional `icon` setzen. Die Zeichnung dazu liegt in `src/main.js`.
 
-Keine leeren Platzhalterlektionen anlegen. Wortherkünfte nur mit belegter Quelle, hier Treccani.
+Keine leeren Platzhalter anlegen. Wortherkünfte nur mit belegter Quelle, hier Treccani. Keine eigene HTML-Datei pro Lektion.
 
 ## Lokal starten
 
