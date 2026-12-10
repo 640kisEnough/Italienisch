@@ -312,7 +312,7 @@ function phraseListenButton(phrase, index, tempo) {
   button.setAttribute("aria-pressed", "false");
   button.setAttribute("aria-label", phraseListenLabel(button, true));
   button.title = slow ? "Verlangsamt" : "Normal";
-  button.textContent = slow ? "▶ langsam" : "▶";
+  button.textContent = slow ? "🐢" : "▶";
   button.addEventListener("click", () => speakSentence(button));
   return button;
 }
