@@ -178,12 +178,32 @@
       "title": "Ordinare e pagare al ristorante",
       "eyebrow": "Italiano per il viaggio",
       "summary": "Eine Lektion zum Bestellen und Bezahlen im Restaurant",
-      "phrasesLabel": "Satz für die Bestellung",
+      "phrasesLabel": "Sätze für den Restaurantbesuch",
       "phrases": [
+        {
+          "italian": "Buonasera! Un tavolo per due, per favore.",
+          "pronunciation": "buo-na-SE-ra! un TA-vo-lo per DU-e, per fa-VO-re",
+          "german": "Guten Abend! Einen Tisch für zwei, bitte."
+        },
         {
           "italian": "Che cosa mi consiglia?",
           "pronunciation": "ke KOH-sa mi kon-SIL-ya",
           "german": "Was empfehlen Sie mir?"
+        },
+        {
+          "italian": "Vorrei la pasta al pomodoro, per favore.",
+          "pronunciation": "vor-REI la PA-sta al po-mo-DO-ro, per fa-VO-re",
+          "german": "Ich hätte gern die Pasta mit Tomatensauce, bitte."
+        },
+        {
+          "italian": "Il conto, per favore.",
+          "pronunciation": "il KON-to, per fa-VO-re",
+          "german": "Die Rechnung, bitte."
+        },
+        {
+          "italian": "Posso pagare con la carta?",
+          "pronunciation": "POS-so pa-GA-re kon la KAR-ta",
+          "german": "Kann ich mit Karte zahlen?"
         }
       ],
       "grammar": {
@@ -242,36 +262,93 @@
         ],
         "nouns": [
           {
-            "singular": "la cosa",
-            "plural": "le cose",
+            "singular": "il tavolo",
+            "plural": "i tavoli",
+            "gender": "maskulin"
+          },
+          {
+            "singular": "la pasta",
+            "plural": "le paste",
             "gender": "feminin",
-            "note": "In der Frage Che cosa heißt cosa „was“."
+            "note": "Als Gericht meist Singular."
+          },
+          {
+            "singular": "il pomodoro",
+            "plural": "i pomodori",
+            "gender": "maskulin"
+          },
+          {
+            "singular": "il conto",
+            "plural": "i conti",
+            "gender": "maskulin"
+          },
+          {
+            "singular": "la carta",
+            "plural": "le carte",
+            "gender": "feminin",
+            "note": "Hier die Zahlungskarte."
           }
         ]
       },
       "context": {
-        "before": "Mit ",
+        "before": "Die Frage ",
         "italian": "Che cosa mi consiglia?",
-        "after": " fragt man nach einem Vorschlag, bevor man bestellt."
+        "after": " kommt vor der Bestellung. Zum Zahlen folgt la carta."
       },
       "sources": [
         {
-          "label": "consigliare",
-          "href": "https://www.treccani.it/vocabolario/consigliare/"
+          "label": "tavolo",
+          "href": "https://www.treccani.it/vocabolario/tavolo/"
         },
         {
-          "label": "cosa",
-          "href": "https://www.treccani.it/vocabolario/cosa/"
+          "label": "pasta",
+          "href": "https://www.treccani.it/vocabolario/pasta/"
+        },
+        {
+          "label": "pomodoro",
+          "href": "https://www.treccani.it/vocabolario/pomodoro/"
+        },
+        {
+          "label": "conto",
+          "href": "https://www.treccani.it/vocabolario/conto/"
+        },
+        {
+          "label": "carta",
+          "href": "https://www.treccani.it/vocabolario/carta/"
+        },
+        {
+          "label": "pagare",
+          "href": "https://www.treccani.it/vocabolario/pagare/"
         }
       ],
       "footerNote": "Aussprache als deutsche Lautstütze; Betonung in GROSSBUCHSTABEN.",
       "footerSignoff": "Buon appetito!",
       "vocabulary": [
         {
-          "italian": "la cosa",
-          "pronunciation": "la KOH-sa",
-          "german": "die Sache",
-          "plural": "le cose"
+          "icon": "tavolo",
+          "italian": "il tavolo",
+          "pronunciation": "il TA-vo-lo",
+          "german": "der Tisch",
+          "plural": "i tavoli"
+        },
+        {
+          "italian": "la pasta",
+          "pronunciation": "la PA-sta",
+          "german": "die Pasta",
+          "plural": "le paste"
+        },
+        {
+          "icon": "conto",
+          "italian": "il conto",
+          "pronunciation": "il KON-to",
+          "german": "die Rechnung",
+          "plural": "i conti"
+        },
+        {
+          "italian": "la carta",
+          "pronunciation": "la KAR-ta",
+          "german": "die Karte",
+          "plural": "le carte"
         }
       ]
     }
@@ -443,13 +520,13 @@
       "pronunciation": "la",
       "meaning": "die.",
       "grammar": "Bestimmter Artikel, feminin Singular.",
-      "note": "Passt zum grammatischen Geschlecht: la cosa."
+      "note": "Passt zum grammatischen Geschlecht: la cosa, la pasta, la carta."
     },
     "le": {
       "pronunciation": "le",
       "meaning": "die.",
       "grammar": "Bestimmter Artikel, feminin Plural.",
-      "note": "le cose."
+      "note": "le cose, le paste, le carte."
     },
     "cose": {
       "pronunciation": "KOH-se",
@@ -518,6 +595,81 @@
       "meaning": "sie hätten gern.",
       "grammar": "Konditional Präsens, 3. Person Plural von volere.",
       "note": "Für eine Gruppe, über die in der dritten Person gesprochen wird."
+    },
+    "buonasera": {
+      "pronunciation": "buo-na-SE-ra",
+      "meaning": "Guten Abend.",
+      "grammar": "Grußformel, zusammengesetzt aus buon(a) („gut“) und sera („Abend“).",
+      "note": "Ab dem späten Nachmittag der übliche Gruß."
+    },
+    "pasta": {
+      "pronunciation": "PA-sta",
+      "meaning": "die Pasta.",
+      "grammar": "Substantiv, feminin. Als Gericht meist Singular. Plural le paste für verschiedene Sorten.",
+      "origin": "Pasta kommt aus spätlateinisch pasta und das aus griechisch pástē, „Mehl mit Wasser und Salz gemischt“.",
+      "source": "https://www.treccani.it/vocabolario/pasta/"
+    },
+    "paste": {
+      "pronunciation": "PA-ste",
+      "meaning": "die Pastasorten.",
+      "grammar": "Substantiv, feminin, Plural von pasta. Artikel: le.",
+      "note": "Für das Gericht auf dem Teller bleibt es bei la pasta.",
+      "origin": "Wie pasta aus spätlateinisch pasta.",
+      "source": "https://www.treccani.it/vocabolario/pasta/"
+    },
+    "al": {
+      "pronunciation": "al",
+      "meaning": "mit, in der Wendung al pomodoro.",
+      "grammar": "Verschmelzung aus a („zu, mit“) und dem Artikel il.",
+      "note": "pasta al pomodoro heißt Pasta mit Tomatensauce."
+    },
+    "pomodoro": {
+      "pronunciation": "po-mo-DO-ro",
+      "meaning": "die Tomate; in al pomodoro die Tomatensauce.",
+      "grammar": "Substantiv, maskulin, Singular. Artikel il. Plural: i pomodori.",
+      "origin": "Pomodoro ist aus pomo d’oro entstanden, „goldener Apfel“.",
+      "source": "https://www.treccani.it/vocabolario/pomodoro/"
+    },
+    "pomodori": {
+      "pronunciation": "po-mo-DO-ri",
+      "meaning": "die Tomaten.",
+      "grammar": "Substantiv, maskulin, Plural von pomodoro. Artikel: i.",
+      "origin": "Wie pomodoro aus pomo d’oro, „goldener Apfel“.",
+      "source": "https://www.treccani.it/vocabolario/pomodoro/"
+    },
+    "posso": {
+      "pronunciation": "POS-so",
+      "meaning": "ich kann.",
+      "grammar": "Indikativ Präsens, 1. Person Singular von potere.",
+      "note": "Danach steht der Infinitiv: posso pagare, ich kann zahlen."
+    },
+    "pagare": {
+      "pronunciation": "pa-GA-re",
+      "meaning": "zahlen.",
+      "grammar": "Infinitiv. Hier nach posso.",
+      "origin": "Pagare kommt von lateinisch pacare, „beruhigen“, zu pax, „Frieden“: eine Schuld begleichen hieß, den Gläubiger zu beruhigen.",
+      "source": "https://www.treccani.it/vocabolario/pagare/"
+    },
+    "con": {
+      "pronunciation": "kon",
+      "meaning": "mit.",
+      "grammar": "Präposition.",
+      "note": "con la carta = mit Karte."
+    },
+    "carta": {
+      "pronunciation": "KAR-ta",
+      "meaning": "die Karte, hier die Zahlungskarte.",
+      "grammar": "Substantiv, feminin, Singular. Artikel la. Plural: le carte.",
+      "note": "Im Restaurant ist la carta die Karte zum Zahlen, nicht die Speisekarte. Die Speisekarte heißt il menu.",
+      "origin": "Carta geht auf lateinisch charta zurück, zunächst der Papyrus zum Schreiben.",
+      "source": "https://www.treccani.it/vocabolario/carta/"
+    },
+    "carte": {
+      "pronunciation": "KAR-te",
+      "meaning": "die Karten.",
+      "grammar": "Substantiv, feminin, Plural von carta. Artikel: le.",
+      "origin": "Wie carta aus lateinisch charta.",
+      "source": "https://www.treccani.it/vocabolario/carta/"
     }
   }
 }
