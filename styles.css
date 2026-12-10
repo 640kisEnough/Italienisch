@@ -186,7 +186,7 @@ button:focus-visible {
 
 .translation { color: var(--muted); margin-top: 3px; }
 
-.translations-hidden .translation { display: none; }
+.dialog-italian-hidden .phrases .sentence { display: none; }
 
 .listen {
   width: 44px;

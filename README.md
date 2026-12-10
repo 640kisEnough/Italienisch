@@ -8,11 +8,11 @@ Die erste Insel ist **Al bar** (Espresso und Gebäck bestellen).
 
 1. Mit der konkreten Situation anfangen.
 2. Den Mini-Dialog langsam laut lesen. Die Aussprachezeile ist eine deutsche Lautstütze; GROSSBUCHSTABEN markieren die betonte Silbe.
-3. Die deutsche Übersetzung ausblenden und die italienischen Sätze aus dem Gedächtnis sagen.
+3. Den italienischen Text in den Dialogsätzen ausblenden und ihn aus der deutschen Übersetzung selbst sagen.
 4. Auf ein Wort tippen, wenn Artikel, Form oder Herkunft unklar sind.
 5. Dieselben Sätze in einem kurzen Rollenspiel noch einmal verwenden. Neue Varianten nur ergänzen, wenn das Gespräch sie braucht.
 
-Italienisch und Aussprache bleiben immer sichtbar. Die Seite speichert nichts und hat kein Konto.
+Beim Üben bleiben die deutsche Übersetzung und die Aussprache sichtbar. Italienisch in Vokabeln und Grammatik bleibt sichtbar. Die Seite speichert nichts und hat kein Konto.
 
 ## Neue Insel hinzufügen
 

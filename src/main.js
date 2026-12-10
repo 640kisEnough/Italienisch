@@ -141,25 +141,36 @@ function renderToolbar() {
   label.textContent = "Dein Mini-Dialog";
   const hint = document.createElement("div");
   hint.className = "hint";
-  hint.textContent = "Langsam laut lesen · dann aus dem Gedächtnis";
+  hint.textContent = "Deutsch lesen · den italienischen Satz selbst sagen";
   copy.append(label, hint);
   const toggle = document.createElement("button");
   toggle.className = "toggle";
-  toggle.id = "translationToggle";
+  toggle.id = "italianToggle";
   toggle.type = "button";
   toggle.setAttribute("aria-pressed", "true");
-  toggle.textContent = "Deutsche Übersetzung ausblenden";
+  toggle.setAttribute("aria-controls", "dialogPhrases");
+  toggle.textContent = "Italienisch in den Sätzen ausblenden";
   toggle.addEventListener("click", () => {
-    const hidden = !page.classList.contains("translations-hidden");
-    page.classList.toggle("translations-hidden", hidden);
+    const hidden = !page.classList.contains("dialog-italian-hidden");
+    page.classList.toggle("dialog-italian-hidden", hidden);
     const visible = !hidden;
     toggle.setAttribute("aria-pressed", String(visible));
     toggle.textContent = visible
-      ? "Deutsche Übersetzung ausblenden"
-      : "Deutsche Übersetzung einblenden";
+      ? "Italienisch in den Sätzen ausblenden"
+      : "Italienisch in den Sätzen einblenden";
+    document.querySelectorAll(".phrase .listen").forEach((button) => {
+      const number = button.dataset.sentenceNumber || "";
+      const sentence = button.dataset.speak || "";
+      button.setAttribute(
+        "aria-label",
+        visible
+          ? `Satz ${number} auf Italienisch vorlesen: ${sentence}`
+          : `Satz ${number} auf Italienisch vorlesen`,
+      );
+    });
     announce(visible
-      ? "Deutsche Übersetzungen eingeblendet."
-      : "Deutsche Übersetzungen ausgeblendet. Italienisch und Aussprache bleiben sichtbar.");
+      ? "Italienische Dialogsätze eingeblendet."
+      : "Italienische Dialogsätze ausgeblendet. Deutsch und Aussprache bleiben sichtbar.");
   });
   bar.append(copy, toggle);
   return bar;
@@ -168,6 +179,7 @@ function renderToolbar() {
 function renderPhrases() {
   const section = document.createElement("section");
   section.className = "phrases";
+  section.id = "dialogPhrases";
   section.setAttribute("aria-label", island.phrasesLabel);
   island.phrases.forEach((phrase, index) => {
     const article = document.createElement("article");
@@ -193,6 +205,7 @@ function renderPhrases() {
     listen.type = "button";
     listen.className = "listen";
     listen.dataset.speak = phrase.italian;
+    listen.dataset.sentenceNumber = String(index + 1);
     listen.setAttribute("aria-pressed", "false");
     listen.setAttribute("aria-label", `Satz ${index + 1} auf Italienisch vorlesen: ${phrase.italian}`);
     listen.title = "Vorlesen";
