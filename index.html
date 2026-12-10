@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#153c3a">
+<meta name="description" content="Al bar: eine kleine italienische Sprachinsel zum Bestellen im Café.">
+<title>Al bar — Italian Language Islands</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="shell" id="page" data-island="al-bar"></main>
+<dialog id="wordDialog" aria-labelledby="wordTitle">
+  <div class="pop-head">
+    <div>
+      <div class="section-label">Wortnotiz</div>
+      <h2 id="wordTitle" lang="it" tabindex="-1"></h2>
+    </div>
+    <button class="close" id="wordClose" type="button" aria-label="Schließen">×</button>
+  </div>
+  <div class="pop-body">
+    <dl>
+      <div id="wordPronRow"><dt>Aussprache</dt><dd id="wordPron" class="pop-pron" lang="de"></dd></div>
+      <div id="wordMeaningRow"><dt>Bedeutung</dt><dd id="wordMeaning" class="pop-meaning"></dd></div>
+      <div id="wordGrammarRow"><dt>Grammatik</dt><dd id="wordGrammar"></dd></div>
+      <div id="wordExtraRow"><dt>Hinweis</dt><dd id="wordExtra" class="pop-extra"></dd></div>
+    </dl>
+    <a class="source-link" id="wordSource" target="_blank" rel="noopener noreferrer" hidden>Wortherkunft bei Treccani</a>
+  </div>
+</dialog>
+<div class="live" id="liveStatus" aria-live="polite"></div>
+<noscript>Diese Seite braucht JavaScript für Sätze, Wortnotizen und Vorlesen. Eine Anmeldung ist nicht nötig.</noscript>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
