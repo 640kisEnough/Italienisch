@@ -45,8 +45,8 @@ Wortherkünfte von *tavolo*, *caffè*, *cornetto* und *conto* sind mit dem [Trec
 
 | | |
 |---|---|
-| Repository | https://github.com/640kisEnough/italian-language-islands |
-| Sichtbarkeit des Repository | privat |
-| Website | keine öffentliche URL |
+| Repository | https://github.com/640kisEnough/Italienisch |
+| Sichtbarkeit des Repository | öffentlich |
+| Website | https://640kisenough.github.io/Italienisch/ |
 
-Ein privates Repository macht eine GitHub-Pages-Website nicht privat. Pages kann den Seiteninhalt öffentlich ausliefern. Eine zugangsbeschränkte private Pages-Website ist für persönliche Konten nicht der vorgesehene Weg. Deshalb bleibt die Website unveröffentlicht, bis ausdrücklich feststeht, dass eine öffentliche Adresse in Ordnung ist.
+Dieses eine Repository ist öffentlich, damit GitHub Pages auf dem kostenlosen Tarif die Website ausliefern kann. Quellcode und Website sind damit im Internet lesbar. Die übrigen Repositories des Kontos bleiben privat. Eine nur für den Besitzer sichtbare Pages-Website gibt es auf einem persönlichen Konto nicht.
