@@ -815,6 +815,96 @@
         }
       ],
       "footerNote": "Aussprache als deutsche Lautstütze; Betonung in GROSSBUCHSTABEN."
+    },
+    {
+      "id": "prenotare-telefono",
+      "struktur": "dialog",
+      "ready": true,
+      "number": "09",
+      "title": "Prenotare per telefono",
+      "eyebrow": "Italiano per il viaggio",
+      "summary": "Eine Lektion zum Telefonat für ein Hotelzimmer",
+      "phrasesLabel": "Sätze für das Telefonat",
+      "phrases": [
+        {
+          "italian": "Pronto. Albergo Roma, buongiorno.",
+          "pronunciation": "PRON-to. al-BER-go RO-ma, buon-DJOR-no",
+          "german": "Hallo. Hotel Roma, guten Tag."
+        },
+        {
+          "italian": "Buongiorno. Vorrei prenotare una camera doppia.",
+          "pronunciation": "buon-DJOR-no. vor-REI pre-no-TA-re U-na KA-me-ra DOP-pya",
+          "german": "Guten Tag. Ich möchte ein Doppelzimmer reservieren."
+        },
+        {
+          "italian": "Per quante persone?",
+          "pronunciation": "per KWAN-te per-SO-ne",
+          "german": "Für wie viele Personen?"
+        },
+        {
+          "italian": "Per due persone, per tre notti.",
+          "pronunciation": "per DU-e per-SO-ne, per tre NOT-ti",
+          "german": "Für zwei Personen, für drei Nächte."
+        },
+        {
+          "italian": "Da venerdì a lunedì va bene?",
+          "pronunciation": "da ve-ner-DÌ a lu-ne-DÌ va BE-ne",
+          "german": "Von Freitag bis Montag, passt das?"
+        },
+        {
+          "italian": "Sì, perfetto. A nome Rossi.",
+          "pronunciation": "sì, per-FET-to. a NO-me ROS-si",
+          "german": "Ja, sehr gut. Auf den Namen Rossi."
+        },
+        {
+          "italian": "Bene. A venerdì. Arrivederci.",
+          "pronunciation": "BE-ne. a ve-ner-DÌ. ar-ri-ve-DER-tchi",
+          "german": "Gut. Bis Freitag. Auf Wiedersehen."
+        }
+      ],
+      "grammar": {
+        "verb": "prenotare",
+        "verbPronunciation": "pre-no-TA-re",
+        "verbGloss": "reservieren",
+        "intro": [
+          { "italian": "Vorrei prenotare" },
+          { "text": " heißt „ich möchte reservieren“. " },
+          { "italian": "Prenotare" },
+          { "text": " ist das Verb für die Buchung." }
+        ],
+        "forms": [
+          { "number": "singular", "person": "ich", "italian": "prenoto", "pronunciation": "pre-NO-to", "german": "ich reserviere" },
+          { "number": "singular", "person": "du", "italian": "prenoti", "pronunciation": "pre-NO-ti", "german": "du reservierst" },
+          { "number": "singular", "person": "er / sie / höflich Lei", "italian": "prenota", "pronunciation": "pre-NO-ta", "german": "er/sie reserviert; Sie reservieren" },
+          { "number": "plural", "person": "wir", "italian": "prenotiamo", "pronunciation": "pre-no-TYA-mo", "german": "wir reservieren" },
+          { "number": "plural", "person": "ihr", "italian": "prenotate", "pronunciation": "pre-no-TA-te", "german": "ihr reserviert" },
+          { "number": "plural", "person": "sie", "italian": "prenotano", "pronunciation": "pre-NO-ta-no", "german": "sie reservieren" }
+        ],
+        "nouns": [
+          { "singular": "la camera", "plural": "le camere", "gender": "feminin", "note": "camera doppia ist das Doppelzimmer." },
+          { "singular": "la persona", "plural": "le persone", "gender": "feminin" },
+          { "singular": "la notte", "plural": "le notti", "gender": "feminin", "note": "Hier die Übernachtung." },
+          { "singular": "il nome", "plural": "i nomi", "gender": "maskulin", "note": "Der Name für die Buchung." }
+        ]
+      },
+      "context": {
+        "before": "Am Telefon meldet sich das Hotel mit ",
+        "italian": "Pronto",
+        "after": ". Danach nennt man den Wunsch: Vorrei prenotare una camera."
+      },
+      "sources": [
+        { "label": "albergo", "href": "https://www.treccani.it/vocabolario/albergo/" },
+        { "label": "camera", "href": "https://www.treccani.it/vocabolario/camera/" },
+        { "label": "notte", "href": "https://www.treccani.it/vocabolario/notte/" }
+      ],
+      "footerNote": "Aussprache als deutsche Lautstütze; Betonung in GROSSBUCHSTABEN.",
+      "footerSignoff": "A presto!",
+      "vocabulary": [
+        { "italian": "la persona", "pronunciation": "la per-SO-na", "german": "die Person", "plural": "le persone" },
+        { "italian": "il nome", "pronunciation": "il NO-me", "german": "der Name", "plural": "i nomi" },
+        { "italian": "la camera", "pronunciation": "la KA-me-ra", "german": "das Zimmer", "plural": "le camere" },
+        { "italian": "l’albergo", "pronunciation": "l’al-BER-go", "german": "das Hotel", "plural": "gli alberghi" }
+      ]
     }
   ],
   "woerter": {
@@ -1820,6 +1910,158 @@
       "meaning": "zwanzig.",
       "grammar": "Zahlwort.",
       "origin": "Venti kommt von lateinisch viginti."
+    },
+    "pronto": {
+      "pronunciation": "PRON-to",
+      "meaning": "hallo, am Telefon.",
+      "grammar": "Anrufsformel beim Abnehmen.",
+      "origin": "Pronto kommt von lateinisch promptus, „bereit“.",
+      "note": "Am Telefon sagt man Pronto statt Buongiorno, wenn man abnimmt."
+    },
+    "albergo": {
+      "pronunciation": "al-BER-go",
+      "meaning": "das Hotel.",
+      "grammar": "Substantiv, maskulin. Artikel l’ vor Vokal. Plural: gli alberghi.",
+      "origin": "Albergo geht auf gotisch haribergo zurück, „militärische Unterkunft“.",
+      "source": "https://www.treccani.it/vocabolario/albergo/"
+    },
+    "roma": {
+      "pronunciation": "RO-ma",
+      "meaning": "Rom.",
+      "grammar": "Name der Stadt. Hier der Name des Hotels.",
+      "origin": "Roma ist der lateinische Name der Stadt."
+    },
+    "prenotare": {
+      "pronunciation": "pre-no-TA-re",
+      "meaning": "reservieren.",
+      "grammar": "Infinitiv. Regelmäßiges Verb auf -are.",
+      "origin": "Prenotare ist aus pre, „im Voraus“, und notare, „aufschreiben“, gebildet.",
+      "note": "Dieselbe Familie wie prenotazione, die Reservierung."
+    },
+    "prenoto": {
+      "pronunciation": "pre-NO-to",
+      "meaning": "ich reserviere.",
+      "grammar": "Indikativ Präsens, 1. Person Singular von prenotare.",
+      "origin": "Form von prenotare, aus pre und notare, „vorher aufschreiben“."
+    },
+    "prenoti": {
+      "pronunciation": "pre-NO-ti",
+      "meaning": "du reservierst.",
+      "grammar": "Indikativ Präsens, 2. Person Singular von prenotare.",
+      "origin": "Form von prenotare, aus pre und notare, „vorher aufschreiben“."
+    },
+    "prenota": {
+      "pronunciation": "pre-NO-ta",
+      "meaning": "er/sie reserviert; Sie reservieren.",
+      "grammar": "Indikativ Präsens, 3. Person Singular von prenotare. Dieselbe Form gilt für Lei.",
+      "origin": "Form von prenotare, aus pre und notare, „vorher aufschreiben“."
+    },
+    "prenotiamo": {
+      "pronunciation": "pre-no-TYA-mo",
+      "meaning": "wir reservieren.",
+      "grammar": "Indikativ Präsens, 1. Person Plural von prenotare.",
+      "origin": "Form von prenotare, aus pre und notare, „vorher aufschreiben“.",
+      "note": "Die Betonung wandert auf die Endung."
+    },
+    "prenotate": {
+      "pronunciation": "pre-no-TA-te",
+      "meaning": "ihr reserviert.",
+      "grammar": "Indikativ Präsens, 2. Person Plural von prenotare.",
+      "origin": "Form von prenotare, aus pre und notare, „vorher aufschreiben“."
+    },
+    "prenotano": {
+      "pronunciation": "pre-NO-ta-no",
+      "meaning": "sie reservieren.",
+      "grammar": "Indikativ Präsens, 3. Person Plural von prenotare.",
+      "origin": "Form von prenotare, aus pre und notare, „vorher aufschreiben“."
+    },
+    "quante": {
+      "pronunciation": "KWAN-te",
+      "meaning": "wie viele.",
+      "grammar": "Fragewort, feminin Plural, zu persone.",
+      "origin": "Quante kommt von lateinisch quantus, „wie viel“.",
+      "note": "qu wird kw."
+    },
+    "persona": {
+      "pronunciation": "per-SO-na",
+      "meaning": "die Person.",
+      "grammar": "Substantiv, feminin. Artikel la. Plural: le persone.",
+      "origin": "Persona kommt von lateinisch persona."
+    },
+    "persone": {
+      "pronunciation": "per-SO-ne",
+      "meaning": "die Personen.",
+      "grammar": "Substantiv, feminin, Plural von persona. Artikel: le.",
+      "origin": "Wie persona aus lateinisch persona."
+    },
+    "da": {
+      "pronunciation": "da",
+      "meaning": "von, ab.",
+      "grammar": "Präposition.",
+      "origin": "Da kommt von lateinisch de, „von“.",
+      "note": "Da venerdì a lunedì heißt von Freitag bis Montag."
+    },
+    "venerdì": {
+      "pronunciation": "ve-ner-DÌ",
+      "meaning": "Freitag.",
+      "grammar": "Wochentag, maskulin. Der Akzent bleibt: il venerdì.",
+      "origin": "Venerdì kommt von lateinisch Veneris dies, „Tag der Venus“.",
+      "note": "Der Akzent zeigt die Betonung auf der letzten Silbe."
+    },
+    "lunedì": {
+      "pronunciation": "lu-ne-DÌ",
+      "meaning": "Montag.",
+      "grammar": "Wochentag, maskulin. Der Akzent bleibt: il lunedì.",
+      "origin": "Lunedì kommt von lateinisch Lunae dies, „Tag des Mondes“.",
+      "note": "Der Akzent zeigt die Betonung auf der letzten Silbe."
+    },
+    "va": {
+      "pronunciation": "va",
+      "meaning": "passt; geht.",
+      "grammar": "Indikativ Präsens, 3. Person Singular von andare.",
+      "origin": "Va geht auf lateinisch vadit zurück, zu andare, „gehen“.",
+      "note": "Va bene? fragt, ob etwas passt."
+    },
+    "bene": {
+      "pronunciation": "BE-ne",
+      "meaning": "gut.",
+      "grammar": "Adverb.",
+      "origin": "Bene kommt von lateinisch bene, „gut“.",
+      "note": "Va bene heißt es passt. Allein ist Bene eine kurze Zustimmung."
+    },
+    "sì": {
+      "pronunciation": "sì",
+      "meaning": "ja.",
+      "grammar": "Antwortwort. Der Akzent bleibt.",
+      "origin": "Sì kommt von lateinisch sic, „so“.",
+      "note": "Der Akzent unterscheidet sì, „ja“, von si, „sich“."
+    },
+    "perfetto": {
+      "pronunciation": "per-FET-to",
+      "meaning": "perfekt; sehr gut.",
+      "grammar": "Adjektiv, hier als Zustimmung.",
+      "origin": "Perfetto kommt von lateinisch perfectus, „vollendet“.",
+      "note": "Das doppelte t hält man kurz an."
+    },
+    "nome": {
+      "pronunciation": "NO-me",
+      "meaning": "der Name.",
+      "grammar": "Substantiv, maskulin. Artikel il. Plural: i nomi.",
+      "origin": "Nome kommt von lateinisch nomen, „Name“.",
+      "note": "A nome Rossi heißt auf den Namen Rossi."
+    },
+    "nomi": {
+      "pronunciation": "NO-mi",
+      "meaning": "die Namen.",
+      "grammar": "Substantiv, maskulin, Plural von nome. Artikel: i.",
+      "origin": "Wie nome aus lateinisch nomen, „Name“."
+    },
+    "rossi": {
+      "pronunciation": "ROS-si",
+      "meaning": "Rossi.",
+      "grammar": "Familienname im Beispiel.",
+      "origin": "Rossi gehört zu rosso, „rot“, und ist ein häufiger Familienname.",
+      "note": "Das doppelte s hält man kurz an. Hier der Name für die Buchung."
     }
   }
 }
