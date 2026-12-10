@@ -609,6 +609,169 @@
         }
       ],
       "footerNote": "Aussprache als deutsche Lautstütze; Betonung in GROSSBUCHSTABEN."
+    },
+    {
+      "id": "arrivo-albergo",
+      "struktur": "dialog",
+      "ready": true,
+      "number": "06",
+      "title": "Arrivare in albergo",
+      "eyebrow": "Italiano per il viaggio",
+      "summary": "Eine Lektion zur Ankunft im Hotel",
+      "phrasesLabel": "Sätze für die Ankunft",
+      "phrases": [
+        {
+          "italian": "Buonasera. Ho una prenotazione per due.",
+          "pronunciation": "bwo-na-SE-ra. o U-na pre-no-ta-TSYO-ne per DU-e",
+          "german": "Guten Abend. Ich habe eine Reservierung für zwei."
+        },
+        {
+          "italian": "Per due notti.",
+          "pronunciation": "per DU-e NOT-ti",
+          "german": "Für zwei Nächte."
+        },
+        {
+          "italian": "La camera è doppia?",
+          "pronunciation": "la KA-me-ra è DOP-pya",
+          "german": "Ist das Zimmer ein Doppelzimmer?"
+        },
+        {
+          "italian": "A che ora è la colazione?",
+          "pronunciation": "a ke O-ra è la ko-la-TSYO-ne",
+          "german": "Um wie viel Uhr ist das Frühstück?"
+        },
+        {
+          "italian": "Dov’è l’ascensore?",
+          "pronunciation": "do-VÈ l’a-shen-SO-re",
+          "german": "Wo ist der Aufzug?"
+        },
+        {
+          "italian": "Grazie. Buonanotte.",
+          "pronunciation": "GRA-tsje. bwo-na-NOT-te",
+          "german": "Danke. Gute Nacht."
+        }
+      ],
+      "grammar": {
+        "verb": "avere",
+        "verbPronunciation": "a-VE-re",
+        "verbGloss": "haben",
+        "intro": [
+          { "italian": "Ho" },
+          { "text": " ist die erste Person von " },
+          { "italian": "avere" },
+          { "text": " und heißt hier „ich habe“. Das h spricht man nicht." }
+        ],
+        "forms": [
+          { "number": "singular", "person": "ich", "italian": "ho", "pronunciation": "o", "german": "ich habe" },
+          { "number": "singular", "person": "du", "italian": "hai", "pronunciation": "ai", "german": "du hast" },
+          { "number": "singular", "person": "er / sie / höflich Lei", "italian": "ha", "pronunciation": "a", "german": "er/sie hat; Sie haben" },
+          { "number": "plural", "person": "wir", "italian": "abbiamo", "pronunciation": "ab-BYA-mo", "german": "wir haben" },
+          { "number": "plural", "person": "ihr", "italian": "avete", "pronunciation": "a-VE-te", "german": "ihr habt" },
+          { "number": "plural", "person": "sie", "italian": "hanno", "pronunciation": "AN-no", "german": "sie haben" }
+        ],
+        "nouns": [
+          { "singular": "la camera", "plural": "le camere", "gender": "feminin" },
+          { "singular": "la notte", "plural": "le notti", "gender": "feminin", "note": "Hier die Übernachtung." },
+          { "singular": "la colazione", "plural": "le colazioni", "gender": "feminin", "note": "Im Hotel das Frühstück." },
+          { "singular": "l’ascensore", "plural": "gli ascensori", "gender": "maskulin", "note": "l’ steht vor dem Vokal." }
+        ]
+      },
+      "context": {
+        "before": "An der Rezeption sagt man ",
+        "italian": "Ho una prenotazione",
+        "after": ", wenn das Zimmer schon bestellt ist."
+      },
+      "sources": [
+        { "label": "camera", "href": "https://www.treccani.it/vocabolario/camera/" },
+        { "label": "notte", "href": "https://www.treccani.it/vocabolario/notte/" }
+      ],
+      "footerNote": "Aussprache als deutsche Lautstütze; Betonung in GROSSBUCHSTABEN.",
+      "footerSignoff": "Buon soggiorno!",
+      "vocabulary": [
+        { "italian": "la prenotazione", "pronunciation": "la pre-no-ta-TSYO-ne", "german": "die Reservierung", "plural": "le prenotazioni" },
+        { "italian": "la camera", "pronunciation": "la KA-me-ra", "german": "das Zimmer", "plural": "le camere" },
+        { "italian": "la colazione", "pronunciation": "la ko-la-TSYO-ne", "german": "das Frühstück", "plural": "le colazioni" },
+        { "italian": "l’ascensore", "pronunciation": "l’a-shen-SO-re", "german": "der Aufzug", "plural": "gli ascensori" }
+      ]
+    },
+    {
+      "id": "partenza-albergo",
+      "struktur": "dialog",
+      "ready": true,
+      "number": "07",
+      "title": "Partire dall’albergo",
+      "eyebrow": "Italiano per il viaggio",
+      "summary": "Eine Lektion zur Abreise aus dem Hotel",
+      "phrasesLabel": "Sätze für die Abreise",
+      "phrases": [
+        {
+          "italian": "Buongiorno. Partiamo oggi.",
+          "pronunciation": "buon-DJOR-no. par-TYA-mo O-dji",
+          "german": "Guten Tag. Wir reisen heute ab."
+        },
+        {
+          "italian": "Vorrei il conto, per favore.",
+          "pronunciation": "vor-REI il KON-to, per fa-VO-re",
+          "german": "Ich hätte gern die Rechnung, bitte."
+        },
+        {
+          "italian": "Posso pagare con la carta?",
+          "pronunciation": "POS-so pa-GA-re kon la KAR-ta",
+          "german": "Kann ich mit Karte zahlen?"
+        },
+        {
+          "italian": "Dov’è l’uscita?",
+          "pronunciation": "do-VÈ l’u-SHI-ta",
+          "german": "Wo ist der Ausgang?"
+        },
+        {
+          "italian": "Grazie. Arrivederci.",
+          "pronunciation": "GRA-tsje. ar-ri-ve-DER-tchi",
+          "german": "Danke. Auf Wiedersehen."
+        }
+      ],
+      "grammar": {
+        "verb": "partire",
+        "verbPronunciation": "par-TI-re",
+        "verbGloss": "abreisen",
+        "intro": [
+          { "italian": "Partiamo" },
+          { "text": " ist die wir-Form von " },
+          { "italian": "partire" },
+          { "text": " und heißt „wir reisen ab“." }
+        ],
+        "forms": [
+          { "number": "singular", "person": "ich", "italian": "parto", "pronunciation": "PAR-to", "german": "ich reise ab" },
+          { "number": "singular", "person": "du", "italian": "parti", "pronunciation": "PAR-ti", "german": "du reist ab" },
+          { "number": "singular", "person": "er / sie / höflich Lei", "italian": "parte", "pronunciation": "PAR-te", "german": "er/sie reist ab; Sie reisen ab" },
+          { "number": "plural", "person": "wir", "italian": "partiamo", "pronunciation": "par-TYA-mo", "german": "wir reisen ab" },
+          { "number": "plural", "person": "ihr", "italian": "partite", "pronunciation": "par-TI-te", "german": "ihr reist ab" },
+          { "number": "plural", "person": "sie", "italian": "partono", "pronunciation": "PAR-to-no", "german": "sie reisen ab" }
+        ],
+        "nouns": [
+          { "singular": "l’uscita", "plural": "le uscite", "gender": "feminin" },
+          { "singular": "l’albergo", "plural": "gli alberghi", "gender": "maskulin" },
+          { "singular": "il conto", "plural": "i conti", "gender": "maskulin" }
+        ]
+      },
+      "context": {
+        "before": "Mit ",
+        "italian": "Partiamo oggi",
+        "after": " meldet man die Abreise, bevor man zahlt."
+      },
+      "sources": [
+        { "label": "albergo", "href": "https://www.treccani.it/vocabolario/albergo/" },
+        { "label": "partire", "href": "https://www.treccani.it/vocabolario/partire/" },
+        { "label": "uscire", "href": "https://www.treccani.it/vocabolario/uscire/" }
+      ],
+      "footerNote": "Aussprache als deutsche Lautstütze; Betonung in GROSSBUCHSTABEN.",
+      "footerSignoff": "Buon viaggio!",
+      "vocabulary": [
+        { "italian": "l’uscita", "pronunciation": "l’u-SHI-ta", "german": "der Ausgang", "plural": "le uscite" },
+        { "italian": "l’albergo", "pronunciation": "l’al-BER-go", "german": "das Hotel", "plural": "gli alberghi" },
+        { "icon": "conto", "italian": "il conto", "pronunciation": "il KON-to", "german": "die Rechnung", "plural": "i conti" },
+        { "italian": "la carta", "pronunciation": "la KAR-ta", "german": "die Karte", "plural": "le carte" }
+      ]
     }
   ],
   "woerter": {
@@ -1153,6 +1316,235 @@
       "meaning": "die Stadt.",
       "grammar": "Substantiv, feminin. Artikel la. Der Akzent bleibt im Plural: le città.",
       "note": "ci wird tsch. Der Akzent zeigt die Betonung auf der letzten Silbe. Das doppelte t hält man an."
+    },
+    "ho": {
+      "pronunciation": "o",
+      "meaning": "ich habe.",
+      "grammar": "Indikativ Präsens, 1. Person Singular von avere.",
+      "note": "Das h ist stumm. ho klingt o."
+    },
+    "hai": {
+      "pronunciation": "ai",
+      "meaning": "du hast.",
+      "grammar": "Indikativ Präsens, 2. Person Singular von avere.",
+      "note": "Das h ist stumm."
+    },
+    "ha": {
+      "pronunciation": "a",
+      "meaning": "er/sie hat; Sie haben.",
+      "grammar": "Indikativ Präsens, 3. Person Singular von avere. Dieselbe Form gilt für Lei.",
+      "note": "Das h ist stumm."
+    },
+    "abbiamo": {
+      "pronunciation": "ab-BYA-mo",
+      "meaning": "wir haben.",
+      "grammar": "Indikativ Präsens, 1. Person Plural von avere.",
+      "note": "Die Betonung liegt auf der Mitte."
+    },
+    "avete": {
+      "pronunciation": "a-VE-te",
+      "meaning": "ihr habt.",
+      "grammar": "Indikativ Präsens, 2. Person Plural von avere.",
+      "note": "Die ihr-Form unter Vertrauten."
+    },
+    "hanno": {
+      "pronunciation": "AN-no",
+      "meaning": "sie haben.",
+      "grammar": "Indikativ Präsens, 3. Person Plural von avere.",
+      "note": "Das h ist stumm. Das doppelte n hält man kurz an."
+    },
+    "avere": {
+      "pronunciation": "a-VE-re",
+      "meaning": "haben.",
+      "grammar": "Infinitiv. Unregelmäßiges Verb.",
+      "note": "An der Rezeption: ho una prenotazione, ich habe eine Reservierung."
+    },
+    "una": {
+      "pronunciation": "U-na",
+      "meaning": "eine.",
+      "grammar": "Unbestimmter Artikel, feminin Singular.",
+      "note": "Steht vor weiblichen Nomen: una prenotazione, una camera."
+    },
+    "prenotazione": {
+      "pronunciation": "pre-no-ta-TSYO-ne",
+      "meaning": "die Reservierung.",
+      "grammar": "Substantiv, feminin. Artikel la. Plural: le prenotazioni.",
+      "note": "Damit meldet man an der Rezeption, dass das Zimmer bestellt ist."
+    },
+    "prenotazioni": {
+      "pronunciation": "pre-no-ta-TSYO-ni",
+      "meaning": "die Reservierungen.",
+      "grammar": "Substantiv, feminin, Plural von prenotazione. Artikel: le.",
+      "note": "Mehrere Buchungen."
+    },
+    "camera": {
+      "pronunciation": "KA-me-ra",
+      "meaning": "das Zimmer.",
+      "grammar": "Substantiv, feminin. Artikel la. Plural: le camere.",
+      "origin": "Camera kommt von lateinisch camera, „Gewölbe“, und das aus griechisch kamára.",
+      "source": "https://www.treccani.it/vocabolario/camera/",
+      "note": "Im Hotel das Gästezimmer."
+    },
+    "camere": {
+      "pronunciation": "KA-me-re",
+      "meaning": "die Zimmer.",
+      "grammar": "Substantiv, feminin, Plural von camera. Artikel: le.",
+      "origin": "Wie camera von lateinisch camera, „Gewölbe“.",
+      "source": "https://www.treccani.it/vocabolario/camera/"
+    },
+    "doppia": {
+      "pronunciation": "DOP-pya",
+      "meaning": "doppelt; Doppelzimmer.",
+      "grammar": "Adjektiv, feminin Singular, zu camera.",
+      "note": "Una camera doppia ist ein Zimmer für zwei. Das doppelte p hält man kurz an."
+    },
+    "notti": {
+      "pronunciation": "NOT-ti",
+      "meaning": "die Nächte.",
+      "grammar": "Substantiv, feminin, Plural von notte. Artikel: le.",
+      "note": "Per due notti heißt für zwei Nächte.",
+      "origin": "Wie notte aus lateinisch nox, noctis.",
+      "source": "https://www.treccani.it/vocabolario/notte/"
+    },
+    "a": {
+      "pronunciation": "a",
+      "meaning": "um, an.",
+      "grammar": "Präposition.",
+      "note": "In a che ora fragt a nach der Uhrzeit."
+    },
+    "ora": {
+      "pronunciation": "O-ra",
+      "meaning": "die Stunde; die Uhrzeit.",
+      "grammar": "Substantiv, feminin. Artikel l’ora.",
+      "note": "A che ora è …? heißt Um wie viel Uhr ist …?"
+    },
+    "è": {
+      "pronunciation": "è",
+      "meaning": "ist.",
+      "grammar": "Indikativ Präsens, 3. Person Singular von essere.",
+      "note": "Der Akzent unterscheidet è, „ist“, von e, „und“."
+    },
+    "colazione": {
+      "pronunciation": "ko-la-TSYO-ne",
+      "meaning": "das Frühstück.",
+      "grammar": "Substantiv, feminin. Artikel la. Plural: le colazioni.",
+      "note": "Im Hotel ist la colazione das Frühstück."
+    },
+    "colazioni": {
+      "pronunciation": "ko-la-TSYO-ni",
+      "meaning": "die Frühstücke.",
+      "grammar": "Substantiv, feminin, Plural von colazione. Artikel: le.",
+      "note": "Im Hotel bleibt es meist bei la colazione."
+    },
+    "dov'è": {
+      "pronunciation": "do-VÈ",
+      "meaning": "wo ist.",
+      "grammar": "dove, „wo“, und è, „ist“. Das e von dove fällt vor è weg.",
+      "note": "Die Frage nach dem Ort: Dov’è l’ascensore?"
+    },
+    "l'ascensore": {
+      "pronunciation": "l’a-shen-SO-re",
+      "meaning": "der Aufzug.",
+      "grammar": "l’ ist der Artikel lo vor Vokal. ascensore ist maskulin. Plural: gli ascensori.",
+      "note": "sc vor e wird sch."
+    },
+    "ascensori": {
+      "pronunciation": "a-shen-SO-ri",
+      "meaning": "die Aufzüge.",
+      "grammar": "Substantiv, maskulin, Plural von ascensore. Artikel: gli.",
+      "note": "sc vor e wird sch."
+    },
+    "buonanotte": {
+      "pronunciation": "bwo-na-NOT-te",
+      "meaning": "gute Nacht.",
+      "grammar": "Gruß am Abend, aus buona und notte.",
+      "note": "Beim Zu-Bett-Gehen. Das doppelte t hält man kurz an."
+    },
+    "oggi": {
+      "pronunciation": "O-dji",
+      "meaning": "heute.",
+      "grammar": "Adverb der Zeit.",
+      "note": "ggi wird dsch. Partiamo oggi heißt wir reisen heute ab."
+    },
+    "partire": {
+      "pronunciation": "par-TI-re",
+      "meaning": "abreisen.",
+      "grammar": "Infinitiv. Regelmäßiges Verb auf -ire.",
+      "origin": "Partire kommt von lateinisch partire, „teilen“, zu pars, „Teil“.",
+      "source": "https://www.treccani.it/vocabolario/partire/",
+      "note": "An der Rezeption die Abreise."
+    },
+    "parto": {
+      "pronunciation": "PAR-to",
+      "meaning": "ich reise ab.",
+      "grammar": "Indikativ Präsens, 1. Person Singular von partire.",
+      "note": "Die eigene Abreise."
+    },
+    "parti": {
+      "pronunciation": "PAR-ti",
+      "meaning": "du reist ab.",
+      "grammar": "Indikativ Präsens, 2. Person Singular von partire.",
+      "note": "Die du-Form."
+    },
+    "parte": {
+      "pronunciation": "PAR-te",
+      "meaning": "er/sie reist ab; Sie reisen ab.",
+      "grammar": "Indikativ Präsens, 3. Person Singular von partire. Dieselbe Form gilt für Lei.",
+      "note": "Für eine Person oder die höfliche Anrede."
+    },
+    "partiamo": {
+      "pronunciation": "par-TYA-mo",
+      "meaning": "wir reisen ab.",
+      "grammar": "Indikativ Präsens, 1. Person Plural von partire.",
+      "note": "Die zwei Gäste sagen das gemeinsam an der Rezeption."
+    },
+    "partite": {
+      "pronunciation": "par-TI-te",
+      "meaning": "ihr reist ab.",
+      "grammar": "Indikativ Präsens, 2. Person Plural von partire.",
+      "note": "Die ihr-Form unter Vertrauten."
+    },
+    "partono": {
+      "pronunciation": "PAR-to-no",
+      "meaning": "sie reisen ab.",
+      "grammar": "Indikativ Präsens, 3. Person Plural von partire.",
+      "note": "Für eine Gruppe, über die man spricht."
+    },
+    "l'uscita": {
+      "pronunciation": "l’u-SHI-ta",
+      "meaning": "der Ausgang.",
+      "grammar": "l’ ist der Artikel la vor Vokal. uscita ist feminin. Plural: le uscite.",
+      "origin": "Uscita gehört zu uscire. Uscire kommt von lateinisch exire, „hinausgehen“.",
+      "source": "https://www.treccani.it/vocabolario/uscire/",
+      "note": "sci wird sch. Das i ist hier der Vokal."
+    },
+    "uscite": {
+      "pronunciation": "u-SHI-te",
+      "meaning": "die Ausgänge.",
+      "grammar": "Substantiv, feminin, Plural von uscita. Artikel: le.",
+      "origin": "Wie uscita zu uscire, von lateinisch exire, „hinausgehen“.",
+      "source": "https://www.treccani.it/vocabolario/uscire/"
+    },
+    "l'albergo": {
+      "pronunciation": "l’al-BER-go",
+      "meaning": "das Hotel.",
+      "grammar": "l’ ist der Artikel lo vor Vokal. albergo ist maskulin. Plural: gli alberghi.",
+      "origin": "Albergo geht auf gotisch haribergo zurück, „militärische Unterkunft“.",
+      "source": "https://www.treccani.it/vocabolario/albergo/"
+    },
+    "alberghi": {
+      "pronunciation": "al-BER-gi",
+      "meaning": "die Hotels.",
+      "grammar": "Substantiv, maskulin, Plural von albergo. Artikel: gli.",
+      "origin": "Wie albergo aus gotisch haribergo, „militärische Unterkunft“.",
+      "source": "https://www.treccani.it/vocabolario/albergo/",
+      "note": "gh wird g. Das h spricht man nicht."
+    },
+    "arrivederci": {
+      "pronunciation": "ar-ri-ve-DER-tchi",
+      "meaning": "auf Wiedersehen.",
+      "grammar": "Abschiedsgruß, aus a, rivedere und ci.",
+      "note": "ci am Ende wird tschi. Man sagt es beim Weggehen."
     }
   }
 }
