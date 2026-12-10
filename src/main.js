@@ -341,30 +341,47 @@ function renderGrammar() {
   nouns.className = "noun-note";
   const nounLabel = document.createElement("strong");
   nounLabel.textContent = "Nomen";
-  const list = document.createElement("ul");
-  list.className = "noun-list";
+  const table = document.createElement("table");
+  table.className = "noun-table";
+  const head = document.createElement("thead");
+  const headRow = document.createElement("tr");
+  ["Singular", "Plural"].forEach((label) => {
+    const cell = document.createElement("th");
+    cell.scope = "col";
+    cell.textContent = label;
+    headRow.append(cell);
+  });
+  head.append(headRow);
+  const body = document.createElement("tbody");
   island.grammar.nouns.forEach((noun) => {
-    const item = document.createElement("li");
+    const row = document.createElement("tr");
+    const singularCell = document.createElement("td");
     const singular = document.createElement("span");
     singular.lang = "it";
     fillItalian(singular, noun.singular);
+    singularCell.append(singular);
+    if (noun.gender) {
+      const gender = document.createElement("span");
+      gender.className = "noun-gender";
+      gender.textContent = ` (${noun.gender})`;
+      singularCell.append(gender);
+    }
+    const pluralCell = document.createElement("td");
     const plural = document.createElement("span");
     plural.lang = "it";
     fillItalian(plural, noun.plural);
-    item.append(singular, ` (${noun.gender})`);
-    const pluralLine = document.createElement("div");
-    pluralLine.className = "noun-plural";
-    pluralLine.append("Plural: ", plural);
-    item.append(pluralLine);
+    pluralCell.append(plural);
     if (noun.note) {
       const extra = document.createElement("div");
       extra.className = "noun-extra";
       extra.textContent = noun.note;
-      item.append(extra);
+      pluralCell.append(extra);
     }
-    list.append(item);
+    row.append(singularCell, pluralCell);
+    body.append(row);
   });
-  nouns.append(nounLabel, list);
+  table.append(head, body);
+  nouns.append(nounLabel, table);
   panel.append(kicker, heading, pron, lead, forms, nouns);
   return panel;
 }

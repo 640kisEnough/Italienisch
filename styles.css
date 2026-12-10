@@ -371,15 +371,34 @@ button:focus-visible {
   color: var(--muted);
 }
 
-.noun-list { margin: 8px 0 0; padding-left: 1.1rem; }
+.noun-table {
+  width: 100%;
+  margin-top: 8px;
+  border-collapse: collapse;
+  color: var(--ink);
+}
+
+.noun-table th {
+  text-align: left;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--green);
+  font-weight: 800;
+  padding: 0 12px 6px 0;
+}
+
+.noun-table td {
+  vertical-align: baseline;
+  padding: 5px 12px 5px 0;
+}
 
 .noun-note .word { color: var(--ink); font-weight: 750; }
 
-.noun-list li { margin: 8px 0; }
+.noun-gender,
+.noun-extra { color: var(--muted); font-weight: 400; }
 
-.noun-plural { color: var(--ink); }
-
-.noun-extra { color: var(--muted); }
+.noun-extra { display: block; margin-top: 2px; }
 
 .vocab { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
