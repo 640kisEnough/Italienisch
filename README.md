@@ -1,8 +1,8 @@
 # Italian Language Islands
 
-Kleine, statische Lernseite für Italienisch im Urlaub. Eine **Sprachinsel** ist ein kurzer, vorbereiteter Redebeitrag zu einem konkreten Gesprächsanlass: wenige Sätze laut sprechen, aus dem Gedächtnis abrufen, danach auf Rückfragen reagieren.
+Kleine, statische Lernseite für Italienisch im Urlaub. Eine **Lektion** ist ein kurzer, vorbereiteter Redebeitrag zu einem konkreten Gesprächsanlass: wenige Sätze laut sprechen, aus dem Gedächtnis abrufen, danach auf Rückfragen reagieren.
 
-Die erste Insel ist **Ordinare un caffè** (Espresso und Gebäck bestellen).
+Die Übersicht ist `index.html`. Die erste Lektion ist **Ordinare un caffè** (Espresso und Gebäck bestellen).
 
 ## Lernschritte
 
@@ -14,16 +14,16 @@ Die erste Insel ist **Ordinare un caffè** (Espresso und Gebäck bestellen).
 
 Beim Üben bleiben die deutsche Übersetzung und die Aussprache sichtbar. Italienisch in Vokabeln und Grammatik bleibt sichtbar. Die Seite speichert nichts und hat kein Konto.
 
-## Neue Insel hinzufügen
+## Neue Lektion hinzufügen
 
-Alles Inhaltliche steht in `src/data/islands.js`.
+Alles Inhaltliche steht in `src/data/islands.js`. Die Übersicht listet jeden Eintrag mit `ready: true`.
 
 1. Ein Objekt in `islands` anlegen: `id`, `href`, `ready: true`, Titel, Sätze (`italian`, `pronunciation`, `german`), Grammatik, Vokabeln, Kontext, Quellen.
 2. Jede vorkommende italienische Wortform in `wordNotes` eintragen: `pronunciation`, `meaning`, `grammar`, optional `note` und `source`.
-3. Eine HTML-Datei wie `index.html` anlegen und `data-island` auf die neue `id` setzen. Styles und Skript bleiben dieselben relativen Pfade.
-4. `href` der Insel auf diese Datei zeigen lassen. Nur Einträge mit `ready: true` erscheinen in der Navigation.
+3. Eine HTML-Datei wie `ordinare-un-caffe.html` anlegen und `data-island` auf die neue `id` setzen. Styles und Skript bleiben dieselben relativen Pfade.
+4. `href` der Lektion auf diese Datei zeigen lassen.
 
-Keine leeren Platzhalterinseln anlegen. Wortherkünfte nur mit belegter Quelle, hier Treccani.
+Keine leeren Platzhalterlektionen anlegen. Wortherkünfte nur mit belegter Quelle, hier Treccani.
 
 ## Lokal starten
 

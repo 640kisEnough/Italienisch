@@ -1,7 +1,7 @@
 /**
- * Sprachinseln.
- * Neue Insel: Objekt mit ready: true und href ergänzen, dann eine HTML-Seite
- * mit passendem data-island anlegen. Ohne ready bleibt sie unsichtbar.
+ * Lektionen.
+ * Neue Lektion: Objekt mit ready: true und href ergänzen, dann eine HTML-Seite
+ * mit passendem data-island anlegen. Ohne ready bleibt sie auf der Übersicht unsichtbar.
  */
 const TRECCANI = {
   tavolo: "https://www.treccani.it/vocabolario/tavolo/",
@@ -20,12 +20,12 @@ const icons = {
 export const islands = [
   {
     id: "al-bar",
-    href: "index.html",
+    href: "ordinare-un-caffe.html",
     ready: true,
     number: "01",
     title: "Ordinare un caffè",
     eyebrow: "Italiano per il viaggio",
-    summary: "Eine Sprachinsel zum Bestellen von Espresso und Gebäck",
+    summary: "Eine Lektion zum Bestellen von Espresso und Gebäck",
     phrasesLabel: "Sätze für den Cafébesuch",
     phrases: [
       {

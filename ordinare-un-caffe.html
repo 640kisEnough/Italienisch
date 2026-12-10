@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#153c3a">
+<meta name="description" content="Ordinare un caffè: eine Lektion zum Bestellen im Café.">
+<title>Ordinare un caffè — Italian Language Islands</title>
+<script>
+(function () {
+  var stamp = new URLSearchParams(location.search).get("neu");
+  var suffix = stamp ? "?neu=" + encodeURIComponent(stamp) : "";
+  var style = document.createElement("link");
+  style.rel = "stylesheet";
+  style.href = "styles.css" + suffix;
+  document.head.appendChild(style);
+  document.documentElement.dataset.reloadSuffix = suffix;
+})();
+</script>
+</head>
+<body>
+<main class="shell" id="page" data-island="al-bar"></main>
+<dialog id="wordDialog" aria-labelledby="wordTitle">
+  <div class="pop-head">
+    <div>
+      <div class="section-label">Wortnotiz</div>
+      <h2 id="wordTitle" lang="it" tabindex="-1"></h2>
+    </div>
+    <button class="close" id="wordClose" type="button" aria-label="Schließen">×</button>
+  </div>
+  <div class="pop-body">
+    <dl>
+      <div id="wordPronRow"><dt>Aussprache</dt><dd id="wordPron" class="pop-pron" lang="de"></dd></div>
+      <div id="wordMeaningRow"><dt>Bedeutung</dt><dd id="wordMeaning" class="pop-meaning"></dd></div>
+      <div id="wordGrammarRow"><dt>Grammatik</dt><dd id="wordGrammar"></dd></div>
+      <div id="wordExtraRow"><dt>Hinweis</dt><dd id="wordExtra" class="pop-extra"></dd></div>
+    </dl>
+    <button class="source-link" id="wordOriginButton" type="button" aria-expanded="false" aria-controls="wordOrigin" hidden>Wortherkunft bei Treccani</button>
+    <div id="wordOrigin" class="origin" hidden>
+      <p id="wordOriginText"></p>
+      <a id="wordSource" target="_blank" rel="noopener noreferrer" hidden>Eintrag bei Treccani</a>
+    </div>
+  </div>
+</dialog>
+<dialog id="quizDialog" aria-labelledby="quizPrompt">
+  <div class="pop-head">
+    <div>
+      <div class="section-label" id="quizKind"></div>
+      <p class="quiz-progress" id="quizProgress"></p>
+      <h2 id="quizPrompt" lang="de" tabindex="-1"></h2>
+    </div>
+    <button class="close" id="quizClose" type="button" aria-label="Schließen">×</button>
+  </div>
+  <div class="pop-body">
+    <div id="quizAnswer" hidden>
+      <p class="quiz-italian" id="quizItalian" lang="it"></p>
+      <p class="quiz-pron" id="quizPron"></p>
+    </div>
+    <div class="quiz-actions">
+      <button class="quiz-reveal" id="quizReveal" type="button">Italienisch zeigen</button>
+      <button class="quiz-next" id="quizNext" type="button">Weiter</button>
+    </div>
+  </div>
+</dialog>
+<div class="live" id="liveStatus" aria-live="polite"></div>
+<noscript>Diese Seite braucht JavaScript für Sätze, Wortnotizen und Vorlesen. Eine Anmeldung ist nicht nötig.</noscript>
+<script>
+(function () {
+  var module = document.createElement("script");
+  module.type = "module";
+  module.src = "src/main.js" + (document.documentElement.dataset.reloadSuffix || "");
+  document.body.appendChild(module);
+})();
+</script>
+</body>
+</html>

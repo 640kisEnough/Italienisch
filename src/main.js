@@ -6,7 +6,18 @@ const { islands, wordNotes } = await import(islandDataUrl.href);
 const page = document.getElementById("page");
 const dialog = document.getElementById("wordDialog");
 const live = document.getElementById("liveStatus");
-const island = islands.find((item) => item.id === page.dataset.island && item.ready);
+const islandId = page.dataset.island || "";
+const island = islandId
+  ? islands.find((item) => item.id === islandId && item.ready)
+  : null;
+
+function withReloadStamp(href) {
+  const stamp = new URLSearchParams(location.search).get("neu");
+  if (!stamp) return href;
+  const url = new URL(href, location.href);
+  url.searchParams.set("neu", stamp);
+  return `${url.pathname}${url.search}`;
+}
 
 let noteOpener = null;
 let speakGeneration = 0;
@@ -128,25 +139,59 @@ function renderHero() {
   return hero;
 }
 
-function renderNav() {
-  const nav = document.createElement("nav");
-  nav.className = "island-nav";
-  nav.setAttribute("aria-label", "Sprachinseln");
-  const label = document.createElement("span");
-  label.className = "section-label";
-  label.textContent = "Sprachinseln";
-  const links = document.createElement("div");
-  links.className = "island-links";
+function renderHome() {
+  document.title = "Lektionen — Italian Language Islands";
+  const hero = document.createElement("header");
+  hero.className = "hero";
+  const site = document.createElement("p");
+  site.className = "site-name";
+  site.textContent = "Italian Language Islands";
+  const eyebrow = document.createElement("div");
+  eyebrow.className = "eyebrow";
+  eyebrow.textContent = "Italiano per il viaggio";
+  const heading = document.createElement("h1");
+  heading.lang = "de";
+  heading.textContent = "Lektionen";
+  const summary = document.createElement("p");
+  summary.textContent = "Wähle eine Lektion und übe die Sätze.";
+  const sun = document.createElement("div");
+  sun.className = "sun";
+  sun.setAttribute("aria-hidden", "true");
+  hero.append(site, eyebrow, heading, summary, sun);
+  const list = document.createElement("section");
+  list.className = "lesson-list";
+  list.setAttribute("aria-label", "Lektionen");
   islands.filter((item) => item.ready).forEach((item) => {
     const link = document.createElement("a");
-    link.href = item.href;
-    link.lang = "it";
-    link.textContent = item.title;
-    if (item.id === island.id) link.setAttribute("aria-current", "page");
-    links.append(link);
+    link.className = "lesson-card";
+    link.href = withReloadStamp(item.href);
+    const num = document.createElement("span");
+    num.className = "num";
+    num.textContent = item.number;
+    const text = document.createElement("span");
+    text.className = "lesson-text";
+    const title = document.createElement("span");
+    title.className = "it";
+    title.lang = "it";
+    title.textContent = item.title;
+    const gloss = document.createElement("span");
+    gloss.className = "lesson-summary";
+    gloss.textContent = item.summary;
+    text.append(title, gloss);
+    link.append(num, text);
+    list.append(link);
   });
-  nav.append(label, links);
-  return nav;
+  page.replaceChildren(hero, list);
+}
+
+function mountBackButton() {
+  if (!island) return;
+  const link = document.createElement("a");
+  link.className = "back";
+  link.href = withReloadStamp("index.html");
+  link.textContent = "Zurück";
+  link.setAttribute("aria-label", "Zurück zu den Lektionen");
+  document.body.append(link);
 }
 
 function renderToolbar() {
@@ -540,7 +585,9 @@ function bindQuiz() {
 }
 
 function bindDialog() {
-  document.getElementById("wordOriginButton").addEventListener("click", () => {
+  const originButton = document.getElementById("wordOriginButton");
+  if (!originButton || !dialog) return;
+  originButton.addEventListener("click", () => {
     const panel = document.getElementById("wordOrigin");
     const open = panel.hidden;
     panel.hidden = !open;
@@ -564,11 +611,15 @@ function bindDialog() {
 
 function renderMissing() {
   const message = document.createElement("p");
-  message.textContent = "Diese Sprachinsel ist noch nicht angelegt.";
+  message.textContent = "Diese Lektion ist noch nicht angelegt.";
   page.replaceChildren(message);
 }
 
 function render() {
+  if (!islandId) {
+    renderHome();
+    return;
+  }
   if (!island) {
     renderMissing();
     return;
@@ -578,7 +629,6 @@ function render() {
   lower.append(renderGrammar(), renderVocabulary());
   page.replaceChildren(
     renderHero(),
-    renderNav(),
     renderToolbar(),
     renderPhrases(),
     lower,
@@ -590,6 +640,7 @@ function render() {
 
 if ("speechSynthesis" in window) speechSynthesis.getVoices();
 mountReloadButton();
+mountBackButton();
 mountQuizButton();
 bindDialog();
 bindQuiz();
