@@ -375,7 +375,11 @@ button:focus-visible {
 
 .noun-note .word { color: var(--ink); font-weight: 750; }
 
-.noun-list li { margin: 4px 0; }
+.noun-list li { margin: 8px 0; }
+
+.noun-plural { color: var(--ink); }
+
+.noun-extra { color: var(--muted); }
 
 .vocab { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 

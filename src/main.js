@@ -351,8 +351,17 @@ function renderGrammar() {
     const plural = document.createElement("span");
     plural.lang = "it";
     fillItalian(plural, noun.plural);
-    item.append(singular, ` (${noun.gender}) → `, plural);
-    if (noun.note) item.append(` — ${noun.note}`);
+    item.append(singular, ` (${noun.gender})`);
+    const pluralLine = document.createElement("div");
+    pluralLine.className = "noun-plural";
+    pluralLine.append("Plural: ", plural);
+    item.append(pluralLine);
+    if (noun.note) {
+      const extra = document.createElement("div");
+      extra.className = "noun-extra";
+      extra.textContent = noun.note;
+      item.append(extra);
+    }
     list.append(item);
   });
   nouns.append(nounLabel, list);
