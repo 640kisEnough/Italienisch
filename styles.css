@@ -426,6 +426,7 @@ button:focus-visible {
 
 .grok-key input { max-width: 360px; }
 
+.grok-account,
 .grok-key button,
 .grok-send,
 .grok-clear {
@@ -440,7 +441,14 @@ button:focus-visible {
 .grok-key button,
 .grok-send { background: var(--terracotta); color: white; }
 
-.grok-clear { background: var(--mint); color: var(--deep); }
+.grok-account,
+.grok-clear {
+  display: inline-flex;
+  align-items: center;
+  background: var(--mint);
+  color: var(--deep);
+  text-decoration: none;
+}
 
 .grok-send:disabled,
 .grok-compose textarea:disabled { opacity: 0.55; cursor: default; }

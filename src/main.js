@@ -753,15 +753,13 @@ function renderGrok() {
   heading.textContent = "Üben mit Grok";
   const hint = document.createElement("p");
   hint.className = "hint";
-  hint.append(
-    "Grok kennt dieses Kapitel und korrigiert dich. Der Schlüssel bleibt in diesem Browser. ",
-  );
+  hint.textContent = "Grok kennt dieses Kapitel und korrigiert dich. Der Schlüssel bleibt in diesem Browser.";
   const account = document.createElement("a");
-  account.href = "https://console.x.ai/";
+  account.className = "grok-account";
+  account.href = "https://console.x.ai/team/default/api-keys";
   account.target = "_blank";
   account.rel = "noopener noreferrer";
-  account.textContent = "Schlüssel im xAI-Konto anlegen";
-  hint.append(account, ".");
+  account.textContent = "Schlüssel anlegen";
   const keyForm = document.createElement("form");
   keyForm.className = "grok-key";
   const keyField = document.createElement("input");
@@ -860,7 +858,7 @@ function renderGrok() {
     grokHistory.splice(0, grokHistory.length);
     log.replaceChildren();
   });
-  keyForm.append(keyField, keyButton);
+  keyForm.append(account, keyField, keyButton);
   box.append(heading, hint, keyForm, keyStatus, log, compose);
   refreshKey();
   return box;
