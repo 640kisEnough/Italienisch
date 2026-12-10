@@ -437,6 +437,153 @@
         }
       ],
       "footerNote": "Aussprache als deutsche Lautstütze; Betonung in GROSSBUCHSTABEN."
+    },
+    {
+      "id": "aussprache-c-g",
+      "struktur": "aussprache",
+      "ready": true,
+      "number": "04",
+      "title": "C, G und SC",
+      "titleLang": "de",
+      "eyebrow": "Italiano per il viaggio",
+      "summary": "Die wichtigste Regel: c, g und sc vor e und i",
+      "lead": "Vor e und i klingen c, g und sc weich. Vor a, o und u bleiben sie hart. Ein h dazwischen macht c und g wieder hart. Das h selbst spricht man nicht.",
+      "groups": [
+        {
+          "label": "C",
+          "rules": [
+            {
+              "pattern": "ce, ci",
+              "sound": "tsch",
+              "example": "ciao",
+              "pronunciation": "tschau",
+              "german": "hallo, tschüss",
+              "note": "Das i zeigt den Laut tsch. In ciao spricht man es nicht als extra i."
+            },
+            {
+              "pattern": "ca, co, cu",
+              "sound": "k",
+              "example": "caffè",
+              "pronunciation": "kaf-FE",
+              "german": "der Kaffee"
+            },
+            {
+              "pattern": "che, chi",
+              "sound": "k",
+              "example": "che",
+              "pronunciation": "ke",
+              "german": "was",
+              "note": "Das h hält das c hart und wird nicht gesprochen."
+            }
+          ]
+        },
+        {
+          "label": "G",
+          "rules": [
+            {
+              "pattern": "ge, gi",
+              "sound": "dsch",
+              "example": "gelato",
+              "pronunciation": "dsche-LA-to",
+              "german": "das Eis"
+            },
+            {
+              "pattern": "ga, go, gu",
+              "sound": "g",
+              "example": "grazie",
+              "pronunciation": "GRA-tsje",
+              "german": "danke"
+            },
+            {
+              "pattern": "ghe, ghi",
+              "sound": "g",
+              "example": "spaghetti",
+              "pronunciation": "spa-GET-ti",
+              "german": "die Spaghetti",
+              "note": "Das h hält das g hart. Das doppelte t hält man kurz an."
+            }
+          ]
+        },
+        {
+          "label": "SC",
+          "rules": [
+            {
+              "pattern": "sce, sci",
+              "sound": "sch",
+              "example": "pesce",
+              "pronunciation": "PE-she",
+              "german": "der Fisch",
+              "note": "Das i zeigt den Laut sch. In pesce hört man kein extra i."
+            },
+            {
+              "pattern": "sca, sco, scu",
+              "sound": "sk",
+              "example": "scuola",
+              "pronunciation": "SKUO-la",
+              "german": "die Schule"
+            }
+          ]
+        }
+      ],
+      "footerNote": "Aussprache als deutsche Lautstütze; Betonung in GROSSBUCHSTABEN."
+    },
+    {
+      "id": "aussprache-gn-gli",
+      "struktur": "aussprache",
+      "ready": true,
+      "number": "05",
+      "title": "Gn, Gli und Doppelbuchstaben",
+      "titleLang": "de",
+      "eyebrow": "Italiano per il viaggio",
+      "summary": "Die nächsten Regeln: gn, gli, doppelte Buchstaben und der Akzent",
+      "lead": "gn und gli sind jeweils ein eigener Laut. Ein doppelter Buchstabe wird länger gehalten. Ein Akzent am Wortende zeigt die Betonung.",
+      "groups": [
+        {
+          "label": "Ein Laut",
+          "rules": [
+            {
+              "pattern": "gn",
+              "sound": "nj",
+              "example": "buongiorno",
+              "pronunciation": "buon-DJOR-no",
+              "german": "guten Tag",
+              "note": "g und n spricht man nicht getrennt. Der Laut liegt bei nj."
+            },
+            {
+              "pattern": "gli",
+              "sound": "lj",
+              "example": "famiglia",
+              "pronunciation": "fa-MI-lja",
+              "german": "die Familie",
+              "note": "Das g spricht man nicht extra. gli klingt wie lj in Familie."
+            }
+          ]
+        },
+        {
+          "label": "Länge und Betonung",
+          "rules": [
+            {
+              "pattern": "doppelter Buchstabe",
+              "patternLang": "de",
+              "sound": "länger halten",
+              "example": "palla",
+              "pronunciation": "PAL-la",
+              "german": "der Ball",
+              "note": "pala mit einem l ist die Schaufel. palla mit ll ist der Ball."
+            },
+            {
+              "pattern": "Akzent am Ende",
+              "patternLang": "de",
+              "sound": "letzte Silbe",
+              "example": "perché",
+              "pronunciation": "per-KE",
+              "german": "weil, warum",
+              "note": "Der Akzent markiert die betonte Silbe. Ebenso caffè und città."
+            }
+          ]
+        }
+      ],
+      "footerNote": "Aussprache als deutsche Lautstütze; Betonung in GROSSBUCHSTABEN."
     }
   ],
   "woerter": {
@@ -813,6 +960,54 @@
       "meaning": "sie.",
       "grammar": "Subjektpronomen, 3. Person Plural.",
       "note": "Für mehrere Personen, über die man spricht."
+    },
+    "ciao": {
+      "pronunciation": "tschau",
+      "meaning": "hallo; tschüss.",
+      "grammar": "Gruß, beim Kommen und beim Gehen.",
+      "note": "ci wird tsch. Das i wird nicht als extra Silbe gesprochen."
+    },
+    "gelato": {
+      "pronunciation": "dsche-LA-to",
+      "meaning": "das Eis.",
+      "grammar": "Substantiv, maskulin. Artikel il.",
+      "note": "ge wird dsch."
+    },
+    "grazie": {
+      "pronunciation": "GRA-tsje",
+      "meaning": "danke.",
+      "grammar": "Höfliche Formel, meist unverändert.",
+      "note": "Das z klingt ts."
+    },
+    "spaghetti": {
+      "pronunciation": "spa-GET-ti",
+      "meaning": "die Spaghetti.",
+      "grammar": "Substantiv, maskulin, Plural. Das Wort steht im Plural.",
+      "note": "gh wird g. Das doppelte t hält man kurz an."
+    },
+    "scuola": {
+      "pronunciation": "SKUO-la",
+      "meaning": "die Schule.",
+      "grammar": "Substantiv, feminin. Artikel la.",
+      "note": "scu wird sku."
+    },
+    "famiglia": {
+      "pronunciation": "fa-MI-lja",
+      "meaning": "die Familie.",
+      "grammar": "Substantiv, feminin. Artikel la.",
+      "note": "gli wird lj. Das g spricht man nicht extra."
+    },
+    "palla": {
+      "pronunciation": "PAL-la",
+      "meaning": "der Ball.",
+      "grammar": "Substantiv, feminin. Artikel la.",
+      "note": "Das doppelte l hält man länger. pala mit einem l ist die Schaufel."
+    },
+    "perché": {
+      "pronunciation": "per-KE",
+      "meaning": "weil; warum.",
+      "grammar": "Konjunktion und Fragewort.",
+      "note": "Der Akzent liegt auf der letzten Silbe und zeigt die Betonung."
     }
   }
 }

@@ -136,7 +136,7 @@ function renderHero() {
   eyebrow.className = "eyebrow";
   eyebrow.textContent = `${island.eyebrow} · ${island.number}`;
   const heading = document.createElement("h1");
-  heading.lang = "it";
+  heading.lang = island.titleLang || "it";
   heading.textContent = island.title;
   const summary = document.createElement("p");
   summary.textContent = island.summary;
@@ -151,6 +151,7 @@ function renderHero() {
 const strukturNamen = {
   dialog: "Dialog",
   pronomen: "Pronomen",
+  aussprache: "Aussprache",
 };
 
 function strukturName(struktur) {
@@ -193,7 +194,7 @@ function renderHome() {
     kind.textContent = strukturName(item.struktur);
     const title = document.createElement("span");
     title.className = "it";
-    title.lang = "it";
+    title.lang = item.titleLang || "it";
     title.textContent = item.title;
     const gloss = document.createElement("span");
     gloss.className = "lesson-summary";
@@ -1078,6 +1079,66 @@ function renderPronounLesson() {
   page.replaceChildren(...parts);
 }
 
+function renderSoundLesson() {
+  const lead = document.createElement("p");
+  lead.className = "pronoun-lead";
+  lead.textContent = island.lead || "";
+  const groups = document.createElement("div");
+  groups.className = "sound-groups";
+  (island.groups || []).forEach((group) => {
+    const section = document.createElement("section");
+    section.className = "sound-group";
+    const label = document.createElement("h2");
+    label.className = "section-label";
+    label.textContent = group.label;
+    section.append(label);
+    (group.rules || []).forEach((rule) => {
+      const row = document.createElement("article");
+      row.className = "sound-row";
+      const pattern = document.createElement("div");
+      pattern.className = "sound-pattern";
+      pattern.lang = rule.patternLang || "it";
+      pattern.textContent = rule.pattern;
+      const sound = document.createElement("div");
+      sound.className = "sound-value";
+      sound.textContent = rule.sound;
+      const example = document.createElement("div");
+      example.className = "sound-example";
+      const italian = document.createElement("div");
+      italian.className = "it";
+      italian.lang = "it";
+      fillItalian(italian, rule.example);
+      const pronunciation = document.createElement("div");
+      pronunciation.className = "pron";
+      pronunciation.textContent = rule.pronunciation;
+      const german = document.createElement("div");
+      german.className = "translation";
+      german.textContent = rule.german;
+      example.append(italian, pronunciation, german);
+      if (rule.note) {
+        const note = document.createElement("p");
+        note.className = "pronoun-note";
+        note.textContent = rule.note;
+        example.append(note);
+      }
+      const listen = document.createElement("button");
+      listen.type = "button";
+      listen.className = "listen";
+      listen.dataset.speak = rule.example;
+      listen.textContent = "▶";
+      listen.setAttribute("aria-pressed", "false");
+      listen.setAttribute("aria-label", `${rule.example} auf Italienisch vorlesen`);
+      listen.addEventListener("click", () => speakSentence(listen));
+      row.append(pattern, sound, example, listen);
+      section.append(row);
+    });
+    groups.append(section);
+  });
+  const parts = [renderHero(), lead, groups];
+  if (island.footerNote || island.footerSignoff) parts.push(renderFooter());
+  page.replaceChildren(...parts);
+}
+
 function renderDialogLesson() {
   const lower = document.createElement("section");
   lower.className = "lower";
@@ -1115,6 +1176,10 @@ function render() {
   }
   if (island.struktur === "pronomen") {
     renderPronounLesson();
+    return;
+  }
+  if (island.struktur === "aussprache") {
+    renderSoundLesson();
     return;
   }
   renderUnsupported();
