@@ -426,6 +426,119 @@ function speakSentence(button) {
   speechSynthesis.speak(utterance);
 }
 
+function shuffle(list) {
+  const copy = list.slice();
+  for (let index = copy.length - 1; index > 0; index -= 1) {
+    const swap = Math.floor(Math.random() * (index + 1));
+    const item = copy[index];
+    copy[index] = copy[swap];
+    copy[swap] = item;
+  }
+  return copy;
+}
+
+function lessonQuestions() {
+  const questions = island.phrases.map((phrase) => ({
+    kind: "Satz",
+    german: phrase.german,
+    italian: phrase.italian,
+    pronunciation: phrase.pronunciation,
+  }));
+  island.vocabulary.forEach((entry) => {
+    questions.push({
+      kind: "Vokabel",
+      german: entry.german,
+      italian: entry.italian,
+      pronunciation: entry.pronunciation,
+    });
+  });
+  island.grammar.forms.forEach((form) => {
+    questions.push({
+      kind: "Form",
+      german: `${form.person}: ${form.german}`,
+      italian: form.italian,
+      pronunciation: form.pronunciation,
+    });
+  });
+  return shuffle(questions);
+}
+
+let quizCards = [];
+let quizIndex = 0;
+let quizOpener = null;
+const quizDialog = document.getElementById("quizDialog");
+
+function showQuizCard() {
+  const card = quizCards[quizIndex];
+  document.getElementById("quizKind").textContent = card.kind;
+  document.getElementById("quizProgress").textContent = `${quizIndex + 1} von ${quizCards.length}`;
+  document.getElementById("quizPrompt").textContent = card.german;
+  document.getElementById("quizItalian").textContent = card.italian;
+  document.getElementById("quizPron").textContent = card.pronunciation;
+  document.getElementById("quizAnswer").hidden = true;
+  const reveal = document.getElementById("quizReveal");
+  reveal.disabled = false;
+  document.getElementById("quizPrompt").focus();
+}
+
+function openQuiz(opener) {
+  quizCards = lessonQuestions();
+  quizIndex = 0;
+  quizOpener = opener;
+  if (!quizDialog.open) quizDialog.showModal();
+  showQuizCard();
+}
+
+function revealQuizAnswer() {
+  const card = quizCards[quizIndex];
+  document.getElementById("quizAnswer").hidden = false;
+  document.getElementById("quizReveal").disabled = true;
+  announce(`Italienisch: ${card.italian}`);
+}
+
+function nextQuizCard() {
+  const wrapped = quizIndex + 1 >= quizCards.length;
+  if (wrapped) {
+    quizCards = lessonQuestions();
+    quizIndex = 0;
+    announce("Neue Runde. Die Fragen sind neu gemischt.");
+  } else {
+    quizIndex += 1;
+  }
+  showQuizCard();
+}
+
+function mountQuizButton() {
+  if (!island || !quizDialog) return;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "quiz-open";
+  button.textContent = "Quiz";
+  button.setAttribute("aria-label", "Quiz zur Lektion");
+  button.addEventListener("click", () => openQuiz(button));
+  document.body.append(button);
+}
+
+function bindQuiz() {
+  if (!quizDialog) return;
+  document.getElementById("quizReveal").addEventListener("click", revealQuizAnswer);
+  document.getElementById("quizNext").addEventListener("click", nextQuizCard);
+  document.getElementById("quizClose").addEventListener("click", () => quizDialog.close());
+  quizDialog.addEventListener("click", (event) => {
+    if (event.target !== quizDialog) return;
+    const rect = quizDialog.getBoundingClientRect();
+    const inside = event.clientX >= rect.left && event.clientX <= rect.right
+      && event.clientY >= rect.top && event.clientY <= rect.bottom;
+    if (!inside) quizDialog.close();
+  });
+  quizDialog.addEventListener("close", () => {
+    const opener = quizOpener;
+    quizOpener = null;
+    if (!opener || !document.contains(opener)) return;
+    window.setTimeout(() => opener.focus(), 0);
+  });
+}
+
 function bindDialog() {
   document.getElementById("wordOriginButton").addEventListener("click", () => {
     const panel = document.getElementById("wordOrigin");
@@ -477,5 +590,7 @@ function render() {
 
 if ("speechSynthesis" in window) speechSynthesis.getVoices();
 mountReloadButton();
+mountQuizButton();
 bindDialog();
+bindQuiz();
 render();

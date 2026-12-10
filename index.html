@@ -42,6 +42,26 @@
     </div>
   </div>
 </dialog>
+<dialog id="quizDialog" aria-labelledby="quizPrompt">
+  <div class="pop-head">
+    <div>
+      <div class="section-label" id="quizKind"></div>
+      <p class="quiz-progress" id="quizProgress"></p>
+      <h2 id="quizPrompt" lang="de" tabindex="-1"></h2>
+    </div>
+    <button class="close" id="quizClose" type="button" aria-label="Schließen">×</button>
+  </div>
+  <div class="pop-body">
+    <div id="quizAnswer" hidden>
+      <p class="quiz-italian" id="quizItalian" lang="it"></p>
+      <p class="quiz-pron" id="quizPron"></p>
+    </div>
+    <div class="quiz-actions">
+      <button class="quiz-reveal" id="quizReveal" type="button">Italienisch zeigen</button>
+      <button class="quiz-next" id="quizNext" type="button">Weiter</button>
+    </div>
+  </div>
+</dialog>
 <div class="live" id="liveStatus" aria-live="polite"></div>
 <noscript>Diese Seite braucht JavaScript für Sätze, Wortnotizen und Vorlesen. Eine Anmeldung ist nicht nötig.</noscript>
 <script>
