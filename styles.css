@@ -341,44 +341,24 @@ button:focus-visible {
 
 .subtle { font-size: 0.88rem; color: var(--muted); margin: 0 0 14px; }
 
-.forms {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-}
-
-.form {
-  padding: 8px;
-  border-radius: 8px;
-  background: #ffffffa8;
-  font-size: 0.88rem;
-  min-width: 0;
-}
-
-.form .who { color: var(--muted); font-size: 0.78rem; }
-
-.form .it { font-size: 1rem; }
-
-.form .pron { font-size: 0.76rem; }
-
-.form .gloss { margin-top: 2px; font-size: 0.8rem; }
-
-.noun-note {
-  margin-top: 15px;
+.grammar-block + .grammar-block {
+  margin-top: 16px;
   padding-top: 12px;
   border-top: 1px solid var(--line);
-  font-size: 0.86rem;
-  color: var(--muted);
 }
 
-.noun-table {
+.grammar-block { font-size: 0.88rem; }
+
+.grammar-block > strong { color: var(--ink); }
+
+.pair-table {
   width: 100%;
   margin-top: 8px;
   border-collapse: collapse;
   color: var(--ink);
 }
 
-.noun-table th {
+.pair-table th {
   text-align: left;
   font-size: 0.72rem;
   letter-spacing: 0.08em;
@@ -388,12 +368,21 @@ button:focus-visible {
   padding: 0 12px 6px 0;
 }
 
-.noun-table td {
-  vertical-align: baseline;
-  padding: 5px 12px 5px 0;
+.pair-table td {
+  vertical-align: top;
+  width: 50%;
+  padding: 6px 12px 10px 0;
 }
 
-.noun-note .word { color: var(--ink); font-weight: 750; }
+.pair-table .who { color: var(--muted); font-size: 0.78rem; }
+
+.pair-table .it { font-size: 1rem; }
+
+.pair-table .pron { font-size: 0.76rem; }
+
+.pair-table .gloss { margin-top: 2px; font-size: 0.8rem; color: var(--muted); }
+
+.grammar-block .word { color: var(--ink); font-weight: 750; }
 
 .noun-gender,
 .noun-extra { color: var(--muted); font-weight: 400; }
@@ -550,7 +539,6 @@ button.source-link {
 
 @media (max-width: 760px) {
   .lower { grid-template-columns: 1fr; }
-  .forms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sun { right: 7%; width: 48px; height: 48px; }
   .phrase { grid-template-columns: 34px minmax(0, 1fr) 44px; gap: 9px; padding: 14px 12px; }
   .num { width: 30px; height: 30px; }
@@ -558,7 +546,6 @@ button.source-link {
 
 @media (max-width: 430px) {
   .vocab { grid-template-columns: 1fr; }
-  .forms { grid-template-columns: 1fr; }
   .foot { display: block; }
   .foot span { display: block; margin-top: 4px; }
   .hero { padding-right: 76px; }

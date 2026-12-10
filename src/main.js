@@ -288,6 +288,43 @@ function renderPhrases() {
   return section;
 }
 
+function pairTable() {
+  const table = document.createElement("table");
+  table.className = "pair-table";
+  const head = document.createElement("thead");
+  const headRow = document.createElement("tr");
+  ["Singular", "Plural"].forEach((label) => {
+    const cell = document.createElement("th");
+    cell.scope = "col";
+    cell.textContent = label;
+    headRow.append(cell);
+  });
+  head.append(headRow);
+  table.append(head, document.createElement("tbody"));
+  return table;
+}
+
+function verbCell(form) {
+  const cell = document.createElement("td");
+  if (!form) return cell;
+  const person = document.createElement("div");
+  person.className = "who";
+  person.textContent = form.person;
+  const italian = document.createElement("div");
+  italian.className = "it";
+  italian.lang = "it";
+  fillItalian(italian, form.italian);
+  const pronunciation = document.createElement("div");
+  pronunciation.className = "pron";
+  pronunciation.textContent = form.pronunciation;
+  const german = document.createElement("div");
+  german.className = "gloss";
+  german.lang = "de";
+  german.textContent = form.german;
+  cell.append(person, italian, pronunciation, german);
+  return cell;
+}
+
 function renderGrammar() {
   const panel = document.createElement("article");
   panel.className = "panel";
@@ -315,44 +352,25 @@ function renderGrammar() {
     volere,
     " und entspricht beim Bestellen etwa „Ich hätte gern“.",
   );
-  const forms = document.createElement("div");
-  forms.className = "forms";
-  island.grammar.forms.forEach((form) => {
-    const card = document.createElement("div");
-    card.className = "form";
-    const person = document.createElement("div");
-    person.className = "who";
-    person.textContent = form.person;
-    const italian = document.createElement("div");
-    italian.className = "it";
-    italian.lang = "it";
-    fillItalian(italian, form.italian);
-    const pronunciation = document.createElement("div");
-    pronunciation.className = "pron";
-    pronunciation.textContent = form.pronunciation;
-    const german = document.createElement("div");
-    german.className = "gloss";
-    german.lang = "de";
-    german.textContent = form.german;
-    card.append(person, italian, pronunciation, german);
-    forms.append(card);
-  });
+  const singularForms = island.grammar.forms.filter((form) => form.number === "singular");
+  const pluralForms = island.grammar.forms.filter((form) => form.number === "plural");
+  const verbBlock = document.createElement("div");
+  verbBlock.className = "grammar-block";
+  const verbLabel = document.createElement("strong");
+  verbLabel.textContent = "Verben";
+  const verbTable = pairTable();
+  for (let index = 0; index < Math.max(singularForms.length, pluralForms.length); index += 1) {
+    const row = document.createElement("tr");
+    row.append(verbCell(singularForms[index]), verbCell(pluralForms[index]));
+    verbTable.querySelector("tbody").append(row);
+  }
+  verbBlock.append(verbLabel, verbTable);
   const nouns = document.createElement("div");
-  nouns.className = "noun-note";
+  nouns.className = "grammar-block";
   const nounLabel = document.createElement("strong");
   nounLabel.textContent = "Nomen";
-  const table = document.createElement("table");
-  table.className = "noun-table";
-  const head = document.createElement("thead");
-  const headRow = document.createElement("tr");
-  ["Singular", "Plural"].forEach((label) => {
-    const cell = document.createElement("th");
-    cell.scope = "col";
-    cell.textContent = label;
-    headRow.append(cell);
-  });
-  head.append(headRow);
-  const body = document.createElement("tbody");
+  const table = pairTable();
+  const body = table.querySelector("tbody");
   island.grammar.nouns.forEach((noun) => {
     const row = document.createElement("tr");
     const singularCell = document.createElement("td");
@@ -380,9 +398,8 @@ function renderGrammar() {
     row.append(singularCell, pluralCell);
     body.append(row);
   });
-  table.append(head, body);
   nouns.append(nounLabel, table);
-  panel.append(kicker, heading, pron, lead, forms, nouns);
+  panel.append(kicker, heading, pron, lead, verbBlock, nouns);
   return panel;
 }
 

@@ -47,36 +47,42 @@
         "verbGloss": "möchten / wollen",
         "forms": [
           {
+            "number": "singular",
             "person": "ich",
             "italian": "vorrei",
             "pronunciation": "vor-REI",
             "german": "ich hätte gern / möchte"
           },
           {
+            "number": "singular",
             "person": "du",
             "italian": "vorresti",
             "pronunciation": "vor-RES-ti",
             "german": "du hättest gern"
           },
           {
+            "number": "singular",
             "person": "er / sie / höflich Lei",
             "italian": "vorrebbe",
             "pronunciation": "vor-REB-be",
             "german": "er/sie hätte gern; Sie hätten gern"
           },
           {
+            "number": "plural",
             "person": "wir",
             "italian": "vorremmo",
             "pronunciation": "vor-REM-mo",
             "german": "wir hätten gern"
           },
           {
+            "number": "plural",
             "person": "ihr",
             "italian": "vorreste",
             "pronunciation": "vor-RES-te",
             "german": "ihr hättet gern"
           },
           {
+            "number": "plural",
             "person": "sie",
             "italian": "vorrebbero",
             "pronunciation": "vor-REB-be-ro",
