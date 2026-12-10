@@ -549,7 +549,7 @@ function shuffle(list) {
   return copy;
 }
 
-function lessonQuestions() {
+function dialogQuestions() {
   const questions = kapitel.phrases.map((phrase) => ({
     kind: "Satz",
     german: phrase.german,
@@ -572,7 +572,77 @@ function lessonQuestions() {
       pronunciation: form.pronunciation,
     });
   });
-  return shuffle(questions);
+  return questions;
+}
+
+function pronounQuestions() {
+  const rows = [];
+  (kapitel.groups || []).forEach((group) => {
+    (group.items || []).forEach((item) => {
+      rows.push({ group: group.label, item });
+    });
+  });
+  const counts = {};
+  rows.forEach(({ item }) => {
+    counts[item.german] = (counts[item.german] || 0) + 1;
+  });
+  return rows.map(({ group, item }) => ({
+    kind: "Pronomen",
+    german: counts[item.german] > 1 ? `${item.german} · ${group}` : item.german,
+    italian: item.italian,
+    pronunciation: item.pronunciation,
+  }));
+}
+
+function soundQuestions() {
+  const questions = [];
+  (kapitel.groups || []).forEach((group) => {
+    (group.rules || []).forEach((rule) => {
+      const examples = rule.examples || [];
+      const sample = examples.map((item) => item.italian).join(", ");
+      questions.push({
+        kind: "Laut",
+        german: `Welchen Laut hat „${rule.pattern}“?`,
+        italian: rule.sound,
+        pronunciation: sample ? `zum Beispiel ${sample}` : "",
+        answerLang: "de",
+        revealLabel: "Antwort zeigen",
+      });
+      examples.forEach((item) => {
+        questions.push({
+          kind: group.label || "Wort",
+          german: item.german,
+          italian: item.italian,
+          pronunciation: item.pronunciation,
+        });
+      });
+    });
+  });
+  return questions;
+}
+
+function numberQuestions() {
+  const questions = [];
+  (kapitel.groups || []).forEach((group) => {
+    (group.items || []).forEach((item) => {
+      questions.push({
+        kind: "Zahl",
+        german: `Wie heißt ${item.value}?`,
+        italian: item.italian,
+        pronunciation: item.pronunciation,
+      });
+    });
+  });
+  return questions;
+}
+
+function lessonQuestions() {
+  if (!kapitel) return [];
+  if (kapitel.struktur === "dialog") return shuffle(dialogQuestions());
+  if (kapitel.struktur === "pronomen") return shuffle(pronounQuestions());
+  if (kapitel.struktur === "aussprache") return shuffle(soundQuestions());
+  if (kapitel.struktur === "zahlen") return shuffle(numberQuestions());
+  return [];
 }
 
 let quizCards = [];
@@ -585,10 +655,13 @@ function showQuizCard() {
   document.getElementById("quizKind").textContent = card.kind;
   document.getElementById("quizProgress").textContent = `${quizIndex + 1} von ${quizCards.length}`;
   document.getElementById("quizPrompt").textContent = card.german;
-  document.getElementById("quizItalian").textContent = card.italian;
+  const answer = document.getElementById("quizItalian");
+  answer.textContent = card.italian;
+  answer.lang = card.answerLang || "it";
   document.getElementById("quizPron").textContent = card.pronunciation;
   document.getElementById("quizAnswer").hidden = true;
   const reveal = document.getElementById("quizReveal");
+  reveal.textContent = card.revealLabel || "Italienisch zeigen";
   reveal.disabled = false;
   document.getElementById("quizPrompt").focus();
 }
@@ -605,7 +678,7 @@ function revealQuizAnswer() {
   const card = quizCards[quizIndex];
   document.getElementById("quizAnswer").hidden = false;
   document.getElementById("quizReveal").disabled = true;
-  announce(`Italienisch: ${card.italian}`);
+  announce(card.answerLang === "de" ? `Antwort: ${card.italian}` : `Italienisch: ${card.italian}`);
 }
 
 function nextQuizCard() {
@@ -621,7 +694,7 @@ function nextQuizCard() {
 }
 
 function mountQuizButton() {
-  if (!kapitel || kapitel.struktur !== "dialog" || !quizDialog) return;
+  if (!kapitel || !quizDialog || lessonQuestions().length === 0) return;
   const button = document.createElement("button");
   button.type = "button";
   button.className = "quiz-open";
@@ -693,7 +766,7 @@ function grokKey() {
   }
 }
 
-function chapterBrief() {
+function dialogBrief() {
   const lines = [
     `Kapitel: ${kapitel.title}`,
     kapitel.summary,
@@ -707,11 +780,128 @@ function chapterBrief() {
   return lines.join("\n");
 }
 
+function pronounBrief() {
+  const lines = [
+    `Kapitel: ${kapitel.title}`,
+    kapitel.summary,
+    kapitel.lead || "",
+    "Pronomen:",
+  ];
+  (kapitel.groups || []).forEach((group) => {
+    lines.push(group.label);
+    (group.items || []).forEach((item) => {
+      const note = item.note ? ` | ${item.note}` : "";
+      lines.push(`- ${item.italian} | ${item.pronunciation} | ${item.german}${note}`);
+    });
+  });
+  return lines.filter(Boolean).join("\n");
+}
+
+function soundBrief() {
+  const lines = [
+    `Kapitel: ${kapitel.title}`,
+    kapitel.summary,
+    kapitel.lead || "",
+    "Regeln:",
+  ];
+  (kapitel.groups || []).forEach((group) => {
+    lines.push(group.label);
+    (group.rules || []).forEach((rule) => {
+      const examples = (rule.examples || [])
+        .map((item) => `${item.italian} | ${item.pronunciation} | ${item.german}`)
+        .join("; ");
+      lines.push(`- ${rule.pattern} → ${rule.sound}${examples ? `: ${examples}` : ""}`);
+      if (rule.note) lines.push(`  ${rule.note}`);
+    });
+  });
+  return lines.filter(Boolean).join("\n");
+}
+
+function numberBrief() {
+  const lines = [
+    `Kapitel: ${kapitel.title}`,
+    kapitel.summary,
+    kapitel.lead || "",
+    "Zahlen:",
+  ];
+  (kapitel.groups || []).forEach((group) => {
+    lines.push(group.label);
+    (group.items || []).forEach((item) => {
+      const note = item.note ? ` | ${item.note}` : "";
+      lines.push(`- ${item.value} ${item.italian} | ${item.pronunciation} | ${item.german}${note}`);
+    });
+  });
+  return lines.filter(Boolean).join("\n");
+}
+
+function chapterBrief() {
+  if (kapitel.struktur === "pronomen") return pronounBrief();
+  if (kapitel.struktur === "aussprache") return soundBrief();
+  if (kapitel.struktur === "zahlen") return numberBrief();
+  return dialogBrief();
+}
+
+function oralTask() {
+  if (kapitel.struktur === "pronomen") {
+    return "Der Lernende übt jetzt mündlich. Frag ein Pronomen ab und lass es in einem kurzen Satz sagen. Halte die Antwort kurz.";
+  }
+  if (kapitel.struktur === "aussprache") {
+    return "Der Lernende übt jetzt mündlich. Nenne ein Wort aus dem Kapitel und lass den Laut nachsprechen. Halte die Antwort kurz.";
+  }
+  if (kapitel.struktur === "zahlen") {
+    return "Der Lernende übt jetzt mündlich. Frag eine Zahl aus dem Kapitel ab und lass sie nachsprechen. Halte die Antwort kurz.";
+  }
+  return "Der Lernende übt jetzt mündlich. Halte die Antworten kurz, damit sie sich nachsprechen lassen.";
+}
+
+function chatHint() {
+  if (kapitel.struktur === "pronomen") {
+    return "Mündlich öffnet einen temporären Chat zu diesen Pronomen. Dort die Nachricht selbst absenden.";
+  }
+  if (kapitel.struktur === "aussprache") {
+    return "Mündlich öffnet einen temporären Chat zu diesen Lauten. Dort die Nachricht selbst absenden.";
+  }
+  if (kapitel.struktur === "zahlen") {
+    return "Mündlich öffnet einen temporären Chat zu diesen Zahlen. Dort die Nachricht selbst absenden.";
+  }
+  return "Mündlich öffnet einen temporären Chat. Dort die Nachricht selbst absenden.";
+}
+
+function teacherLines() {
+  if (kapitel.struktur === "pronomen") {
+    return [
+      "Du übst nur die Pronomen dieses Kapitels.",
+      "Korrigiere sanft und knapp. Achte auf tu und Lei.",
+      "Eine Korrektur hat diese Reihenfolge: Italienisch, Aussprache als deutsche Lautstütze mit betonter Silbe in GROSSBUCHSTABEN, Deutsch, und nur wenn nötig ein kurzer Hinweis.",
+      "Erfinde keine Wortherkunft. Bleib bei den Pronomen des Kapitels.",
+    ];
+  }
+  if (kapitel.struktur === "aussprache") {
+    return [
+      "Du übst nur die Ausspracheregeln dieses Kapitels.",
+      "Korrigiere sanft und knapp den Laut, nicht die Rechtschreibung daneben.",
+      "Eine Korrektur hat diese Reihenfolge: Italienisch, Aussprache als deutsche Lautstütze mit betonter Silbe in GROSSBUCHSTABEN, Deutsch, und nur wenn nötig ein kurzer Hinweis.",
+      "Erfinde keine Wortherkunft. Bleib bei den Regeln und Beispielwörtern des Kapitels.",
+    ];
+  }
+  if (kapitel.struktur === "zahlen") {
+    return [
+      "Du übst nur die Zahlen dieses Kapitels.",
+      "Korrigiere sanft und knapp die Zahl und die Betonung.",
+      "Eine Korrektur hat diese Reihenfolge: Italienisch, Aussprache als deutsche Lautstütze mit betonter Silbe in GROSSBUCHSTABEN, Deutsch, und nur wenn nötig ein kurzer Hinweis.",
+      "Erfinde keine Wortherkunft. Bleib bei den Zahlen des Kapitels.",
+    ];
+  }
+  return [
+    "Du übst nur das Kapitel unten. Der Lernende schreibt auf Italienisch oder Deutsch.",
+    "Korrigiere sanft und knapp. Wenn der Satz stimmt, sag das und lade zum nächsten Satz ein.",
+    "Eine Korrektur hat diese Reihenfolge: Italienisch, Aussprache als deutsche Lautstütze mit betonter Silbe in GROSSBUCHSTABEN, Deutsch, und nur wenn nötig ein kurzer Hinweis.",
+    "Erfinde keine Wortherkunft. Bleib bei den Sätzen und Wörtern des Kapitels.",
+  ];
+}
+
 function chatGptUrl() {
-  const prompt = [
-    grokSystemPrompt(),
-    "Der Lernende übt jetzt mündlich. Halte die Antworten kurz, damit sie sich nachsprechen lassen.",
-  ].join("\n\n");
+  const prompt = [grokSystemPrompt(), oralTask()].join("\n\n");
   const params = new URLSearchParams();
   params.set("q", prompt);
   params.set("temporary-chat", "true");
@@ -722,12 +912,28 @@ function chatGptUrl() {
 function grokSystemPrompt() {
   return [
     "Du bist ein geduldiger Italienischlehrer für Deutschsprachige.",
-    "Du übst nur das Kapitel unten. Der Lernende schreibt auf Italienisch oder Deutsch.",
-    "Korrigiere sanft und knapp. Wenn der Satz stimmt, sag das und lade zum nächsten Satz ein.",
-    "Eine Korrektur hat diese Reihenfolge: Italienisch, Aussprache als deutsche Lautstütze mit betonter Silbe in GROSSBUCHSTABEN, Deutsch, und nur wenn nötig ein kurzer Hinweis.",
-    "Erfinde keine Wortherkunft. Bleib bei den Sätzen und Wörtern des Kapitels.",
+    ...teacherLines(),
     chapterBrief(),
   ].join("\n\n");
+}
+
+function renderChatHandoff() {
+  const box = document.createElement("section");
+  box.className = "grok-box";
+  box.setAttribute("aria-label", "Üben mit ChatGPT");
+  const heading = document.createElement("h2");
+  heading.textContent = "Üben mit ChatGPT";
+  const hint = document.createElement("p");
+  hint.className = "hint";
+  hint.textContent = chatHint();
+  const voice = document.createElement("a");
+  voice.className = "grok-account";
+  voice.href = chatGptUrl();
+  voice.target = "_blank";
+  voice.rel = "noopener";
+  voice.textContent = "Mündlich";
+  box.append(heading, hint, voice);
+  return box;
 }
 
 function grokDetail(data) {
@@ -1075,7 +1281,7 @@ function renderPronounLesson() {
     });
     groups.append(section);
   });
-  const parts = [renderHero(), lead, groups];
+  const parts = [renderHero(), lead, groups, renderChatHandoff()];
   if (kapitel.footerNote || kapitel.footerSignoff) parts.push(renderFooter());
   page.replaceChildren(...parts);
 }
@@ -1130,7 +1336,7 @@ function renderNumberLesson() {
     });
     groups.append(section);
   });
-  const parts = [renderHero(), lead, groups];
+  const parts = [renderHero(), lead, groups, renderChatHandoff()];
   if (kapitel.footerNote || kapitel.footerSignoff) parts.push(renderFooter());
   page.replaceChildren(...parts);
 }
@@ -1197,7 +1403,7 @@ function renderSoundLesson() {
     });
     groups.append(section);
   });
-  const parts = [renderHero(), lead, groups];
+  const parts = [renderHero(), lead, groups, renderChatHandoff()];
   if (kapitel.footerNote || kapitel.footerSignoff) parts.push(renderFooter());
   page.replaceChildren(...parts);
 }
