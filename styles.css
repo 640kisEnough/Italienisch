@@ -74,6 +74,12 @@ button:focus-visible {
 
 #quizDialog { width: min(560px, calc(100% - 32px)); }
 
+.key-dialog { width: min(640px, calc(100% - 32px)); }
+
+.grok-box > .grok-account { margin-top: 12px; }
+
+.key-confirm p { margin: 0; }
+
 .quiz-progress { margin: 4px 0 0; color: var(--muted); font-size: 0.85rem; }
 
 #quizPrompt { margin: 8px 0 0; font-size: 1.35rem; line-height: 1.35; }

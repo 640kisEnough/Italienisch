@@ -773,7 +773,36 @@ function renderGrok() {
   heading.textContent = "Üben mit OpenAI";
   const hint = document.createElement("p");
   hint.className = "hint";
-  hint.textContent = "OpenAI kennt dieses Kapitel und korrigiert dich. Der Schlüssel bleibt in diesem Browser.";
+  hint.textContent = "OpenAI kennt dieses Kapitel und korrigiert dich.";
+  const openKey = document.createElement("button");
+  openKey.type = "button";
+  openKey.className = "grok-account";
+  openKey.textContent = "Schlüssel";
+  const keyDialog = document.createElement("dialog");
+  keyDialog.className = "key-dialog";
+  keyDialog.setAttribute("aria-labelledby", "keyDialogTitle");
+  const keyHead = document.createElement("div");
+  keyHead.className = "pop-head";
+  const keyIntro = document.createElement("div");
+  const keyLabel = document.createElement("div");
+  keyLabel.className = "section-label";
+  keyLabel.textContent = "OpenAI";
+  const keyTitle = document.createElement("h2");
+  keyTitle.id = "keyDialogTitle";
+  keyTitle.tabIndex = -1;
+  keyTitle.textContent = "Schlüssel";
+  keyIntro.append(keyLabel, keyTitle);
+  const keyClose = document.createElement("button");
+  keyClose.type = "button";
+  keyClose.className = "close";
+  keyClose.setAttribute("aria-label", "Schließen");
+  keyClose.textContent = "×";
+  keyHead.append(keyIntro, keyClose);
+  const keyBody = document.createElement("div");
+  keyBody.className = "pop-body";
+  const keyNote = document.createElement("p");
+  keyNote.className = "hint";
+  keyNote.textContent = "Der Schlüssel bleibt in diesem Browser.";
   const account = document.createElement("a");
   account.className = "grok-account";
   account.href = "https://platform.openai.com/account/api-keys";
@@ -795,6 +824,23 @@ function renderGrok() {
   keyButton.type = "submit";
   const keyStatus = document.createElement("p");
   keyStatus.className = "grok-status";
+  const confirmPanel = document.createElement("div");
+  confirmPanel.className = "key-confirm";
+  confirmPanel.hidden = true;
+  const confirmText = document.createElement("p");
+  confirmText.textContent = "Diesen Schlüssel aus diesem Browser entfernen?";
+  const confirmActions = document.createElement("div");
+  confirmActions.className = "grok-actions";
+  const confirmYes = document.createElement("button");
+  confirmYes.type = "button";
+  confirmYes.className = "grok-send";
+  confirmYes.textContent = "Entfernen";
+  const confirmNo = document.createElement("button");
+  confirmNo.type = "button";
+  confirmNo.className = "grok-clear";
+  confirmNo.textContent = "Abbrechen";
+  confirmActions.append(confirmYes, confirmNo);
+  confirmPanel.append(confirmText, confirmActions);
   const log = document.createElement("div");
   log.className = "grok-log";
   log.setAttribute("role", "log");
@@ -832,6 +878,12 @@ function renderGrok() {
     return line;
   }
 
+  function showKeyForm() {
+    confirmPanel.hidden = true;
+    keyForm.hidden = false;
+    keyStatus.hidden = false;
+  }
+
   function refreshKey() {
     const saved = grokKey().length > 0;
     keyField.readOnly = saved;
@@ -843,26 +895,43 @@ function renderGrok() {
     send.disabled = !saved;
   }
 
+  function removeKey() {
+    try {
+      localStorage.removeItem(grokKeyName);
+    } catch {
+      showKeyForm();
+      keyStatus.textContent = "Dieser Browser speichert den Schlüssel hier nicht.";
+      return;
+    }
+    keyField.value = "";
+    keyField.type = "password";
+    keyField.readOnly = false;
+    showKeyForm();
+    refreshKey();
+  }
+
   keyForm.addEventListener("submit", (event) => {
     event.preventDefault();
+    if (grokKey()) {
+      keyForm.hidden = true;
+      keyStatus.hidden = true;
+      confirmPanel.hidden = false;
+      confirmYes.focus();
+      return;
+    }
     try {
-      if (grokKey()) {
-        localStorage.removeItem(grokKeyName);
-        keyField.value = "";
-        keyField.type = "password";
-        keyField.readOnly = false;
-      } else {
-        const value = keyField.value.trim().replace(/^bearer\s+/i, "").replace(/^["']|["']$/g, "");
-        if (!value) return;
-        localStorage.setItem(grokKeyName, value);
-        keyField.value = "";
-      }
+      const value = keyField.value.trim().replace(/^bearer\s+/i, "").replace(/^["']|["']$/g, "");
+      if (!value) return;
+      localStorage.setItem(grokKeyName, value);
+      keyField.value = "";
     } catch {
       keyStatus.textContent = "Dieser Browser speichert den Schlüssel hier nicht.";
       return;
     }
     refreshKey();
   });
+  confirmYes.addEventListener("click", removeKey);
+  confirmNo.addEventListener("click", showKeyForm);
   reveal.addEventListener("click", () => {
     if (grokKey()) keyField.value = grokKey();
     const show = keyField.type !== "text";
@@ -893,8 +962,32 @@ function renderGrok() {
     grokHistory.splice(0, grokHistory.length);
     log.replaceChildren();
   });
+  function openKeyDialog() {
+    showKeyForm();
+    keyField.type = "password";
+    reveal.textContent = "Anzeigen";
+    if (!keyDialog.open) keyDialog.showModal();
+    keyTitle.focus();
+  }
+
+  openKey.addEventListener("click", openKeyDialog);
+  keyClose.addEventListener("click", () => keyDialog.close());
+  keyDialog.addEventListener("click", (event) => {
+    if (event.target !== keyDialog) return;
+    const rect = keyDialog.getBoundingClientRect();
+    const inside = event.clientX >= rect.left && event.clientX <= rect.right
+      && event.clientY >= rect.top && event.clientY <= rect.bottom;
+    if (!inside) keyDialog.close();
+  });
+  keyDialog.addEventListener("close", () => {
+    showKeyForm();
+    keyField.type = "password";
+    window.setTimeout(() => openKey.focus(), 0);
+  });
   keyForm.append(account, keyField, reveal, keyButton);
-  box.append(heading, hint, keyForm, keyStatus, log, compose);
+  keyBody.append(keyNote, keyForm, keyStatus, confirmPanel);
+  keyDialog.append(keyHead, keyBody);
+  box.append(heading, hint, openKey, log, compose, keyDialog);
   refreshKey();
   return box;
 }
