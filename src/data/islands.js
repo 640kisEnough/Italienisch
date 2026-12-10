@@ -23,7 +23,7 @@ export const islands = [
     href: "index.html",
     ready: true,
     number: "01",
-    title: "Al bar",
+    title: "Ordinare un caffè",
     eyebrow: "Italiano per il viaggio",
     summary: "Eine Sprachinsel zum Bestellen von Espresso und Gebäck",
     phrasesLabel: "Sätze für den Cafébesuch",

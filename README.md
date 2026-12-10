@@ -2,7 +2,7 @@
 
 Kleine, statische Lernseite für Italienisch im Urlaub. Eine **Sprachinsel** ist ein kurzer, vorbereiteter Redebeitrag zu einem konkreten Gesprächsanlass: wenige Sätze laut sprechen, aus dem Gedächtnis abrufen, danach auf Rückfragen reagieren.
 
-Die erste Insel ist **Al bar** (Espresso und Gebäck bestellen).
+Die erste Insel ist **Ordinare un caffè** (Espresso und Gebäck bestellen).
 
 ## Lernschritte
 
