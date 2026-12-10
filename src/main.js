@@ -716,8 +716,14 @@ function grokFailure(status, data) {
   if (status === 401 || /api key/i.test(detail)) {
     return "Der Schlüssel wurde abgelehnt. Lege ihn neu an und speichere ihn hier erneut.";
   }
-  if (status === 402 || status === 429 || /credit|quota|billing|insufficient/i.test(detail)) {
-    return "Grok nimmt die Anfrage gerade nicht an. Prüfe Guthaben und Limit im xAI-Konto.";
+  if (status === 402 || /credit|quota|billing|spending limit|insufficient/i.test(detail)) {
+    return "Das xAI-Konto hat kein API-Guthaben. Kaufe Credits über den Knopf Guthaben.";
+  }
+  if (status === 429) {
+    return "Zu viele Anfragen auf einmal. Warte einen Moment und sende noch einmal.";
+  }
+  if (status === 403 || /permission|denied/i.test(detail)) {
+    return "Dieser Schlüssel darf den Chat nicht nutzen. Lege ihn neu an und erlaube Chat und Modell.";
   }
   if (detail) return detail;
   return `Grok hat nicht geantwortet (${status}).`;
@@ -772,6 +778,12 @@ function renderGrok() {
   account.target = "_blank";
   account.rel = "noopener noreferrer";
   account.textContent = "Schlüssel anlegen";
+  const billing = document.createElement("a");
+  billing.className = "grok-account";
+  billing.href = "https://console.x.ai/team/default/billing";
+  billing.target = "_blank";
+  billing.rel = "noopener noreferrer";
+  billing.textContent = "Guthaben";
   const keyForm = document.createElement("form");
   keyForm.className = "grok-key";
   const keyField = document.createElement("input");
@@ -870,7 +882,7 @@ function renderGrok() {
     grokHistory.splice(0, grokHistory.length);
     log.replaceChildren();
   });
-  keyForm.append(account, keyField, keyButton);
+  keyForm.append(account, billing, keyField, keyButton);
   box.append(heading, hint, keyForm, keyStatus, log, compose);
   refreshKey();
   return box;
