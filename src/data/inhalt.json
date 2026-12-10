@@ -779,12 +779,14 @@
       "pronunciation": "buon-DJOR-no",
       "meaning": "Guten Morgen / Guten Tag.",
       "grammar": "Grußformel, zusammengesetzt aus buon(o) („gut“) und giorno („Tag“).",
+      "origin": "Zusammengesetzt aus buono, „gut“, und giorno. Giorno kommt von lateinisch diurnum, „das Tägliche“.",
       "note": "Tagsüber der übliche Gruß."
     },
     "un": {
       "pronunciation": "un",
       "meaning": "ein.",
       "grammar": "Unbestimmter Artikel, maskulin Singular.",
+      "origin": "Un kommt von lateinisch unus, „einer“.",
       "note": "Steht hier vor männlichen Nomen: un tavolo, un caffè, un cornetto, un bicchiere."
     },
     "tavolo": {
@@ -805,24 +807,28 @@
       "pronunciation": "per",
       "meaning": "für.",
       "grammar": "Präposition.",
+      "origin": "Per kommt von lateinisch per, „durch, für“.",
       "note": "per due = für zwei. In per favore gehört per zur festen Bitte „bitte“."
     },
     "due": {
       "pronunciation": "DU-e",
       "meaning": "zwei.",
       "grammar": "Zahlwort.",
+      "origin": "Due kommt von lateinisch duo.",
       "note": "Hier die Personenzahl: un tavolo per due."
     },
     "favore": {
       "pronunciation": "fa-VO-re",
       "meaning": "bitte, in der Wendung per favore.",
       "grammar": "Substantiv, maskulin. per favore ist eine feste Höflichkeitsformel.",
+      "origin": "Favore kommt von lateinisch favor, „Gunst“.",
       "note": "Wörtlich etwa „aus Freundlichkeit“."
     },
     "vorrei": {
       "pronunciation": "vor-REI",
       "meaning": "ich hätte gern; ich möchte.",
       "grammar": "Konditional Präsens, 1. Person Singular von volere.",
+      "origin": "Konditional von volere. Volere gehört zum lateinischen velle, „wollen“.",
       "note": "Die höfliche Form beim Bestellen. Wörtlich etwa „ich würde wollen“."
     },
     "caffè": {
@@ -836,6 +842,7 @@
       "pronunciation": "e",
       "meaning": "und.",
       "grammar": "Konjunktion.",
+      "origin": "E kommt von lateinisch et, „und“.",
       "note": "Vor einem Vokal bleibt e unverändert: caffè e un cornetto."
     },
     "cornetto": {
@@ -850,24 +857,28 @@
       "pronunciation": "me",
       "meaning": "mich.",
       "grammar": "Betontes Personalpronomen, 1. Person Singular.",
+      "origin": "Me kommt von lateinisch me.",
       "note": "Nach per: per me = für mich. Anders als das unbetonte mi steht me, wenn die Person betont ist."
     },
     "macchiato": {
       "pronunciation": "mak-KYA-to",
       "meaning": "mit einem Schuss Milch.",
       "grammar": "Adjektiv, maskulin Singular, hier bei caffè. Partizip von macchiare, „einen Fleck machen“: die Milch ist nur ein kleiner Fleck im Espresso.",
+      "origin": "Macchiato ist das Partizip von macchiare, „beflecken“, aus lateinisch macula, „Fleck“.",
       "note": "Ein caffè macchiato bleibt ein Espresso. Die Milch wird nur angetupft, nicht aufgegossen."
     },
     "bicchiere": {
       "pronunciation": "bi-KYE-re",
       "meaning": "das Glas.",
       "grammar": "Substantiv, maskulin, Singular. Artikel il oder un. Plural: i bicchieri.",
+      "origin": "Bicchiere geht auf ein mittellateinisches Wort für ein Trinkgefäß zurück.",
       "note": "Zum Espresso bittet man oft um ein Glas Wasser."
     },
     "d'acqua": {
       "pronunciation": "DAK-kwa",
       "meaning": "Wasser, in der Wendung un bicchiere d’acqua.",
       "grammar": "di („von“) plus acqua („das Wasser“, feminin). Vor dem Vokal wird di zu d’.",
+      "origin": "Zusammengesetzt aus di, „von“, und acqua. Acqua kommt von lateinisch aqua.",
       "note": "Zum Kaffee genügt diese Bitte. Am Tisch ist acqua naturale meist eine Flasche stilles Wasser, kein einzelnes Glas."
     },
     "cornetti": {
@@ -881,90 +892,105 @@
       "pronunciation": "ke",
       "meaning": "was.",
       "grammar": "Fragewort. Zusammen mit cosa: che cosa = was.",
+      "origin": "Che kommt von lateinisch quid, „was“.",
       "note": "In diesem Satz Teil der Frage Che cosa mi consiglia?"
     },
     "cosa": {
       "pronunciation": "KOH-sa",
       "meaning": "was.",
       "grammar": "Hier Fragewort in che cosa. Als Nomen bedeutet cosa „die Sache“ und ist feminin.",
+      "origin": "Cosa kommt von lateinisch causa, „Sache“.",
       "note": "che cosa heißt zusammen „was“."
     },
     "mi": {
       "pronunciation": "mi",
       "meaning": "mir.",
       "grammar": "Unbetontes Objektpronomen, 1. Person Singular, Dativ.",
+      "origin": "Mi ist die unbetonte Form und kommt von lateinisch mihi, „mir“.",
       "note": "Steht vor dem Verb: mi consiglia = empfehlen Sie mir."
     },
     "consiglia": {
       "pronunciation": "kon-SIL-ya",
       "meaning": "empfehlen Sie.",
       "grammar": "Indikativ Präsens, 3. Person Singular von consigliare. Höfliche Anrede mit Lei.",
+      "origin": "Form von consigliare. Das Verb gehört zu consiglio, aus lateinisch consilium, „Rat“.",
       "note": "Die Frage richtet sich an das Personal, nicht an ein du."
     },
     "consigliare": {
       "pronunciation": "kon-sil-YA-re",
       "meaning": "empfehlen.",
       "grammar": "Infinitiv. Regelmäßiges Verb auf -are.",
+      "origin": "Consigliare gehört zu consiglio, aus lateinisch consilium, „Rat“.",
       "note": "Die höfliche Frage an das Personal benutzt die Lei-Form consiglia."
     },
     "consiglio": {
       "pronunciation": "kon-SIL-yo",
       "meaning": "ich empfehle.",
       "grammar": "Indikativ Präsens, 1. Person Singular von consigliare.",
+      "origin": "Form von consigliare, zu consiglio, aus lateinisch consilium, „Rat“.",
       "note": "Die Form für die eigene Empfehlung."
     },
     "consigli": {
       "pronunciation": "kon-SIL-yi",
       "meaning": "du empfiehlst.",
       "grammar": "Indikativ Präsens, 2. Person Singular von consigliare.",
+      "origin": "Form von consigliare, zu consiglio, aus lateinisch consilium, „Rat“.",
       "note": "Die du-Form. Für Personal bleibt die Lei-Form consiglia."
     },
     "consigliamo": {
       "pronunciation": "kon-sil-YA-mo",
       "meaning": "wir empfehlen.",
       "grammar": "Indikativ Präsens, 1. Person Plural von consigliare.",
+      "origin": "Form von consigliare, zu consiglio, aus lateinisch consilium, „Rat“.",
       "note": "Die Betonung wandert auf die Endung."
     },
     "consigliate": {
       "pronunciation": "kon-sil-YA-te",
       "meaning": "ihr empfehlt.",
       "grammar": "Indikativ Präsens, 2. Person Plural von consigliare.",
+      "origin": "Form von consigliare, zu consiglio, aus lateinisch consilium, „Rat“.",
       "note": "Die ihr-Form unter Vertrauten."
     },
     "consigliano": {
       "pronunciation": "kon-SIL-ya-no",
       "meaning": "sie empfehlen.",
       "grammar": "Indikativ Präsens, 3. Person Plural von consigliare.",
+      "origin": "Form von consigliare, zu consiglio, aus lateinisch consilium, „Rat“.",
       "note": "Für eine Gruppe, über die in der dritten Person gesprochen wird."
     },
     "la": {
       "pronunciation": "la",
       "meaning": "die.",
       "grammar": "Bestimmter Artikel, feminin Singular.",
+      "origin": "La geht auf lateinisch illa zurück, „jene“.",
       "note": "Passt zum grammatischen Geschlecht: la cosa, la pasta, la carta."
     },
     "le": {
       "pronunciation": "le",
       "meaning": "die.",
       "grammar": "Bestimmter Artikel, feminin Plural.",
+      "origin": "Le ist der feminine Plural und geht wie la auf lateinisch illa zurück.",
       "note": "le cose, le paste, le carte."
     },
     "cose": {
       "pronunciation": "KOH-se",
       "meaning": "die Sachen.",
       "grammar": "Substantiv, feminin, Plural von cosa. Artikel: le.",
+      "origin": "Wie cosa aus lateinisch causa, „Sache“.",
       "note": "In der Frage Che cosa ist cosa das Fragewort und heißt „was“."
     },
     "il": {
       "pronunciation": "il",
       "meaning": "der.",
       "grammar": "Bestimmter Artikel, maskulin Singular.",
+      "origin": "Il geht auf lateinisch ille zurück, „jener“.",
       "note": "Passt zum grammatischen Geschlecht: il tavolo, il pesce, il caffè, il cornetto, il conto."
     },
     "i": {
       "pronunciation": "i",
       "meaning": "die.",
       "grammar": "Bestimmter Artikel, maskulin Plural.",
+      "origin": "I ist der maskuline Plural und geht wie il auf lateinisch ille zurück.",
       "note": "i tavoli, i pesci, i caffè, i cornetti, i conti."
     },
     "conto": {
@@ -985,42 +1011,49 @@
       "pronunciation": "vo-LE-re",
       "meaning": "wollen; möchten.",
       "grammar": "Infinitiv. Unregelmäßiges Verb. Vorrei ist die höfliche Konditionalform.",
+      "origin": "Volere gehört zum lateinischen velle, „wollen“.",
       "note": "Beim Bestellen klingt vorrei freundlicher als ein bloßes voglio."
     },
     "vorresti": {
       "pronunciation": "vor-RES-ti",
       "meaning": "du hättest gern.",
       "grammar": "Konditional Präsens, 2. Person Singular von volere.",
+      "origin": "Konditional von volere. Volere gehört zum lateinischen velle, „wollen“.",
       "note": "Die du-Form. Für Personal bleibt vorrei oder die Lei-Form vorrebbe passender."
     },
     "vorrebbe": {
       "pronunciation": "vor-REB-be",
       "meaning": "er/sie hätte gern; Sie hätten gern.",
       "grammar": "Konditional Präsens, 3. Person Singular von volere. Dieselbe Form gilt für die höfliche Anrede Lei.",
+      "origin": "Konditional von volere. Volere gehört zum lateinischen velle, „wollen“.",
       "note": "Lei vorrebbe un caffè? heißt „Möchten Sie einen Espresso?“."
     },
     "vorremmo": {
       "pronunciation": "vor-REM-mo",
       "meaning": "wir hätten gern.",
       "grammar": "Konditional Präsens, 1. Person Plural von volere.",
+      "origin": "Konditional von volere. Volere gehört zum lateinischen velle, „wollen“.",
       "note": "Zum Beispiel, wenn die Bestellung für mehrere Personen gemeinsam kommt."
     },
     "vorreste": {
       "pronunciation": "vor-RES-te",
       "meaning": "ihr hättet gern.",
       "grammar": "Konditional Präsens, 2. Person Plural von volere.",
+      "origin": "Konditional von volere. Volere gehört zum lateinischen velle, „wollen“.",
       "note": "Die ihr-Form unter Vertrauten."
     },
     "vorrebbero": {
       "pronunciation": "vor-REB-be-ro",
       "meaning": "sie hätten gern.",
       "grammar": "Konditional Präsens, 3. Person Plural von volere.",
+      "origin": "Konditional von volere. Volere gehört zum lateinischen velle, „wollen“.",
       "note": "Für eine Gruppe, über die in der dritten Person gesprochen wird."
     },
     "buonasera": {
       "pronunciation": "buo-na-SE-ra",
       "meaning": "Guten Abend.",
       "grammar": "Grußformel, zusammengesetzt aus buon(a) („gut“) und sera („Abend“).",
+      "origin": "Zusammengesetzt aus buona, „gut“, und sera. Sera kommt von lateinisch sera, „der späte Abend“.",
       "note": "Ab dem späten Nachmittag der übliche Gruß."
     },
     "pasta": {
@@ -1057,6 +1090,7 @@
       "pronunciation": "al",
       "meaning": "mit, in der Wendung al pomodoro.",
       "grammar": "Verschmelzung aus a („zu, mit“) und dem Artikel il.",
+      "origin": "Al ist aus a und il zusammengezogen. A kommt von lateinisch ad, „zu, an“.",
       "note": "pasta al pomodoro heißt Pasta mit Tomatensauce."
     },
     "pomodoro": {
@@ -1077,6 +1111,7 @@
       "pronunciation": "POS-so",
       "meaning": "ich kann.",
       "grammar": "Indikativ Präsens, 1. Person Singular von potere.",
+      "origin": "Form von potere. Potere kommt von lateinisch posse, „können“.",
       "note": "Danach steht der Infinitiv: posso pagare, ich kann zahlen."
     },
     "pagare": {
@@ -1090,6 +1125,7 @@
       "pronunciation": "kon",
       "meaning": "mit.",
       "grammar": "Präposition.",
+      "origin": "Con kommt von lateinisch cum, „mit“.",
       "note": "con la carta = mit Karte."
     },
     "carta": {
@@ -1111,270 +1147,316 @@
       "pronunciation": "I-o",
       "meaning": "ich.",
       "grammar": "Subjektpronomen, 1. Person Singular.",
+      "origin": "Io kommt von lateinisch ego. Das g ist weggefallen.",
       "note": "Oft weglassbar, weil die Verbendung die Person schon zeigt. Man setzt es, um zu betonen."
     },
     "tu": {
       "pronunciation": "tu",
       "meaning": "du.",
       "grammar": "Subjektpronomen, 2. Person Singular.",
+      "origin": "Tu kommt von lateinisch tu.",
       "note": "Vertraute Anrede. Für Personal und Fremde bleibt Lei."
     },
     "lui": {
       "pronunciation": "LU-i",
       "meaning": "er.",
       "grammar": "Subjektpronomen, 3. Person Singular, maskulin.",
+      "origin": "Lui geht auf eine lateinische Form von ille zurück, „jener“.",
       "note": "Für eine männliche Person."
     },
     "lei": {
       "pronunciation": "LE-i",
       "meaning": "sie; höflich Sie.",
       "grammar": "Subjektpronomen, 3. Person Singular, feminin. Großgeschrieben Lei ist die höfliche Anrede.",
+      "origin": "Lei geht auf lateinisch illa zurück, „jene“.",
       "note": "lei meint eine weibliche Person. Lei, großgeschrieben, spricht eine Person höflich an. Die Verbform bleibt die der 3. Person Singular."
     },
     "noi": {
       "pronunciation": "NO-i",
       "meaning": "wir.",
       "grammar": "Subjektpronomen, 1. Person Plural.",
+      "origin": "Noi kommt von lateinisch nos.",
       "note": "Für die eigene Gruppe."
     },
     "voi": {
       "pronunciation": "VO-i",
       "meaning": "ihr.",
       "grammar": "Subjektpronomen, 2. Person Plural.",
+      "origin": "Voi kommt von lateinisch vos.",
       "note": "Unter Vertrauten ihr. Mehrere Personen spricht man höflich ebenfalls mit voi an."
     },
     "loro": {
       "pronunciation": "LO-ro",
       "meaning": "sie.",
       "grammar": "Subjektpronomen, 3. Person Plural.",
+      "origin": "Loro kommt von lateinisch illorum, „von jenen“.",
       "note": "Für mehrere Personen, über die man spricht."
     },
     "ciao": {
       "pronunciation": "tschau",
       "meaning": "hallo; tschüss.",
       "grammar": "Gruß, beim Kommen und beim Gehen.",
+      "origin": "Ciao kommt aus dem Venezianischen und bedeutete dort „Diener“. Dahinter steht mittellateinisch sclavus.",
       "note": "ci wird tsch. Das i wird nicht als extra Silbe gesprochen."
     },
     "gelato": {
       "pronunciation": "dsche-LA-to",
       "meaning": "das Speiseeis.",
       "grammar": "Substantiv, maskulin. Artikel il.",
+      "origin": "Gelato ist das Partizip von gelare, „gefrieren“, aus lateinisch gelu, „Frost“.",
       "note": "ge wird dsch."
     },
     "grazie": {
       "pronunciation": "GRA-tsje",
       "meaning": "danke.",
       "grammar": "Höfliche Formel, meist unverändert.",
+      "origin": "Grazie ist der Plural von grazia und kommt von lateinisch gratia, „Dank, Anmut“.",
       "note": "Das z klingt ts."
     },
     "spaghetti": {
       "pronunciation": "spa-GET-ti",
       "meaning": "die Spaghetti.",
       "grammar": "Substantiv, maskulin, Plural. Das Wort steht im Plural.",
+      "origin": "Spaghetti ist der Plural von spaghetto, der Verkleinerung von spago, „Schnur“.",
       "note": "gh wird g. Das doppelte t hält man kurz an."
     },
     "scuola": {
       "pronunciation": "SKUO-la",
       "meaning": "die Schule.",
       "grammar": "Substantiv, feminin. Artikel la.",
+      "origin": "Scuola kommt von lateinisch schola, und das aus griechisch scholḗ, „Unterricht“.",
       "note": "scu wird sku."
     },
     "famiglia": {
       "pronunciation": "fa-MI-lja",
       "meaning": "die Familie.",
       "grammar": "Substantiv, feminin. Artikel la.",
+      "origin": "Famiglia kommt von lateinisch familia.",
       "note": "gli wird lj. Das g spricht man nicht extra."
     },
     "palla": {
       "pronunciation": "PAL-la",
       "meaning": "der Ball.",
       "grammar": "Substantiv, feminin. Artikel la.",
+      "origin": "Palla ist ein germanisches Lehnwort und mit Ball verwandt.",
       "note": "Das doppelte l hält man länger. pala mit einem l ist die Schaufel."
     },
     "perché": {
       "pronunciation": "per-KE",
       "meaning": "weil; warum.",
       "grammar": "Konjunktion und Fragewort.",
+      "origin": "Perché ist aus per und che zusammengewachsen, wörtlich „für was“.",
       "note": "Der Akzent liegt auf der letzten Silbe und zeigt die Betonung."
     },
     "cena": {
       "pronunciation": "TSCHE-na",
       "meaning": "das Abendessen.",
       "grammar": "Substantiv, feminin. Artikel la.",
+      "origin": "Cena kommt von lateinisch cena, „Abendessen“.",
       "note": "ce wird tsch."
     },
     "cinema": {
       "pronunciation": "TSCI-ne-ma",
       "meaning": "das Kino.",
       "grammar": "Substantiv, maskulin. Artikel il.",
+      "origin": "Cinema ist die Kurzform von cinematografo. Darin steckt griechisch kinema, „Bewegung“.",
       "note": "ci wird tsch. Hier ist das i der Vokal der ersten Silbe."
     },
     "casa": {
       "pronunciation": "KA-sa",
       "meaning": "das Haus.",
       "grammar": "Substantiv, feminin. Artikel la.",
+      "origin": "Casa kommt von lateinisch casa, ursprünglich die einfache Hütte.",
       "note": "ca wird k."
     },
     "chi": {
       "pronunciation": "ki",
       "meaning": "wer.",
       "grammar": "Fragewort.",
+      "origin": "Chi kommt von lateinisch qui, „wer“.",
       "note": "ch wird k. Das h spricht man nicht."
     },
     "giorno": {
       "pronunciation": "DSCHOR-no",
       "meaning": "der Tag.",
       "grammar": "Substantiv, maskulin. Artikel il.",
+      "origin": "Giorno kommt von lateinisch diurnum, „das Tägliche“, zu dies, „Tag“.",
       "note": "gi vor o: das i zeigt den Laut dsch und wird nicht extra gesprochen."
     },
     "giro": {
       "pronunciation": "DSHI-ro",
       "meaning": "die Runde.",
       "grammar": "Substantiv, maskulin. Artikel il.",
+      "origin": "Giro kommt von lateinisch gyrus, „Kreis, Drehung“.",
       "note": "gi wird dsch. Hier ist das i der Vokal."
     },
     "gatto": {
       "pronunciation": "GAT-to",
       "meaning": "die Katze.",
       "grammar": "Substantiv, maskulin. Artikel il.",
+      "origin": "Gatto kommt von lateinisch cattus.",
       "note": "ga wird g. Das doppelte t hält man kurz an."
     },
     "gusto": {
       "pronunciation": "GU-sto",
       "meaning": "der Geschmack.",
       "grammar": "Substantiv, maskulin. Artikel il.",
+      "origin": "Gusto kommt von lateinisch gustus, „Geschmack“.",
       "note": "gu wird g."
     },
     "funghi": {
       "pronunciation": "FUN-gi",
       "meaning": "die Pilze.",
       "grammar": "Substantiv, maskulin, Plural von fungo.",
+      "origin": "Funghi ist der Plural von fungo, aus lateinisch fungus.",
       "note": "gh wird g. Das h spricht man nicht."
     },
     "ghiaccio": {
       "pronunciation": "GJAT-tscho",
       "meaning": "das Eis.",
       "grammar": "Substantiv, maskulin. Artikel il.",
+      "origin": "Ghiaccio kommt von lateinisch glacies, „Eis“.",
       "note": "gh wird g. Das doppelte c vor dem o wird tsch."
     },
     "scena": {
       "pronunciation": "SCHE-na",
       "meaning": "die Szene.",
       "grammar": "Substantiv, feminin. Artikel la.",
+      "origin": "Scena kommt von lateinisch scaena, „Bühne“.",
       "note": "sce wird sch."
     },
     "prosciutto": {
       "pronunciation": "pro-SCHUT-to",
       "meaning": "der Schinken.",
       "grammar": "Substantiv, maskulin. Artikel il.",
+      "origin": "Prosciutto gehört zu prosciugare, „trocknen“: Fleisch, das getrocknet wurde.",
       "note": "sci vor u wird sch. Das i spricht man nicht extra."
     },
     "scarpa": {
       "pronunciation": "SKAR-pa",
       "meaning": "der Schuh.",
       "grammar": "Substantiv, feminin. Artikel la.",
+      "origin": "Scarpa ist ein altes germanisches Lehnwort für den Schuh.",
       "note": "sca wird sk."
     },
     "disco": {
       "pronunciation": "DIS-ko",
       "meaning": "die Disko.",
       "grammar": "Substantiv, feminin. Artikel la.",
+      "origin": "Disco ist die Kurzform von discoteca. Darin steckt griechisch diskos, „Scheibe“.",
       "note": "sco wird sk."
     },
     "bagno": {
       "pronunciation": "BA-njo",
       "meaning": "das Bad.",
       "grammar": "Substantiv, maskulin. Artikel il.",
+      "origin": "Bagno kommt von lateinisch balneum, „Bad“.",
       "note": "gn ist ein Laut, etwa nj."
     },
     "signora": {
       "pronunciation": "si-NJO-ra",
       "meaning": "die Dame.",
       "grammar": "Substantiv, feminin. Artikel la. Anrede für eine Frau.",
+      "origin": "Signora ist die weibliche Form zu signore, aus lateinisch senior, „der Ältere“.",
       "note": "gn ist ein Laut. Man spricht si-NJO-ra, nicht sig-no-ra."
     },
     "figlio": {
       "pronunciation": "FI-ljo",
       "meaning": "der Sohn.",
       "grammar": "Substantiv, maskulin. Artikel il.",
+      "origin": "Figlio kommt von lateinisch filius, „Sohn“.",
       "note": "gli wird lj. Das g spricht man nicht extra."
     },
     "gli": {
       "pronunciation": "lji",
       "meaning": "die.",
       "grammar": "Bestimmter Artikel, maskulin Plural.",
+      "origin": "Gli gehört zur selben Familie wie il und geht auf lateinisch ille zurück, „jener“.",
       "note": "gli spaghetti heißt die Spaghetti. Der Laut ist lj."
     },
     "notte": {
       "pronunciation": "NOT-te",
       "meaning": "die Nacht.",
       "grammar": "Substantiv, feminin. Artikel la.",
+      "origin": "Notte kommt von lateinisch nox, noctis.",
+      "source": "https://www.treccani.it/vocabolario/notte/",
       "note": "Das doppelte t hält man kurz an. note mit einem t wäre die Note."
     },
     "città": {
       "pronunciation": "tschit-TA",
       "meaning": "die Stadt.",
       "grammar": "Substantiv, feminin. Artikel la. Der Akzent bleibt im Plural: le città.",
+      "origin": "Città kommt von lateinisch civitas, „Bürgerschaft, Stadt“.",
       "note": "ci wird tsch. Der Akzent zeigt die Betonung auf der letzten Silbe. Das doppelte t hält man an."
     },
     "ho": {
       "pronunciation": "o",
       "meaning": "ich habe.",
       "grammar": "Indikativ Präsens, 1. Person Singular von avere.",
+      "origin": "Form von avere. Avere kommt von lateinisch habere, „haben“. Das b ist weggefallen.",
       "note": "Das h ist stumm. ho klingt o."
     },
     "hai": {
       "pronunciation": "ai",
       "meaning": "du hast.",
       "grammar": "Indikativ Präsens, 2. Person Singular von avere.",
+      "origin": "Form von avere. Avere kommt von lateinisch habere, „haben“.",
       "note": "Das h ist stumm."
     },
     "ha": {
       "pronunciation": "a",
       "meaning": "er/sie hat; Sie haben.",
       "grammar": "Indikativ Präsens, 3. Person Singular von avere. Dieselbe Form gilt für Lei.",
+      "origin": "Form von avere. Avere kommt von lateinisch habere, „haben“.",
       "note": "Das h ist stumm."
     },
     "abbiamo": {
       "pronunciation": "ab-BYA-mo",
       "meaning": "wir haben.",
       "grammar": "Indikativ Präsens, 1. Person Plural von avere.",
+      "origin": "Form von avere. Avere kommt von lateinisch habere, „haben“.",
       "note": "Die Betonung liegt auf der Mitte."
     },
     "avete": {
       "pronunciation": "a-VE-te",
       "meaning": "ihr habt.",
       "grammar": "Indikativ Präsens, 2. Person Plural von avere.",
+      "origin": "Form von avere. Avere kommt von lateinisch habere, „haben“.",
       "note": "Die ihr-Form unter Vertrauten."
     },
     "hanno": {
       "pronunciation": "AN-no",
       "meaning": "sie haben.",
       "grammar": "Indikativ Präsens, 3. Person Plural von avere.",
+      "origin": "Form von avere. Avere kommt von lateinisch habere, „haben“.",
       "note": "Das h ist stumm. Das doppelte n hält man kurz an."
     },
     "avere": {
       "pronunciation": "a-VE-re",
       "meaning": "haben.",
       "grammar": "Infinitiv. Unregelmäßiges Verb.",
+      "origin": "Avere kommt von lateinisch habere, „haben“. Das b ist weggefallen, das h bleibt stumm.",
       "note": "An der Rezeption: ho una prenotazione, ich habe eine Reservierung."
     },
     "una": {
       "pronunciation": "U-na",
       "meaning": "eine.",
       "grammar": "Unbestimmter Artikel, feminin Singular.",
+      "origin": "Una kommt von lateinisch una, „eine“.",
       "note": "Steht vor weiblichen Nomen: una prenotazione, una camera."
     },
     "prenotazione": {
       "pronunciation": "pre-no-ta-TSYO-ne",
       "meaning": "die Reservierung.",
       "grammar": "Substantiv, feminin. Artikel la. Plural: le prenotazioni.",
+      "origin": "Gebildet aus pre, „im Voraus“, und notare, „aufschreiben“.",
       "note": "Damit meldet man an der Rezeption, dass das Zimmer bestellt ist."
     },
     "prenotazioni": {
       "pronunciation": "pre-no-ta-TSYO-ni",
       "meaning": "die Reservierungen.",
       "grammar": "Substantiv, feminin, Plural von prenotazione. Artikel: le.",
+      "origin": "Wie prenotazione aus pre und notare, „vorher aufschreiben“.",
       "note": "Mehrere Buchungen."
     },
     "camera": {
@@ -1396,6 +1478,7 @@
       "pronunciation": "DOP-pya",
       "meaning": "doppelt; Doppelzimmer.",
       "grammar": "Adjektiv, feminin Singular, zu camera.",
+      "origin": "Feminin zu doppio. Doppio kommt von lateinisch duplus, „doppelt“.",
       "note": "Una camera doppia ist ein Zimmer für zwei. Das doppelte p hält man kurz an."
     },
     "notti": {
@@ -1410,60 +1493,70 @@
       "pronunciation": "a",
       "meaning": "um, an.",
       "grammar": "Präposition.",
+      "origin": "A kommt von lateinisch ad, „zu, an“.",
       "note": "In a che ora fragt a nach der Uhrzeit."
     },
     "ora": {
       "pronunciation": "O-ra",
       "meaning": "die Stunde; die Uhrzeit.",
       "grammar": "Substantiv, feminin. Artikel l’ora.",
+      "origin": "Ora kommt von lateinisch hora, „Stunde“.",
       "note": "A che ora è …? heißt Um wie viel Uhr ist …?"
     },
     "è": {
       "pronunciation": "è",
       "meaning": "ist.",
       "grammar": "Indikativ Präsens, 3. Person Singular von essere.",
+      "origin": "È kommt von lateinisch est, „ist“.",
       "note": "Der Akzent unterscheidet è, „ist“, von e, „und“."
     },
     "colazione": {
       "pronunciation": "ko-la-TSYO-ne",
       "meaning": "das Frühstück.",
       "grammar": "Substantiv, feminin. Artikel la. Plural: le colazioni.",
+      "origin": "Colazione kommt von lateinisch collatio, ursprünglich das gemeinsame Einnehmen einer Mahlzeit.",
       "note": "Im Hotel ist la colazione das Frühstück."
     },
     "colazioni": {
       "pronunciation": "ko-la-TSYO-ni",
       "meaning": "die Frühstücke.",
       "grammar": "Substantiv, feminin, Plural von colazione. Artikel: le.",
+      "origin": "Wie colazione aus lateinisch collatio.",
       "note": "Im Hotel bleibt es meist bei la colazione."
     },
     "dov'è": {
       "pronunciation": "do-VÈ",
       "meaning": "wo ist.",
       "grammar": "dove, „wo“, und è, „ist“. Das e von dove fällt vor è weg.",
+      "origin": "Dove kommt von lateinisch ubi, „wo“. È kommt von est, „ist“.",
       "note": "Die Frage nach dem Ort: Dov’è l’ascensore?"
     },
     "l'ascensore": {
       "pronunciation": "l’a-shen-SO-re",
       "meaning": "der Aufzug.",
       "grammar": "l’ ist der Artikel lo vor Vokal. ascensore ist maskulin. Plural: gli ascensori.",
+      "origin": "Ascensore gehört zu ascendere, „hinaufsteigen“, aus lateinisch ascendere.",
       "note": "sc vor e wird sch."
     },
     "ascensori": {
       "pronunciation": "a-shen-SO-ri",
       "meaning": "die Aufzüge.",
       "grammar": "Substantiv, maskulin, Plural von ascensore. Artikel: gli.",
+      "origin": "Wie ascensore zu ascendere, „hinaufsteigen“, aus lateinisch ascendere.",
       "note": "sc vor e wird sch."
     },
     "buonanotte": {
       "pronunciation": "bwo-na-NOT-te",
       "meaning": "gute Nacht.",
       "grammar": "Gruß am Abend, aus buona und notte.",
+      "origin": "Zusammengesetzt aus buona und notte. Notte kommt von lateinisch nox, „Nacht“.",
       "note": "Beim Zu-Bett-Gehen. Das doppelte t hält man kurz an."
     },
     "oggi": {
       "pronunciation": "O-dji",
       "meaning": "heute.",
       "grammar": "Adverb der Zeit.",
+      "origin": "Oggi kommt von lateinisch hodie, „heute“, aus hoc die, „an diesem Tag“.",
       "note": "ggi wird dsch. Partiamo oggi heißt wir reisen heute ab."
     },
     "partire": {
@@ -1478,36 +1571,48 @@
       "pronunciation": "PAR-to",
       "meaning": "ich reise ab.",
       "grammar": "Indikativ Präsens, 1. Person Singular von partire.",
+      "origin": "Form von partire. Partire kommt von lateinisch partire, „teilen“.",
+      "source": "https://www.treccani.it/vocabolario/partire/",
       "note": "Die eigene Abreise."
     },
     "parti": {
       "pronunciation": "PAR-ti",
       "meaning": "du reist ab.",
       "grammar": "Indikativ Präsens, 2. Person Singular von partire.",
+      "origin": "Form von partire. Partire kommt von lateinisch partire, „teilen“.",
+      "source": "https://www.treccani.it/vocabolario/partire/",
       "note": "Die du-Form."
     },
     "parte": {
       "pronunciation": "PAR-te",
       "meaning": "er/sie reist ab; Sie reisen ab.",
       "grammar": "Indikativ Präsens, 3. Person Singular von partire. Dieselbe Form gilt für Lei.",
+      "origin": "Form von partire. Partire kommt von lateinisch partire, „teilen“.",
+      "source": "https://www.treccani.it/vocabolario/partire/",
       "note": "Für eine Person oder die höfliche Anrede."
     },
     "partiamo": {
       "pronunciation": "par-TYA-mo",
       "meaning": "wir reisen ab.",
       "grammar": "Indikativ Präsens, 1. Person Plural von partire.",
+      "origin": "Form von partire. Partire kommt von lateinisch partire, „teilen“.",
+      "source": "https://www.treccani.it/vocabolario/partire/",
       "note": "Die zwei Gäste sagen das gemeinsam an der Rezeption."
     },
     "partite": {
       "pronunciation": "par-TI-te",
       "meaning": "ihr reist ab.",
       "grammar": "Indikativ Präsens, 2. Person Plural von partire.",
+      "origin": "Form von partire. Partire kommt von lateinisch partire, „teilen“.",
+      "source": "https://www.treccani.it/vocabolario/partire/",
       "note": "Die ihr-Form unter Vertrauten."
     },
     "partono": {
       "pronunciation": "PAR-to-no",
       "meaning": "sie reisen ab.",
       "grammar": "Indikativ Präsens, 3. Person Plural von partire.",
+      "origin": "Form von partire. Partire kommt von lateinisch partire, „teilen“.",
+      "source": "https://www.treccani.it/vocabolario/partire/",
       "note": "Für eine Gruppe, über die man spricht."
     },
     "l'uscita": {
@@ -1544,6 +1649,7 @@
       "pronunciation": "ar-ri-ve-DER-tchi",
       "meaning": "auf Wiedersehen.",
       "grammar": "Abschiedsgruß, aus a, rivedere und ci.",
+      "origin": "Arrivederci ist a rivederci, „bis zum Wiedersehen“: a, das Verb rivedere und ci, „uns“.",
       "note": "ci am Ende wird tschi. Man sagt es beim Weggehen."
     }
   }
