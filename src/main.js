@@ -697,7 +697,8 @@ function chatGptUrl() {
     grokSystemPrompt(),
     "Der Lernende übt jetzt mündlich. Halte die Antworten kurz, damit sie sich nachsprechen lassen.",
   ].join("\n\n");
-  return `https://chatgpt.com/?${new URLSearchParams({ q: prompt }).toString()}`;
+  const params = new URLSearchParams({ "temporary-chat": "true", q: prompt });
+  return `https://chatgpt.com/?${params.toString()}`;
 }
 
 function grokSystemPrompt() {
