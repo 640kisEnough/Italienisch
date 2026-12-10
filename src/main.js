@@ -692,6 +692,14 @@ function chapterBrief() {
   return lines.join("\n");
 }
 
+function chatGptUrl() {
+  const prompt = [
+    grokSystemPrompt(),
+    "Der Lernende übt jetzt mündlich. Halte die Antworten kurz, damit sie sich nachsprechen lassen.",
+  ].join("\n\n");
+  return `https://chatgpt.com/?${new URLSearchParams({ q: prompt }).toString()}`;
+}
+
 function grokSystemPrompt() {
   return [
     "Du bist ein geduldiger Italienischlehrer für Deutschsprachige.",
@@ -773,11 +781,20 @@ function renderGrok() {
   heading.textContent = "Üben mit OpenAI";
   const hint = document.createElement("p");
   hint.className = "hint";
-  hint.textContent = "OpenAI kennt dieses Kapitel und korrigiert dich.";
+  hint.textContent = "OpenAI kennt dieses Kapitel und korrigiert dich. Mündlich öffnet ChatGPT mit diesem Kapitel.";
   const openKey = document.createElement("button");
   openKey.type = "button";
   openKey.className = "grok-account";
   openKey.textContent = "Schlüssel";
+  const voice = document.createElement("a");
+  voice.className = "grok-account";
+  voice.href = chatGptUrl();
+  voice.target = "_blank";
+  voice.rel = "noopener noreferrer";
+  voice.textContent = "Mündlich";
+  const toolRow = document.createElement("div");
+  toolRow.className = "grok-actions";
+  toolRow.append(openKey, voice);
   const keyDialog = document.createElement("dialog");
   keyDialog.className = "key-dialog";
   keyDialog.setAttribute("aria-labelledby", "keyDialogTitle");
@@ -987,7 +1004,7 @@ function renderGrok() {
   keyForm.append(account, keyField, reveal, keyButton);
   keyBody.append(keyNote, keyForm, keyStatus, confirmPanel);
   keyDialog.append(keyHead, keyBody);
-  box.append(heading, hint, openKey, log, compose, keyDialog);
+  box.append(heading, hint, toolRow, log, compose, keyDialog);
   refreshKey();
   return box;
 }

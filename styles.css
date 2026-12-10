@@ -76,7 +76,7 @@ button:focus-visible {
 
 .key-dialog { width: min(640px, calc(100% - 32px)); }
 
-.grok-box > .grok-account { margin-top: 12px; }
+.grok-actions .grok-account { text-decoration: none; }
 
 .key-confirm p { margin: 0; }
 
