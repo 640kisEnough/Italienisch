@@ -244,14 +244,7 @@ function renderToolbar() {
       ? "Italienisch in den Sätzen ausblenden"
       : "Italienisch in den Sätzen einblenden";
     document.querySelectorAll(".phrase .listen").forEach((button) => {
-      const number = button.dataset.sentenceNumber || "";
-      const sentence = button.dataset.speak || "";
-      button.setAttribute(
-        "aria-label",
-        visible
-          ? `Satz ${number} auf Italienisch vorlesen: ${sentence}`
-          : `Satz ${number} auf Italienisch vorlesen`,
-      );
+      button.setAttribute("aria-label", phraseListenLabel(button, visible));
     });
     announce(visible
       ? "Italienische Dialogsätze und die Aussprache eingeblendet."
@@ -286,20 +279,42 @@ function renderPhrases() {
     german.lang = "de";
     german.textContent = phrase.german;
     text.append(italian, pronunciation, german);
-    const listen = document.createElement("button");
-    listen.type = "button";
-    listen.className = "listen";
-    listen.dataset.speak = phrase.italian;
-    listen.dataset.sentenceNumber = String(index + 1);
-    listen.setAttribute("aria-pressed", "false");
-    listen.setAttribute("aria-label", `Satz ${index + 1} auf Italienisch vorlesen: ${phrase.italian}`);
-    listen.title = "Vorlesen";
-    listen.textContent = "▶";
-    listen.addEventListener("click", () => speakSentence(listen));
-    article.append(num, text, listen);
+    const controls = document.createElement("div");
+    controls.className = "listen-pair";
+    controls.append(
+      phraseListenButton(phrase, index, "normal"),
+      phraseListenButton(phrase, index, "slow"),
+    );
+    article.append(num, text, controls);
     section.append(article);
   });
   return section;
+}
+
+function phraseListenLabel(button, visible) {
+  const number = button.dataset.sentenceNumber || "";
+  const sentence = button.dataset.speak || "";
+  const tempo = button.dataset.tempo === "slow" ? "verlangsamt" : "in normalem Tempo";
+  return visible
+    ? `Satz ${number} ${tempo} auf Italienisch vorlesen: ${sentence}`
+    : `Satz ${number} ${tempo} auf Italienisch vorlesen`;
+}
+
+function phraseListenButton(phrase, index, tempo) {
+  const button = document.createElement("button");
+  const slow = tempo === "slow";
+  button.type = "button";
+  button.className = slow ? "listen listen-slow" : "listen";
+  button.dataset.speak = phrase.italian;
+  button.dataset.sentenceNumber = String(index + 1);
+  button.dataset.tempo = tempo;
+  button.dataset.rate = slow ? "0.7" : "1";
+  button.setAttribute("aria-pressed", "false");
+  button.setAttribute("aria-label", phraseListenLabel(button, true));
+  button.title = slow ? "Verlangsamt" : "Normal";
+  button.textContent = slow ? "▶ langsam" : "▶";
+  button.addEventListener("click", () => speakSentence(button));
+  return button;
 }
 
 function pairTable() {
@@ -523,6 +538,8 @@ function speakSentence(button) {
   const utterance = new SpeechSynthesisUtterance(button.dataset.speak || "");
   utterance.lang = "it-IT";
   utterance.voice = voice;
+  const rate = Number(button.dataset.rate);
+  utterance.rate = Number.isFinite(rate) && rate > 0 ? rate : 1;
   activeUtterance = utterance;
   utterance.onend = () => {
     if (generation === speakGeneration) button.setAttribute("aria-pressed", "false");
