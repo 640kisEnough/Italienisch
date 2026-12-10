@@ -695,7 +695,10 @@ function chatGptUrl() {
     grokSystemPrompt(),
     "Der Lernende übt jetzt mündlich. Halte die Antworten kurz, damit sie sich nachsprechen lassen.",
   ].join("\n\n");
-  const params = new URLSearchParams({ "temporary-chat": "true", q: prompt });
+  const params = new URLSearchParams();
+  params.set("q", prompt);
+  params.set("temporary-chat", "true");
+  params.set("disable_auto_send", "true");
   return `https://chatgpt.com/?${params.toString()}`;
 }
 
@@ -780,7 +783,7 @@ function renderGrok() {
   heading.textContent = "Üben mit OpenAI";
   const hint = document.createElement("p");
   hint.className = "hint";
-  hint.textContent = "OpenAI kennt dieses Kapitel und korrigiert dich. Mündlich öffnet ChatGPT mit diesem Kapitel.";
+  hint.textContent = "OpenAI kennt dieses Kapitel und korrigiert dich. Mündlich öffnet einen temporären Chat. Dort die Nachricht absenden.";
   const openKey = document.createElement("button");
   openKey.type = "button";
   openKey.className = "grok-account";
@@ -789,7 +792,7 @@ function renderGrok() {
   voice.className = "grok-account";
   voice.href = chatGptUrl();
   voice.target = "_blank";
-  voice.rel = "noopener noreferrer";
+  voice.rel = "noopener";
   voice.textContent = "Mündlich";
   const toolRow = document.createElement("div");
   toolRow.className = "grok-actions";
