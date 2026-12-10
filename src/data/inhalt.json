@@ -5,6 +5,7 @@
       "struktur": "dialog",
       "ready": true,
       "number": "01",
+      "mark": "Legacy",
       "title": "Ordinare un caffè",
       "eyebrow": "Italiano per il viaggio",
       "summary": "Eine Lektion zum Bestellen von Espresso und Gebäck",
