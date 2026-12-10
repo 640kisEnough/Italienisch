@@ -152,6 +152,7 @@ const strukturNamen = {
   dialog: "Dialog",
   pronomen: "Pronomen",
   aussprache: "Aussprache",
+  zahlen: "Zahlen",
 };
 
 function strukturName(struktur) {
@@ -1079,6 +1080,61 @@ function renderPronounLesson() {
   page.replaceChildren(...parts);
 }
 
+function renderNumberLesson() {
+  const lead = document.createElement("p");
+  lead.className = "pronoun-lead";
+  lead.textContent = kapitel.lead || "";
+  const groups = document.createElement("div");
+  groups.className = "pronoun-groups";
+  (kapitel.groups || []).forEach((group) => {
+    const section = document.createElement("section");
+    section.className = "pronoun-group";
+    const label = document.createElement("h2");
+    label.className = "section-label";
+    label.textContent = group.label;
+    section.append(label);
+    (group.items || []).forEach((item) => {
+      const row = document.createElement("article");
+      row.className = "number-row";
+      const digit = document.createElement("span");
+      digit.className = "num num-zahlen";
+      digit.textContent = item.value;
+      const body = document.createElement("div");
+      const italian = document.createElement("div");
+      italian.className = "it";
+      italian.lang = "it";
+      fillItalian(italian, item.italian);
+      const pronunciation = document.createElement("div");
+      pronunciation.className = "pron";
+      pronunciation.textContent = item.pronunciation;
+      const german = document.createElement("div");
+      german.className = "translation";
+      german.textContent = item.german;
+      body.append(italian, pronunciation, german);
+      if (item.note) {
+        const note = document.createElement("p");
+        note.className = "pronoun-note";
+        note.textContent = item.note;
+        body.append(note);
+      }
+      const listen = document.createElement("button");
+      listen.type = "button";
+      listen.className = "listen";
+      listen.dataset.speak = item.italian;
+      listen.textContent = "▶";
+      listen.setAttribute("aria-pressed", "false");
+      listen.setAttribute("aria-label", `${item.italian} auf Italienisch vorlesen`);
+      listen.addEventListener("click", () => speakSentence(listen));
+      row.append(digit, body, listen);
+      section.append(row);
+    });
+    groups.append(section);
+  });
+  const parts = [renderHero(), lead, groups];
+  if (kapitel.footerNote || kapitel.footerSignoff) parts.push(renderFooter());
+  page.replaceChildren(...parts);
+}
+
 function renderSoundLesson() {
   const lead = document.createElement("p");
   lead.className = "pronoun-lead";
@@ -1187,6 +1243,10 @@ function render() {
   }
   if (kapitel.struktur === "aussprache") {
     renderSoundLesson();
+    return;
+  }
+  if (kapitel.struktur === "zahlen") {
+    renderNumberLesson();
     return;
   }
   renderUnsupported();
