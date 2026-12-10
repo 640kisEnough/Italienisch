@@ -64,7 +64,19 @@ function openNote(button) {
   setRow("wordMeaning", info.meaning);
   setRow("wordGrammar", info.grammar);
   setRow("wordExtra", info.note);
+  const origin = (info.origin || "").trim();
+  const originButton = document.getElementById("wordOriginButton");
+  const originPanel = document.getElementById("wordOrigin");
+  const originText = document.getElementById("wordOriginText");
   const source = document.getElementById("wordSource");
+  originPanel.hidden = true;
+  originButton.setAttribute("aria-expanded", "false");
+  originText.textContent = origin;
+  if (origin) {
+    originButton.hidden = false;
+  } else {
+    originButton.hidden = true;
+  }
   if (info.source) {
     source.href = info.source;
     source.hidden = false;
@@ -344,26 +356,16 @@ function renderFooter() {
   return footer;
 }
 
+let activeUtterance = null;
+
 function italianVoice() {
-  return speechSynthesis.getVoices().find((voice) => (voice.lang || "").toLowerCase().startsWith("it")) || null;
+  const voices = speechSynthesis.getVoices();
+  return voices.find((voice) => voice.localService && (voice.lang || "").toLowerCase().startsWith("it"))
+    || voices.find((voice) => (voice.lang || "").toLowerCase().startsWith("it"))
+    || null;
 }
 
-function ensureVoices() {
-  const current = speechSynthesis.getVoices();
-  if (current.length) return Promise.resolve(current);
-  return new Promise((resolve) => {
-    let settled = false;
-    const finish = () => {
-      if (settled) return;
-      settled = true;
-      resolve(speechSynthesis.getVoices());
-    };
-    speechSynthesis.addEventListener("voiceschanged", finish, { once: true });
-    window.setTimeout(finish, 800);
-  });
-}
-
-async function speakSentence(button) {
+function speakSentence(button) {
   if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
     announce("Vorlesen wird von diesem Browser nicht unterstützt.");
     return;
@@ -371,16 +373,15 @@ async function speakSentence(button) {
   const generation = ++speakGeneration;
   document.querySelectorAll(".listen").forEach((item) => item.setAttribute("aria-pressed", "false"));
   speechSynthesis.cancel();
-  await ensureVoices();
-  if (generation !== speakGeneration) return;
   const voice = italianVoice();
   if (!voice) {
-    announce("Auf diesem Gerät ist keine italienische Stimme verfügbar. Der Satz wird deshalb nicht vorgelesen.");
+    announce("Dieser Browser hat keine italienische Stimme. Bitte die Seite in Chrome öffnen. Eine deutsche Stimme lese ich nicht vor.");
     return;
   }
   const utterance = new SpeechSynthesisUtterance(button.dataset.speak || "");
   utterance.lang = "it-IT";
   utterance.voice = voice;
+  activeUtterance = utterance;
   utterance.onend = () => {
     if (generation === speakGeneration) button.setAttribute("aria-pressed", "false");
   };
@@ -392,13 +393,16 @@ async function speakSentence(button) {
     announce("Die italienische Stimme konnte den Satz gerade nicht vorlesen. Bitte versuche es noch einmal.");
   };
   button.setAttribute("aria-pressed", "true");
-  window.setTimeout(() => {
-    if (generation !== speakGeneration) return;
-    speechSynthesis.speak(utterance);
-  }, 60);
+  speechSynthesis.speak(utterance);
 }
 
 function bindDialog() {
+  document.getElementById("wordOriginButton").addEventListener("click", () => {
+    const panel = document.getElementById("wordOrigin");
+    const open = panel.hidden;
+    panel.hidden = !open;
+    document.getElementById("wordOriginButton").setAttribute("aria-expanded", String(open));
+  });
   document.getElementById("wordClose").addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", (event) => {
     if (event.target !== dialog) return;

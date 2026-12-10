@@ -25,7 +25,11 @@
       <div id="wordGrammarRow"><dt>Grammatik</dt><dd id="wordGrammar"></dd></div>
       <div id="wordExtraRow"><dt>Hinweis</dt><dd id="wordExtra" class="pop-extra"></dd></div>
     </dl>
-    <a class="source-link" id="wordSource" target="_blank" rel="noopener noreferrer" hidden>Wortherkunft bei Treccani</a>
+    <button class="source-link" id="wordOriginButton" type="button" aria-expanded="false" aria-controls="wordOrigin" hidden>Wortherkunft bei Treccani</button>
+    <div id="wordOrigin" class="origin" hidden>
+      <p id="wordOriginText"></p>
+      <a id="wordSource" target="_blank" rel="noopener noreferrer" hidden>Eintrag bei Treccani</a>
+    </div>
   </div>
 </dialog>
 <div class="live" id="liveStatus" aria-live="polite"></div>

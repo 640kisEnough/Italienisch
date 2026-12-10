@@ -397,7 +397,32 @@ dialog::backdrop { background: #102e2a88; }
 
 .pop-extra { color: var(--muted); }
 
-.source-link { display: inline-block; margin-top: 2px; font-size: 0.87rem; }
+[hidden] { display: none !important; }
+
+button.source-link {
+  display: inline-block;
+  margin-top: 2px;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: var(--green);
+  font-size: 0.95rem;
+  font-weight: 750;
+  text-align: left;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.origin {
+  margin-top: 8px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--mint);
+}
+
+.origin p { margin: 0 0 8px; }
+
+#wordSource { font-size: 0.87rem; }
 
 .live {
   position: absolute;
