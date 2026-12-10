@@ -455,25 +455,31 @@
             {
               "pattern": "ce, ci",
               "sound": "tsch",
-              "example": "ciao",
-              "pronunciation": "tschau",
-              "german": "hallo, tschüss",
-              "note": "Das i zeigt den Laut tsch. In ciao spricht man es nicht als extra i."
+              "examples": [
+                { "italian": "ciao", "pronunciation": "tschau", "german": "hallo, tschüss" },
+                { "italian": "cena", "pronunciation": "TSCHE-na", "german": "das Abendessen" },
+                { "italian": "cinema", "pronunciation": "TSCI-ne-ma", "german": "das Kino" }
+              ],
+              "note": "Das i ist oft nur das Zeichen für tsch und wird nicht als extra Silbe gesprochen: ciao klingt tschau. Steht das i selbst als Vokal, hört man es: cinema klingt TSCI-ne-ma."
             },
             {
               "pattern": "ca, co, cu",
               "sound": "k",
-              "example": "caffè",
-              "pronunciation": "kaf-FE",
-              "german": "der Kaffee"
+              "examples": [
+                { "italian": "caffè", "pronunciation": "kaf-FE", "german": "der Kaffee" },
+                { "italian": "casa", "pronunciation": "KA-sa", "german": "das Haus" },
+                { "italian": "conto", "pronunciation": "KON-to", "german": "die Rechnung" }
+              ]
             },
             {
               "pattern": "che, chi",
               "sound": "k",
-              "example": "che",
-              "pronunciation": "ke",
-              "german": "was",
-              "note": "Das h hält das c hart und wird nicht gesprochen."
+              "examples": [
+                { "italian": "che", "pronunciation": "ke", "german": "was" },
+                { "italian": "chi", "pronunciation": "ki", "german": "wer" },
+                { "italian": "perché", "pronunciation": "per-KE", "german": "weil, warum" }
+              ],
+              "note": "Das h spricht man nicht. Es hält c vor e und i hart. Sonst klänge perché wie per-TSCHE."
             }
           ]
         },
@@ -483,24 +489,31 @@
             {
               "pattern": "ge, gi",
               "sound": "dsch",
-              "example": "gelato",
-              "pronunciation": "dsche-LA-to",
-              "german": "das Eis"
+              "examples": [
+                { "italian": "gelato", "pronunciation": "dsche-LA-to", "german": "das Speiseeis" },
+                { "italian": "giorno", "pronunciation": "DSCHOR-no", "german": "der Tag" },
+                { "italian": "giro", "pronunciation": "DSHI-ro", "german": "die Runde" }
+              ],
+              "note": "Wie bei ci: in giorno zeigt das i nur den Laut dsch. In giro ist das i der Vokal."
             },
             {
               "pattern": "ga, go, gu",
               "sound": "g",
-              "example": "grazie",
-              "pronunciation": "GRA-tsje",
-              "german": "danke"
+              "examples": [
+                { "italian": "grazie", "pronunciation": "GRA-tsje", "german": "danke" },
+                { "italian": "gatto", "pronunciation": "GAT-to", "german": "die Katze" },
+                { "italian": "gusto", "pronunciation": "GU-sto", "german": "der Geschmack" }
+              ]
             },
             {
               "pattern": "ghe, ghi",
               "sound": "g",
-              "example": "spaghetti",
-              "pronunciation": "spa-GET-ti",
-              "german": "die Spaghetti",
-              "note": "Das h hält das g hart. Das doppelte t hält man kurz an."
+              "examples": [
+                { "italian": "spaghetti", "pronunciation": "spa-GET-ti", "german": "die Spaghetti" },
+                { "italian": "funghi", "pronunciation": "FUN-gi", "german": "die Pilze" },
+                { "italian": "ghiaccio", "pronunciation": "GJAT-tscho", "german": "das Eis" }
+              ],
+              "note": "Das h spricht man nicht. Es hält g vor e und i hart. In spaghetti hört man g, nicht dsch."
             }
           ]
         },
@@ -510,17 +523,21 @@
             {
               "pattern": "sce, sci",
               "sound": "sch",
-              "example": "pesce",
-              "pronunciation": "PE-she",
-              "german": "der Fisch",
-              "note": "Das i zeigt den Laut sch. In pesce hört man kein extra i."
+              "examples": [
+                { "italian": "pesce", "pronunciation": "PE-she", "german": "der Fisch" },
+                { "italian": "scena", "pronunciation": "SCHE-na", "german": "die Szene" },
+                { "italian": "prosciutto", "pronunciation": "pro-SCHUT-to", "german": "der Schinken" }
+              ],
+              "note": "Vor u zeigt das i nur den Laut sch: prosciutto klingt pro-SCHUT-to, ohne extra i."
             },
             {
               "pattern": "sca, sco, scu",
               "sound": "sk",
-              "example": "scuola",
-              "pronunciation": "SKUO-la",
-              "german": "die Schule"
+              "examples": [
+                { "italian": "scuola", "pronunciation": "SKUO-la", "german": "die Schule" },
+                { "italian": "scarpa", "pronunciation": "SKAR-pa", "german": "der Schuh" },
+                { "italian": "disco", "pronunciation": "DIS-ko", "german": "die Disko" }
+              ]
             }
           ]
         }
@@ -544,18 +561,22 @@
             {
               "pattern": "gn",
               "sound": "nj",
-              "example": "buongiorno",
-              "pronunciation": "buon-DJOR-no",
-              "german": "guten Tag",
-              "note": "g und n spricht man nicht getrennt. Der Laut liegt bei nj."
+              "examples": [
+                { "italian": "buongiorno", "pronunciation": "buon-DJOR-no", "german": "guten Tag" },
+                { "italian": "bagno", "pronunciation": "BA-njo", "german": "das Bad" },
+                { "italian": "signora", "pronunciation": "si-NJO-ra", "german": "die Dame" }
+              ],
+              "note": "g und n sind ein einziger Laut, etwa nj. signora spricht man si-NJO-ra, nicht sig-no-ra."
             },
             {
               "pattern": "gli",
               "sound": "lj",
-              "example": "famiglia",
-              "pronunciation": "fa-MI-lja",
-              "german": "die Familie",
-              "note": "Das g spricht man nicht extra. gli klingt wie lj in Familie."
+              "examples": [
+                { "italian": "famiglia", "pronunciation": "fa-MI-lja", "german": "die Familie" },
+                { "italian": "figlio", "pronunciation": "FI-ljo", "german": "der Sohn" },
+                { "italian": "gli", "pronunciation": "lji", "german": "die" }
+              ],
+              "note": "gli ist ein Laut, etwa lj. Das g spricht man nicht extra. gli allein ist der Artikel „die“ für männliche Wörter im Plural: gli spaghetti."
             }
           ]
         },
@@ -566,19 +587,23 @@
               "pattern": "doppelter Buchstabe",
               "patternLang": "de",
               "sound": "länger halten",
-              "example": "palla",
-              "pronunciation": "PAL-la",
-              "german": "der Ball",
-              "note": "pala mit einem l ist die Schaufel. palla mit ll ist der Ball."
+              "examples": [
+                { "italian": "palla", "pronunciation": "PAL-la", "german": "der Ball" },
+                { "italian": "notte", "pronunciation": "NOT-te", "german": "die Nacht" },
+                { "italian": "caffè", "pronunciation": "kaf-FE", "german": "der Kaffee" }
+              ],
+              "note": "Den Buchstaben kurz anhalten, nicht zweimal neu ansetzen. pala mit einem l ist die Schaufel, palla der Ball. note mit einem t wäre die Note, notte ist die Nacht."
             },
             {
               "pattern": "Akzent am Ende",
               "patternLang": "de",
               "sound": "letzte Silbe",
-              "example": "perché",
-              "pronunciation": "per-KE",
-              "german": "weil, warum",
-              "note": "Der Akzent markiert die betonte Silbe. Ebenso caffè und città."
+              "examples": [
+                { "italian": "perché", "pronunciation": "per-KE", "german": "weil, warum" },
+                { "italian": "caffè", "pronunciation": "kaf-FE", "german": "der Kaffee" },
+                { "italian": "città", "pronunciation": "tschit-TA", "german": "die Stadt" }
+              ],
+              "note": "Der Akzent steht fast immer auf der letzten Silbe und zeigt die Betonung. Ohne ihn läge sie meist auf der vorletzten Silbe: città ist tschit-TA, nicht TSCHIT-ta."
             }
           ]
         }
@@ -969,7 +994,7 @@
     },
     "gelato": {
       "pronunciation": "dsche-LA-to",
-      "meaning": "das Eis.",
+      "meaning": "das Speiseeis.",
       "grammar": "Substantiv, maskulin. Artikel il.",
       "note": "ge wird dsch."
     },
@@ -1008,6 +1033,126 @@
       "meaning": "weil; warum.",
       "grammar": "Konjunktion und Fragewort.",
       "note": "Der Akzent liegt auf der letzten Silbe und zeigt die Betonung."
+    },
+    "cena": {
+      "pronunciation": "TSCHE-na",
+      "meaning": "das Abendessen.",
+      "grammar": "Substantiv, feminin. Artikel la.",
+      "note": "ce wird tsch."
+    },
+    "cinema": {
+      "pronunciation": "TSCI-ne-ma",
+      "meaning": "das Kino.",
+      "grammar": "Substantiv, maskulin. Artikel il.",
+      "note": "ci wird tsch. Hier ist das i der Vokal der ersten Silbe."
+    },
+    "casa": {
+      "pronunciation": "KA-sa",
+      "meaning": "das Haus.",
+      "grammar": "Substantiv, feminin. Artikel la.",
+      "note": "ca wird k."
+    },
+    "chi": {
+      "pronunciation": "ki",
+      "meaning": "wer.",
+      "grammar": "Fragewort.",
+      "note": "ch wird k. Das h spricht man nicht."
+    },
+    "giorno": {
+      "pronunciation": "DSCHOR-no",
+      "meaning": "der Tag.",
+      "grammar": "Substantiv, maskulin. Artikel il.",
+      "note": "gi vor o: das i zeigt den Laut dsch und wird nicht extra gesprochen."
+    },
+    "giro": {
+      "pronunciation": "DSHI-ro",
+      "meaning": "die Runde.",
+      "grammar": "Substantiv, maskulin. Artikel il.",
+      "note": "gi wird dsch. Hier ist das i der Vokal."
+    },
+    "gatto": {
+      "pronunciation": "GAT-to",
+      "meaning": "die Katze.",
+      "grammar": "Substantiv, maskulin. Artikel il.",
+      "note": "ga wird g. Das doppelte t hält man kurz an."
+    },
+    "gusto": {
+      "pronunciation": "GU-sto",
+      "meaning": "der Geschmack.",
+      "grammar": "Substantiv, maskulin. Artikel il.",
+      "note": "gu wird g."
+    },
+    "funghi": {
+      "pronunciation": "FUN-gi",
+      "meaning": "die Pilze.",
+      "grammar": "Substantiv, maskulin, Plural von fungo.",
+      "note": "gh wird g. Das h spricht man nicht."
+    },
+    "ghiaccio": {
+      "pronunciation": "GJAT-tscho",
+      "meaning": "das Eis.",
+      "grammar": "Substantiv, maskulin. Artikel il.",
+      "note": "gh wird g. Das doppelte c vor dem o wird tsch."
+    },
+    "scena": {
+      "pronunciation": "SCHE-na",
+      "meaning": "die Szene.",
+      "grammar": "Substantiv, feminin. Artikel la.",
+      "note": "sce wird sch."
+    },
+    "prosciutto": {
+      "pronunciation": "pro-SCHUT-to",
+      "meaning": "der Schinken.",
+      "grammar": "Substantiv, maskulin. Artikel il.",
+      "note": "sci vor u wird sch. Das i spricht man nicht extra."
+    },
+    "scarpa": {
+      "pronunciation": "SKAR-pa",
+      "meaning": "der Schuh.",
+      "grammar": "Substantiv, feminin. Artikel la.",
+      "note": "sca wird sk."
+    },
+    "disco": {
+      "pronunciation": "DIS-ko",
+      "meaning": "die Disko.",
+      "grammar": "Substantiv, feminin. Artikel la.",
+      "note": "sco wird sk."
+    },
+    "bagno": {
+      "pronunciation": "BA-njo",
+      "meaning": "das Bad.",
+      "grammar": "Substantiv, maskulin. Artikel il.",
+      "note": "gn ist ein Laut, etwa nj."
+    },
+    "signora": {
+      "pronunciation": "si-NJO-ra",
+      "meaning": "die Dame.",
+      "grammar": "Substantiv, feminin. Artikel la. Anrede für eine Frau.",
+      "note": "gn ist ein Laut. Man spricht si-NJO-ra, nicht sig-no-ra."
+    },
+    "figlio": {
+      "pronunciation": "FI-ljo",
+      "meaning": "der Sohn.",
+      "grammar": "Substantiv, maskulin. Artikel il.",
+      "note": "gli wird lj. Das g spricht man nicht extra."
+    },
+    "gli": {
+      "pronunciation": "lji",
+      "meaning": "die.",
+      "grammar": "Bestimmter Artikel, maskulin Plural.",
+      "note": "gli spaghetti heißt die Spaghetti. Der Laut ist lj."
+    },
+    "notte": {
+      "pronunciation": "NOT-te",
+      "meaning": "die Nacht.",
+      "grammar": "Substantiv, feminin. Artikel la.",
+      "note": "Das doppelte t hält man kurz an. note mit einem t wäre die Note."
+    },
+    "città": {
+      "pronunciation": "tschit-TA",
+      "meaning": "die Stadt.",
+      "grammar": "Substantiv, feminin. Artikel la. Der Akzent bleibt im Plural: le città.",
+      "note": "ci wird tsch. Der Akzent zeigt die Betonung auf der letzten Silbe. Das doppelte t hält man an."
     }
   }
 }

@@ -706,33 +706,43 @@ button.source-link {
 
 .sound-row {
   display: grid;
-  grid-template-columns: minmax(7rem, 0.7fr) minmax(5rem, 0.45fr) minmax(0, 1.4fr) 44px;
-  align-items: center;
+  grid-template-columns: minmax(7rem, 0.55fr) minmax(5.5rem, 0.4fr) minmax(0, 1.8fr);
+  align-items: start;
   gap: 12px;
   padding: 12px 0;
   border-top: 1px solid var(--line);
 }
+
+.sound-word {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 8px;
+}
+
+.sound-word + .sound-word { margin-top: 8px; }
 
 .sound-row:first-of-type { border-top: 0; }
 
 .sound-pattern {
   font-size: 1.15rem;
   font-weight: 750;
+  padding-top: 8px;
 }
 
 .sound-value {
   color: var(--green);
   font-weight: 750;
+  padding-top: 8px;
 }
 
 @media (max-width: 760px) {
   .lower { grid-template-columns: 1fr; }
   .pronoun-groups { grid-template-columns: 1fr; }
-  .sound-row { grid-template-columns: minmax(0, 1fr) 44px; }
-  .sound-pattern { grid-column: 1; grid-row: 1; }
-  .sound-value { grid-column: 1; grid-row: 2; }
-  .sound-example { grid-column: 1; grid-row: 3; }
-  .sound-row .listen { grid-column: 2; grid-row: 1 / span 3; }
+  .sound-row { grid-template-columns: 1fr; }
+  .sound-pattern,
+  .sound-value,
+  .sound-example { grid-column: 1; grid-row: auto; }
   .sun { right: 7%; width: 48px; height: 48px; }
   .phrase { grid-template-columns: 34px minmax(0, 1fr) 44px; gap: 9px; padding: 14px 12px; }
   .num { width: 30px; height: 30px; }
