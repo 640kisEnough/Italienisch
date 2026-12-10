@@ -39,6 +39,16 @@ export const islands = [
         german: "Ich hätte gern einen Espresso und ein Cornetto.",
       },
       {
+        italian: "E per me un caffè macchiato, per favore.",
+        pronunciation: "e per me un kaf-FE mak-KYA-to, per fa-VO-re",
+        german: "Und für mich einen Caffè macchiato, bitte.",
+      },
+      {
+        italian: "Un bicchiere d’acqua, per favore.",
+        pronunciation: "un bi-KYE-re DAK-kwa, per fa-VO-re",
+        german: "Ein Glas Wasser, bitte.",
+      },
+      {
         italian: "Che cosa mi consiglia?",
         pronunciation: "ke KOH-sa mi kon-SIL-ya",
         german: "Was empfehlen Sie mir?",
@@ -101,7 +111,7 @@ export const wordNotes = {
     pronunciation: "un",
     meaning: "ein.",
     grammar: "Unbestimmter Artikel, maskulin Singular.",
-    note: "Steht hier vor männlichen Nomen: un tavolo, un caffè, un cornetto.",
+    note: "Steht hier vor männlichen Nomen: un tavolo, un caffè, un cornetto, un bicchiere.",
   },
   tavolo: {
     pronunciation: "TA-vo-lo",
@@ -161,6 +171,30 @@ export const wordNotes = {
     note: "Das Doppel-t deutlich sprechen.",
     origin: "Verkleinerungsform von corno („Horn“); der Name erinnert an die gebogene Form.",
     source: TRECCANI.cornetto,
+  },
+  me: {
+    pronunciation: "me",
+    meaning: "mich.",
+    grammar: "Betontes Personalpronomen, 1. Person Singular.",
+    note: "Nach per: per me = für mich. Anders als das unbetonte mi steht me, wenn die Person betont ist.",
+  },
+  macchiato: {
+    pronunciation: "mak-KYA-to",
+    meaning: "mit einem Schuss Milch.",
+    grammar: "Adjektiv, maskulin Singular, hier bei caffè. Partizip von macchiare, „einen Fleck machen“: die Milch ist nur ein kleiner Fleck im Espresso.",
+    note: "Ein caffè macchiato bleibt ein Espresso. Die Milch wird nur angetupft, nicht aufgegossen.",
+  },
+  bicchiere: {
+    pronunciation: "bi-KYE-re",
+    meaning: "das Glas.",
+    grammar: "Substantiv, maskulin, Singular. Artikel il oder un. Plural: i bicchieri.",
+    note: "Zum Espresso bittet man oft um ein Glas Wasser.",
+  },
+  "d'acqua": {
+    pronunciation: "DAK-kwa",
+    meaning: "Wasser, in der Wendung un bicchiere d’acqua.",
+    grammar: "di („von“) plus acqua („das Wasser“, feminin). Vor dem Vokal wird di zu d’.",
+    note: "Zum Kaffee genügt diese Bitte. Am Tisch ist acqua naturale meist eine Flasche stilles Wasser, kein einzelnes Glas.",
   },
   cornetti: {
     pronunciation: "kor-NET-ti",
