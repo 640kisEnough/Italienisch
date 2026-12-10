@@ -712,21 +712,18 @@ function grokDetail(data) {
 }
 
 function grokFailure(status, data) {
-  const detail = grokDetail(data);
-  if (status === 401 || /api key/i.test(detail)) {
-    return "Der Schlüssel wurde abgelehnt. Lege ihn neu an und speichere ihn hier erneut.";
+  let detail = grokDetail(data);
+  if (!detail && data && Object.keys(data).length) {
+    try {
+      detail = JSON.stringify(data);
+    } catch {
+      detail = "";
+    }
   }
-  if (status === 402 || /credit|quota|billing|spending limit|insufficient/i.test(detail)) {
-    return "Das xAI-Konto hat kein API-Guthaben. Kaufe Credits über den Knopf Guthaben.";
-  }
-  if (status === 429) {
-    return "Zu viele Anfragen auf einmal. Warte einen Moment und sende noch einmal.";
-  }
-  if (status === 403 || /permission|denied/i.test(detail)) {
-    return "Dieser Schlüssel darf den Chat nicht nutzen. Lege ihn neu an und erlaube Chat und Modell.";
-  }
-  if (detail) return detail;
-  return `Grok hat nicht geantwortet (${status}).`;
+  detail = detail.replace(/xai-[A-Za-z0-9_-]+/g, "xai-…");
+  if (detail.length > 280) detail = `${detail.slice(0, 280)}…`;
+  const code = data && typeof data.code === "string" && detail.includes(data.code) === false ? `${data.code}: ` : "";
+  return detail ? `xAI ${status}: ${code}${detail}` : `xAI ${status}: ohne Fehlertext.`;
 }
 
 async function askGrok(text) {
