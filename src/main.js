@@ -340,18 +340,16 @@ function renderGrammar() {
   pron.textContent = island.grammar.verbPronunciation;
   const lead = document.createElement("p");
   lead.className = "subtle";
-  const vorrei = document.createElement("span");
-  vorrei.lang = "it";
-  fillItalian(vorrei, "Vorrei");
-  const volere = document.createElement("span");
-  volere.lang = "it";
-  fillItalian(volere, "volere");
-  lead.append(
-    vorrei,
-    " ist die höfliche Konditionalform von ",
-    volere,
-    " und entspricht beim Bestellen etwa „Ich hätte gern“.",
-  );
+  (island.grammar.intro || []).forEach((part) => {
+    if (part.italian) {
+      const word = document.createElement("span");
+      word.lang = "it";
+      fillItalian(word, part.italian);
+      lead.append(word);
+      return;
+    }
+    lead.append(part.text || "");
+  });
   const singularForms = island.grammar.forms.filter((form) => form.number === "singular");
   const pluralForms = island.grammar.forms.filter((form) => form.number === "plural");
   const verbBlock = document.createElement("div");

@@ -31,11 +31,6 @@
           "german": "Ein Glas Wasser, bitte."
         },
         {
-          "italian": "Che cosa mi consiglia?",
-          "pronunciation": "ke KOH-sa mi kon-SIL-ya",
-          "german": "Was empfehlen Sie mir?"
-        },
-        {
           "italian": "Il conto, per favore.",
           "pronunciation": "il KON-to, per fa-VO-re",
           "german": "Die Rechnung, bitte."
@@ -45,6 +40,12 @@
         "verb": "volere",
         "verbPronunciation": "vo-LE-re",
         "verbGloss": "möchten / wollen",
+        "intro": [
+          { "italian": "Vorrei" },
+          { "text": " ist die höfliche Konditionalform von " },
+          { "italian": "volere" },
+          { "text": " und entspricht beim Bestellen etwa „Ich hätte gern“." }
+        ],
         "forms": [
           {
             "number": "singular",
@@ -166,6 +167,111 @@
           "pronunciation": "il KON-to",
           "german": "die Rechnung",
           "plural": "i conti"
+        }
+      ]
+    },
+    {
+      "id": "al-ristorante",
+      "struktur": "dialog",
+      "ready": true,
+      "number": "02",
+      "title": "Ordinare e pagare al ristorante",
+      "eyebrow": "Italiano per il viaggio",
+      "summary": "Eine Lektion zum Bestellen und Bezahlen im Restaurant",
+      "phrasesLabel": "Satz für die Bestellung",
+      "phrases": [
+        {
+          "italian": "Che cosa mi consiglia?",
+          "pronunciation": "ke KOH-sa mi kon-SIL-ya",
+          "german": "Was empfehlen Sie mir?"
+        }
+      ],
+      "grammar": {
+        "verb": "consigliare",
+        "verbPronunciation": "kon-sil-YA-re",
+        "verbGloss": "empfehlen",
+        "intro": [
+          { "italian": "Consiglia" },
+          { "text": " ist die höfliche Lei-Form von " },
+          { "italian": "consigliare" },
+          { "text": " und fragt das Personal nach einem Vorschlag." }
+        ],
+        "forms": [
+          {
+            "number": "singular",
+            "person": "ich",
+            "italian": "consiglio",
+            "pronunciation": "kon-SIL-yo",
+            "german": "ich empfehle"
+          },
+          {
+            "number": "singular",
+            "person": "du",
+            "italian": "consigli",
+            "pronunciation": "kon-SIL-yi",
+            "german": "du empfiehlst"
+          },
+          {
+            "number": "singular",
+            "person": "er / sie / höflich Lei",
+            "italian": "consiglia",
+            "pronunciation": "kon-SIL-ya",
+            "german": "er/sie empfiehlt; Sie empfehlen"
+          },
+          {
+            "number": "plural",
+            "person": "wir",
+            "italian": "consigliamo",
+            "pronunciation": "kon-sil-YA-mo",
+            "german": "wir empfehlen"
+          },
+          {
+            "number": "plural",
+            "person": "ihr",
+            "italian": "consigliate",
+            "pronunciation": "kon-sil-YA-te",
+            "german": "ihr empfehlt"
+          },
+          {
+            "number": "plural",
+            "person": "sie",
+            "italian": "consigliano",
+            "pronunciation": "kon-SIL-ya-no",
+            "german": "sie empfehlen"
+          }
+        ],
+        "nouns": [
+          {
+            "singular": "la cosa",
+            "plural": "le cose",
+            "gender": "feminin",
+            "note": "In der Frage Che cosa heißt cosa „was“."
+          }
+        ]
+      },
+      "context": {
+        "before": "Mit ",
+        "italian": "Che cosa mi consiglia?",
+        "after": " fragt man nach einem Vorschlag, bevor man bestellt."
+      },
+      "sources": [
+        {
+          "label": "consigliare",
+          "href": "https://www.treccani.it/vocabolario/consigliare/"
+        },
+        {
+          "label": "cosa",
+          "href": "https://www.treccani.it/vocabolario/cosa/"
+        }
+      ],
+      "footerNote": "Aussprache als deutsche Lautstütze; Betonung in GROSSBUCHSTABEN.",
+      "footerSignoff": "Buon appetito!",
+      "vocabulary": [
+        {
+          "italian": "la cosa",
+          "pronunciation": "la KOH-sa",
+          "german": "die Sache",
+          "plural": "le cose"
         }
       ]
     }
@@ -296,6 +402,60 @@
       "meaning": "empfehlen Sie.",
       "grammar": "Indikativ Präsens, 3. Person Singular von consigliare. Höfliche Anrede mit Lei.",
       "note": "Die Frage richtet sich an das Personal, nicht an ein du."
+    },
+    "consigliare": {
+      "pronunciation": "kon-sil-YA-re",
+      "meaning": "empfehlen.",
+      "grammar": "Infinitiv. Regelmäßiges Verb auf -are.",
+      "note": "Die höfliche Frage an das Personal benutzt die Lei-Form consiglia."
+    },
+    "consiglio": {
+      "pronunciation": "kon-SIL-yo",
+      "meaning": "ich empfehle.",
+      "grammar": "Indikativ Präsens, 1. Person Singular von consigliare.",
+      "note": "Die Form für die eigene Empfehlung."
+    },
+    "consigli": {
+      "pronunciation": "kon-SIL-yi",
+      "meaning": "du empfiehlst.",
+      "grammar": "Indikativ Präsens, 2. Person Singular von consigliare.",
+      "note": "Die du-Form. Für Personal bleibt die Lei-Form consiglia."
+    },
+    "consigliamo": {
+      "pronunciation": "kon-sil-YA-mo",
+      "meaning": "wir empfehlen.",
+      "grammar": "Indikativ Präsens, 1. Person Plural von consigliare.",
+      "note": "Die Betonung wandert auf die Endung."
+    },
+    "consigliate": {
+      "pronunciation": "kon-sil-YA-te",
+      "meaning": "ihr empfehlt.",
+      "grammar": "Indikativ Präsens, 2. Person Plural von consigliare.",
+      "note": "Die ihr-Form unter Vertrauten."
+    },
+    "consigliano": {
+      "pronunciation": "kon-SIL-ya-no",
+      "meaning": "sie empfehlen.",
+      "grammar": "Indikativ Präsens, 3. Person Plural von consigliare.",
+      "note": "Für eine Gruppe, über die in der dritten Person gesprochen wird."
+    },
+    "la": {
+      "pronunciation": "la",
+      "meaning": "die.",
+      "grammar": "Bestimmter Artikel, feminin Singular.",
+      "note": "Passt zum grammatischen Geschlecht: la cosa."
+    },
+    "le": {
+      "pronunciation": "le",
+      "meaning": "die.",
+      "grammar": "Bestimmter Artikel, feminin Plural.",
+      "note": "le cose."
+    },
+    "cose": {
+      "pronunciation": "KOH-se",
+      "meaning": "die Sachen.",
+      "grammar": "Substantiv, feminin, Plural von cosa. Artikel: le.",
+      "note": "In der Frage Che cosa ist cosa das Fragewort und heißt „was“."
     },
     "il": {
       "pronunciation": "il",
