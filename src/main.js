@@ -148,6 +148,14 @@ function renderHero() {
   return hero;
 }
 
+const strukturNamen = {
+  dialog: "Dialog",
+};
+
+function strukturName(struktur) {
+  return strukturNamen[struktur] || struktur;
+}
+
 function renderHome() {
   document.title = "Lektionen — Italian Language Islands";
   const hero = document.createElement("header");
@@ -179,6 +187,9 @@ function renderHome() {
     num.textContent = item.number;
     const text = document.createElement("span");
     text.className = "lesson-text";
+    const kind = document.createElement("span");
+    kind.className = "lesson-kind";
+    kind.textContent = strukturName(item.struktur);
     const title = document.createElement("span");
     title.className = "it";
     title.lang = "it";
@@ -186,7 +197,7 @@ function renderHome() {
     const gloss = document.createElement("span");
     gloss.className = "lesson-summary";
     gloss.textContent = item.summary;
-    text.append(title, gloss);
+    text.append(kind, title, gloss);
     link.append(num, text);
     list.append(link);
   });
