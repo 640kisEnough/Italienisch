@@ -782,8 +782,12 @@ function renderGrok() {
   const keyField = document.createElement("input");
   keyField.type = "password";
   keyField.autocomplete = "off";
+  keyField.spellcheck = false;
   keyField.placeholder = "OpenAI-Schlüssel";
   keyField.setAttribute("aria-label", "OpenAI-Schlüssel");
+  const reveal = document.createElement("button");
+  reveal.type = "button";
+  reveal.textContent = "Anzeigen";
   const keyButton = document.createElement("button");
   keyButton.type = "submit";
   const keyStatus = document.createElement("p");
@@ -827,7 +831,9 @@ function renderGrok() {
 
   function refreshKey() {
     const saved = grokKey().length > 0;
-    keyField.hidden = saved;
+    keyField.readOnly = saved;
+    if (saved) keyField.value = grokKey();
+    reveal.textContent = keyField.type === "text" ? "Verbergen" : "Anzeigen";
     keyButton.textContent = saved ? "Schlüssel entfernen" : "Schlüssel speichern";
     keyStatus.textContent = saved ? "Schlüssel ist in diesem Browser gespeichert." : "Ohne Schlüssel bleibt das Gespräch aus.";
     field.disabled = !saved;
@@ -840,6 +846,8 @@ function renderGrok() {
       if (grokKey()) {
         localStorage.removeItem(grokKeyName);
         keyField.value = "";
+        keyField.type = "password";
+        keyField.readOnly = false;
       } else {
         const value = keyField.value.trim().replace(/^bearer\s+/i, "").replace(/^["']|["']$/g, "");
         if (!value) return;
@@ -851,6 +859,13 @@ function renderGrok() {
       return;
     }
     refreshKey();
+  });
+  reveal.addEventListener("click", () => {
+    if (grokKey()) keyField.value = grokKey();
+    const show = keyField.type !== "text";
+    keyField.type = show ? "text" : "password";
+    refreshKey();
+    if (show) keyField.select();
   });
   compose.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -875,7 +890,7 @@ function renderGrok() {
     grokHistory.splice(0, grokHistory.length);
     log.replaceChildren();
   });
-  keyForm.append(account, keyField, keyButton);
+  keyForm.append(account, keyField, reveal, keyButton);
   box.append(heading, hint, keyForm, keyStatus, log, compose);
   refreshKey();
   return box;

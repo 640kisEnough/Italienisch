@@ -424,7 +424,12 @@ button:focus-visible {
   background: var(--paper);
 }
 
-.grok-key input { max-width: 360px; }
+.grok-key input {
+  flex: 1 1 100%;
+  max-width: none;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+}
 
 .grok-account,
 .grok-key button,
