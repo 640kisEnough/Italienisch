@@ -672,7 +672,7 @@ const grokHistory = [];
 
 function grokKey() {
   try {
-    return (localStorage.getItem(grokKeyName) || "").trim();
+    return (localStorage.getItem(grokKeyName) || "").trim().replace(/^bearer\s+/i, "").replace(/^["']|["']$/g, "");
   } catch {
     return "";
   }
@@ -703,12 +703,24 @@ function grokSystemPrompt() {
   ].join("\n\n");
 }
 
+function grokDetail(data) {
+  if (!data) return "";
+  if (typeof data.error === "string") return data.error;
+  if (data.error && typeof data.error.message === "string") return data.error.message;
+  if (typeof data.message === "string") return data.message;
+  return "";
+}
+
 function grokFailure(status, data) {
-  const detail = (data && data.error && data.error.message) || "";
-  if (status === 401) return "Der Schlüssel wurde abgelehnt. Prüfe ihn im xAI-Konto.";
-  if (status === 402 || status === 429) return "Grok nimmt die Anfrage gerade nicht an. Prüfe Guthaben und Limit im xAI-Konto.";
+  const detail = grokDetail(data);
+  if (status === 401 || /api key/i.test(detail)) {
+    return "Der Schlüssel wurde abgelehnt. Lege ihn neu an und speichere ihn hier erneut.";
+  }
+  if (status === 402 || status === 429 || /credit|quota|billing|insufficient/i.test(detail)) {
+    return "Grok nimmt die Anfrage gerade nicht an. Prüfe Guthaben und Limit im xAI-Konto.";
+  }
   if (detail) return detail;
-  return "Grok hat nicht geantwortet.";
+  return `Grok hat nicht geantwortet (${status}).`;
 }
 
 async function askGrok(text) {
@@ -824,7 +836,7 @@ function renderGrok() {
         localStorage.removeItem(grokKeyName);
         keyField.value = "";
       } else {
-        const value = keyField.value.trim();
+        const value = keyField.value.trim().replace(/^bearer\s+/i, "").replace(/^["']|["']$/g, "");
         if (!value) return;
         localStorage.setItem(grokKeyName, value);
         keyField.value = "";
