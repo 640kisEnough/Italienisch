@@ -6,7 +6,17 @@
 <meta name="theme-color" content="#153c3a">
 <meta name="description" content="Al bar: eine kleine italienische Sprachinsel zum Bestellen im Café.">
 <title>Al bar — Italian Language Islands</title>
-<link rel="stylesheet" href="styles.css">
+<script>
+(function () {
+  var stamp = new URLSearchParams(location.search).get("neu");
+  var suffix = stamp ? "?neu=" + encodeURIComponent(stamp) : "";
+  var style = document.createElement("link");
+  style.rel = "stylesheet";
+  style.href = "styles.css" + suffix;
+  document.head.appendChild(style);
+  document.documentElement.dataset.reloadSuffix = suffix;
+})();
+</script>
 </head>
 <body>
 <main class="shell" id="page" data-island="al-bar"></main>
@@ -34,6 +44,13 @@
 </dialog>
 <div class="live" id="liveStatus" aria-live="polite"></div>
 <noscript>Diese Seite braucht JavaScript für Sätze, Wortnotizen und Vorlesen. Eine Anmeldung ist nicht nötig.</noscript>
-<script type="module" src="src/main.js"></script>
+<script>
+(function () {
+  var module = document.createElement("script");
+  module.type = "module";
+  module.src = "src/main.js" + (document.documentElement.dataset.reloadSuffix || "");
+  document.body.appendChild(module);
+})();
+</script>
 </body>
 </html>

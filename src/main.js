@@ -1,4 +1,7 @@
-import { islands, wordNotes } from "./data/islands.js";
+const reloadStamp = new URL(import.meta.url).searchParams.get("neu");
+const islandDataUrl = new URL("./data/islands.js", import.meta.url);
+if (reloadStamp) islandDataUrl.searchParams.set("neu", reloadStamp);
+const { islands, wordNotes } = await import(islandDataUrl.href);
 
 const page = document.getElementById("page");
 const dialog = document.getElementById("wordDialog");
@@ -87,6 +90,20 @@ function openNote(button) {
   noteOpener = button;
   if (!dialog.open) dialog.showModal();
   title.focus();
+}
+
+function mountReloadButton() {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "reload";
+  button.textContent = "Neu laden";
+  button.setAttribute("aria-label", "Seite neu laden");
+  button.addEventListener("click", () => {
+    const url = new URL(location.href);
+    url.searchParams.set("neu", String(Date.now()));
+    location.replace(url.href);
+  });
+  document.body.append(button);
 }
 
 function renderHero() {
@@ -459,5 +476,6 @@ function render() {
 }
 
 if ("speechSynthesis" in window) speechSynthesis.getVoices();
+mountReloadButton();
 bindDialog();
 render();
