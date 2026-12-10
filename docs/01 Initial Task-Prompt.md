@@ -1,4 +1,4 @@
-# Master-Prompt für Grok Build: Italian Language Islands
+# Master-Prompt für Grok Build: Italienisch
 
 **Anwendung:** gesamten Text dieses Dokuments in Grok Build in einem frischen Arbeitsverzeichnis einfügen. Der HTML-Code am Ende gehört zum Prompt und ist der Design- und Funktionsprototyp.
 
@@ -8,7 +8,7 @@
 
 Du arbeitest in Grok Build an einem kleinen, langfristig pflegbaren Lernprojekt für Italienisch im Urlaub. Setze das Projekt in dieser Entwicklungsumgebung neu auf. Behandle dieses Briefing als vollständige Übergabe: Es gibt keinen weiteren Chat-Kontext, auf den du dich verlassen kannst.
 
-Erstelle eine interaktive, responsive Website mit dem Arbeitstitel **Italian Language Islands**. Lege den Quellcode in einem **privaten GitHub-Repository im persönlichen GitHub-Account des angemeldeten Benutzers** ab. Die Website soll über eine dauerhafte URL aufrufbar werden, ohne versehentlich Repository oder Website öffentlich zu machen.
+Erstelle eine interaktive, responsive Website mit dem Arbeitstitel **Italienisch**. Lege den Quellcode in einem **privaten GitHub-Repository im persönlichen GitHub-Account des angemeldeten Benutzers** ab. Die Website soll über eine dauerhafte URL aufrufbar werden, ohne versehentlich Repository oder Website öffentlich zu machen.
 
 Verwende Grok Build als Entwicklungsumgebung. Prüfe zuerst den aktuellen Arbeitsordner, verfügbare Laufzeit und GitHub-Anmeldung. Skizziere kurz den Plan, setze die Umsetzung danach vollständig fort, soweit keine ausdrückliche Authentifizierung oder Datenschutzentscheidung fehlt. Verwende den angemeldeten GitHub-Zugang; bitte den Benutzer niemals, ein Passwort oder Personal Access Token in den Chat zu schreiben. Gib keine Tokens oder privaten Credentials aus und speichere sie nicht in Dateien.
 
@@ -25,11 +25,11 @@ Darum gilt:
 3. Wenn der Benutzer ausdrücklich bestätigt, dass die Website öffentlich sein darf, obwohl der Quellcode privat bleibt, darfst du GitHub Pages verwenden.
 4. Wenn auch die Website nur für den Benutzer erreichbar sein soll, verwende nur einen bereits authentifizierten Hosting-Anbieter mit Zugriffsschutz. Falls keiner verfügbar ist, erledige alle unabhängigen Arbeiten und halte vor einer öffentlichen Veröffentlichung an. Erkläre dann knapp die konkreten Optionen. Behaupte niemals, eine private GitHub-Website eingerichtet zu haben, wenn nur das Repository privat ist.
 
-## Was „Language Islands“ in diesem Projekt bedeutet
+## Was eine Lektion in diesem Projekt bedeutet
 
-Eine Language Island ist ein kurzer, vorbereiteter und persönlich brauchbarer Redebeitrag zu einem konkreten Thema, das in Gesprächen häufig vorkommt. Die Lernenden bauen ein kleines Portfolio solcher Themeninseln auf, zum Beispiel Café, Restaurant, Hotel, Transport, Einkaufen und nach dem Weg fragen.
+Eine Lektion ist ein kurzer, vorbereiteter und persönlich brauchbarer Redebeitrag zu einem konkreten Thema, das in Gesprächen häufig vorkommt. Die Lernenden bauen ein kleines Portfolio solcher Lektionen auf, zum Beispiel Café, Restaurant, Hotel, Transport, Einkaufen und nach dem Weg fragen.
 
-Das Ziel ist ein schneller, sicher abrufbarer Einstieg ins Sprechen: wenige gut gewählte Sätze werden laut geübt und aus dem Gedächtnis abgerufen. Von diesen vertrauten Sätzen aus kann die lernende Person auf Rückfragen reagieren und die Insel später erweitern. Eine Insel ist ein Gerüst fürs Sprechen, keine Behauptung, dass auswendig gelernte Sätze allein Sprachbeherrschung ergeben.
+Das Ziel ist ein schneller, sicher abrufbarer Einstieg ins Sprechen: wenige gut gewählte Sätze werden laut geübt und aus dem Gedächtnis abgerufen. Von diesen vertrauten Sätzen aus kann die lernende Person auf Rückfragen reagieren und die Lektion später erweitern. Eine Lektion ist ein Gerüst fürs Sprechen, keine Behauptung, dass auswendig gelernte Sätze allein Sprachbeherrschung ergeben.
 
 ### Unser vereinbartes Darstellungsformat
 
@@ -55,7 +55,7 @@ Die italienische Zeile, die Aussprache und die deutsche Übersetzung sollen auf 
 
 Das Projekt steht noch am Anfang. Es gab eine gestalterische Musterseite **„Al bar“** und einen HTML-Prototyp mit grüner, cremefarbener und terrakottafarbener Gestaltung. Die interaktiven Funktionen waren im vorherigen HTML-Vorschaulink tot. Der Quellcode war syntaktisch gültig, aber die Funktionen wurden im tatsächlichen Zielbrowser nicht live bestätigt. Deshalb behandle den folgenden Code als Startpunkt, nicht als nachgewiesene fertige Umsetzung. Implementiere die Interaktionen in der neuen Umgebung korrekt und prüfe sie im echten lokalen Browser sowie nach dem Deployment, soweit der Zugriff es zulässt.
 
-### Erste Insel: Al bar
+### Erste Lektion: Al bar
 
 Diese vier Sätze bilden den ersten Mini-Dialog:
 
@@ -95,7 +95,7 @@ Führe *volere* als Konditional-Präsens für höfliche Wünsche kompakt auf. In
 | ihr | vorreste | vor-RES-te | ihr hättet gern |
 | sie | vorrebbero | vor-REB-be-ro | sie hätten gern |
 
-Ergänze bei Nomen nur die für diese Insel nützlichen Formen: Artikel, grammatisches Geschlecht sowie Singular/Plural. Keine vollständige Grammatiklektion auf eine einzelne Seite packen.
+Ergänze bei Nomen nur die für diese Lektion nützlichen Formen: Artikel, grammatisches Geschlecht sowie Singular/Plural. Keine vollständige Grammatiklektion auf eine einzelne Seite packen.
 
 ## Website-Funktionen
 
@@ -120,11 +120,11 @@ Jedes italienische Wort in den Beispielsätzen und wichtigen Vokabeln soll per M
 
 Dialog mit Escape und einer sichtbaren Schließen-Schaltfläche schließen; Fokus sinnvoll verwalten und danach zum aufrufenden Wort zurückgeben. Klickelemente als echte Buttons mit verständlichen Beschriftungen umsetzen, nicht nur als dekorative Textspans.
 
-### 4. Sprachinsel-Aufbau
+### 4. Aufbau einer Lektion
 
-Die erste Seite ist **Al bar**. Eine klare Navigation oder ein leicht erweiterbarer Datenaufbau soll später weitere Themeninseln ermöglichen. Für jede Insel sind vorgesehen: Situationstitel, kurze Phrase-Sammlung, Aussprache, Übersetzung, optionale Kontextnotizen, eine kompakte Grammatikübersicht und separate Schlüsselvokabeln mit kleinen passenden SVG-Illustrationen.
+Die erste Seite ist **Al bar**. Eine klare Navigation oder ein leicht erweiterbarer Datenaufbau soll später weitere Lektionen ermöglichen. Für jede Lektion sind vorgesehen: Situationstitel, kurze Phrase-Sammlung, Aussprache, Übersetzung, optionale Kontextnotizen, eine kompakte Grammatikübersicht und separate Schlüsselvokabeln mit kleinen passenden SVG-Illustrationen.
 
-Weitere mögliche Inseln: im Restaurant bestellen, im Hotel einchecken, Fahrkarten und Verkehr, Wegbeschreibung, einkaufen und um Hilfe bitten. Implementiere zunächst nur die erste Café-Insel vollständig; erzeuge keine leeren oder erfundenen Inhalte für die Folgeseiten.
+Weitere mögliche Lektionen: im Restaurant bestellen, im Hotel einchecken, Fahrkarten und Verkehr, Wegbeschreibung, einkaufen und um Hilfe bitten. Implementiere zunächst nur die erste Café-Lektion vollständig; erzeuge keine leeren oder erfundenen Inhalte für die Folgeseiten.
 
 ## Gestaltungsrichtung
 
@@ -150,18 +150,18 @@ Erstelle eine einfache statische Website mit semantischem HTML, CSS und JavaScri
 - `index.html`
 - `styles.css`
 - `src/main.js`
-- `src/data/islands.js`
+- `src/data/inhalt.json`
 - `README.md`
 - `.github/workflows/pages.yml` nur, wenn eine Veröffentlichung als GitHub Pages ausdrücklich freigegeben und privacy-konform ist
 
 Die mitgelieferte HTML-Datei darf als Referenz für Struktur, Farben, Interaktionen und Wortdaten dienen. Refaktoriere sie bei Bedarf in Dateien, ohne die vereinbarten Funktionen zu verlieren. Vermeide absolute Pfade, damit die Seite unter einer GitHub-Pages-Projekt-URL funktioniert.
 
-Schreibe in die README die Projektidee, die Language-Islands-Lernschritte, die Datenstruktur zum Hinzufügen neuer Themen, die lokale Startanleitung, die Quellenhinweise, den GitHub- und Website-Status sowie den Unterschied zwischen Repo- und Website-Privatsphäre. Halte die README knapp genug, um im Alltag benutzbar zu bleiben.
+Schreibe in die README die Projektidee, die Lernschritte, die Datenstruktur zum Hinzufügen neuer Themen, die lokale Startanleitung, die Quellenhinweise, den GitHub- und Website-Status sowie den Unterschied zwischen Repo- und Website-Privatsphäre. Halte die README knapp genug, um im Alltag benutzbar zu bleiben.
 
 ## GitHub und Veröffentlichung
 
 1. Prüfe `git status`, `gh auth status` und den angemeldeten GitHub-Owner. Keine Tokens ausgeben.
-2. Erstelle unter dem authentifizierten persönlichen Account ein Repository namens `italian-language-islands` mit Sichtbarkeit `private`. Falls es bereits existiert, prüfe, ob es wirklich dieses Projekt ist; überschreibe kein fremdes oder vorhandenes Repository stillschweigend.
+2. Erstelle unter dem authentifizierten persönlichen Account ein Repository namens `Italienisch` mit Sichtbarkeit `private`. Falls es bereits existiert, prüfe, ob es wirklich dieses Projekt ist; überschreibe kein fremdes oder vorhandenes Repository stillschweigend.
 3. Initialisiere `main`, füge den GitHub-Remote `origin` hinzu, commite den Startstand und pushe.
 4. Verifiziere nach dem Push explizit `visibility = private` und den richtigen Owner. Im Ergebnis die Repository-URL nennen.
 5. Richte eine lokale Vorschau ein und prüfe sie dort. Nutze nicht nur eine isolierte HTML-Codevorschau, weil diese Inline-JavaScript blockieren kann.
@@ -185,7 +185,7 @@ Führe die verfügbaren Checks aus und prüfe die Website tatsächlich im Browse
 
 Am Ende soll vorhanden sein:
 
-1. eine funktionsfähige erste Sprachinsel **Al bar**
+1. eine funktionsfähige erste Lektion **Al bar**
 2. gut strukturierter und dokumentierter Quellcode
 3. ein verifiziertes privates GitHub-Repository im Account des Benutzers
 4. eine lokale Vorschau; zusätzlich eine Website-URL nur dann, wenn ihr tatsächlicher Zugriffsschutz geklärt und die Veröffentlichung freigegeben ist
@@ -214,7 +214,7 @@ Nutze den folgenden vorhandenen Ein-Datei-Prototyp als Ausgangspunkt für Look, 
 </head>
 <body>
 <main class="shell" id="page">
-<header class="hero"><div class="eyebrow">Italiano per il viaggio · 01</div><h1>Al bar</h1><p>Eine Sprachinsel zum Bestellen von Espresso und Gebäck</p><div class="sun" aria-hidden="true"></div></header>
+<header class="hero"><div class="eyebrow">Italiano per il viaggio · 01</div><h1>Al bar</h1><p>Eine Lektion zum Bestellen von Espresso und Gebäck</p><div class="sun" aria-hidden="true"></div></header>
 <div class="toolbar"><div><div class="section-label">Dein Mini-Dialog</div><div class="hint">Langsam laut lesen · dann aus dem Gedächtnis</div></div><button class="toggle" id="translationToggle" type="button" aria-pressed="false">Deutsche Übersetzung ausblenden</button></div>
 <section class="phrases" aria-label="Sätze für den Cafébesuch">
 <article class="phrase"><div class="num">1</div><div><div class="it sentence" lang="it">Buongiorno! Un tavolo per due, per favore.</div><div class="pron">buon-DJOR-no! un TA-vo-lo per DU-e, per fa-VO-re</div><div class="translation">Guten Tag! Einen Tisch für zwei, bitte.</div></div><button class="listen" type="button" data-speak="Buongiorno! Un tavolo per due, per favore." aria-label="Satz 1 auf Italienisch vorlesen" title="Vorlesen">▶</button></article>

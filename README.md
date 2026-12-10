@@ -1,4 +1,4 @@
-# Italian Language Islands
+# Italienisch
 
 Kleine, statische Lernseite für Italienisch im Urlaub. Eine **Lektion** ist ein kurzer, vorbereiteter Redebeitrag zu einem konkreten Gesprächsanlass: wenige Sätze laut sprechen, aus dem Gedächtnis abrufen, danach auf Rückfragen reagieren.
 

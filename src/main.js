@@ -2,7 +2,7 @@ const reloadStamp = new URL(import.meta.url).searchParams.get("neu");
 const contentUrl = new URL("./data/inhalt.json", import.meta.url);
 if (reloadStamp) contentUrl.searchParams.set("neu", reloadStamp);
 const content = await fetch(contentUrl).then((response) => response.json());
-const islands = content.kapitel;
+const kapitelListe = content.kapitel;
 const wordNotes = content.woerter;
 
 const icons = {
@@ -15,9 +15,9 @@ const icons = {
 const page = document.getElementById("page");
 const dialog = document.getElementById("wordDialog");
 const live = document.getElementById("liveStatus");
-const islandId = new URLSearchParams(location.search).get("kapitel") || "";
-const island = islandId
-  ? islands.find((item) => item.id === islandId && item.ready)
+const kapitelId = new URLSearchParams(location.search).get("kapitel") || "";
+const kapitel = kapitelId
+  ? kapitelListe.find((item) => item.id === kapitelId && item.ready)
   : null;
 
 function withReloadStamp(href) {
@@ -131,20 +131,20 @@ function renderHero() {
   hero.className = "hero";
   const site = document.createElement("p");
   site.className = "site-name";
-  site.textContent = "Italian Language Islands";
+  site.textContent = "Italienisch";
   const eyebrow = document.createElement("div");
   eyebrow.className = "eyebrow";
-  eyebrow.textContent = `${island.eyebrow} · ${island.number}`;
+  eyebrow.textContent = `${kapitel.eyebrow} · ${kapitel.number}`;
   const heading = document.createElement("h1");
-  heading.lang = island.titleLang || "it";
-  heading.textContent = island.title;
+  heading.lang = kapitel.titleLang || "it";
+  heading.textContent = kapitel.title;
   const summary = document.createElement("p");
-  summary.textContent = island.summary;
+  summary.textContent = kapitel.summary;
   const sun = document.createElement("div");
   sun.className = "sun";
   sun.setAttribute("aria-hidden", "true");
   hero.append(site, eyebrow, heading, summary, sun);
-  document.title = `${island.title} — Italian Language Islands`;
+  document.title = `${kapitel.title} — Italienisch`;
   return hero;
 }
 
@@ -159,12 +159,12 @@ function strukturName(struktur) {
 }
 
 function renderHome() {
-  document.title = "Lektionen — Italian Language Islands";
+  document.title = "Lektionen — Italienisch";
   const hero = document.createElement("header");
   hero.className = "hero";
   const site = document.createElement("p");
   site.className = "site-name";
-  site.textContent = "Italian Language Islands";
+  site.textContent = "Italienisch";
   const eyebrow = document.createElement("div");
   eyebrow.className = "eyebrow";
   eyebrow.textContent = "Italiano per il viaggio";
@@ -180,7 +180,7 @@ function renderHome() {
   const list = document.createElement("section");
   list.className = "lesson-list";
   list.setAttribute("aria-label", "Lektionen");
-  islands.filter((item) => item.ready).forEach((item) => {
+  kapitelListe.filter((item) => item.ready).forEach((item) => {
     const link = document.createElement("a");
     link.className = "lesson-card";
     link.href = withReloadStamp(`index.html?kapitel=${encodeURIComponent(item.id)}`);
@@ -207,7 +207,7 @@ function renderHome() {
 }
 
 function mountBackButton() {
-  if (!island) return;
+  if (!kapitel) return;
   const link = document.createElement("a");
   link.className = "back";
   link.href = withReloadStamp("index.html");
@@ -264,8 +264,8 @@ function renderPhrases() {
   const section = document.createElement("section");
   section.className = "phrases";
   section.id = "dialogPhrases";
-  section.setAttribute("aria-label", island.phrasesLabel);
-  island.phrases.forEach((phrase, index) => {
+  section.setAttribute("aria-label", kapitel.phrasesLabel);
+  kapitel.phrases.forEach((phrase, index) => {
     const article = document.createElement("article");
     article.className = "phrase";
     const num = document.createElement("div");
@@ -346,14 +346,14 @@ function renderGrammar() {
   const heading = document.createElement("h3");
   const verb = document.createElement("span");
   verb.lang = "it";
-  fillItalian(verb, island.grammar.verb);
-  heading.append(verb, ` · ${island.grammar.verbGloss}`);
+  fillItalian(verb, kapitel.grammar.verb);
+  heading.append(verb, ` · ${kapitel.grammar.verbGloss}`);
   const pron = document.createElement("p");
   pron.className = "pron";
-  pron.textContent = island.grammar.verbPronunciation;
+  pron.textContent = kapitel.grammar.verbPronunciation;
   const lead = document.createElement("p");
   lead.className = "subtle";
-  (island.grammar.intro || []).forEach((part) => {
+  (kapitel.grammar.intro || []).forEach((part) => {
     if (part.italian) {
       const word = document.createElement("span");
       word.lang = "it";
@@ -363,8 +363,8 @@ function renderGrammar() {
     }
     lead.append(part.text || "");
   });
-  const singularForms = island.grammar.forms.filter((form) => form.number === "singular");
-  const pluralForms = island.grammar.forms.filter((form) => form.number === "plural");
+  const singularForms = kapitel.grammar.forms.filter((form) => form.number === "singular");
+  const pluralForms = kapitel.grammar.forms.filter((form) => form.number === "plural");
   const verbBlock = document.createElement("div");
   verbBlock.className = "grammar-block";
   const verbLabel = document.createElement("strong");
@@ -382,7 +382,7 @@ function renderGrammar() {
   nounLabel.textContent = "Nomen";
   const table = pairTable();
   const body = table.querySelector("tbody");
-  island.grammar.nouns.forEach((noun) => {
+  kapitel.grammar.nouns.forEach((noun) => {
     const row = document.createElement("tr");
     const singularCell = document.createElement("td");
     const singular = document.createElement("span");
@@ -421,7 +421,7 @@ function renderVocabulary() {
   heading.textContent = "Parole chiave";
   const grid = document.createElement("div");
   grid.className = "vocab";
-  island.vocabulary.forEach((entry) => {
+  kapitel.vocabulary.forEach((entry) => {
     const card = document.createElement("div");
     card.className = "vocab-card";
     const holder = document.createElement("div");
@@ -459,8 +459,8 @@ function renderContext() {
   label.textContent = "KONTEXT";
   const italian = document.createElement("span");
   italian.lang = "it";
-  fillItalian(italian, island.context.italian);
-  aside.append(label, ` ${island.context.before}`, italian, island.context.after);
+  fillItalian(italian, kapitel.context.italian);
+  aside.append(label, ` ${kapitel.context.before}`, italian, kapitel.context.after);
   return aside;
 }
 
@@ -468,7 +468,7 @@ function renderSources() {
   const paragraph = document.createElement("p");
   paragraph.className = "sources";
   paragraph.append("Wortherkünfte: ");
-  island.sources.forEach((source, index) => {
+  kapitel.sources.forEach((source, index) => {
     if (index > 0) paragraph.append(", ");
     const link = document.createElement("a");
     link.href = source.href;
@@ -486,12 +486,12 @@ function renderFooter() {
   const footer = document.createElement("footer");
   footer.className = "foot";
   const note = document.createElement("span");
-  note.textContent = island.footerNote || "";
+  note.textContent = kapitel.footerNote || "";
   footer.append(note);
-  if (island.footerSignoff) {
+  if (kapitel.footerSignoff) {
     const signoff = document.createElement("span");
     signoff.lang = "it";
-    signoff.textContent = island.footerSignoff;
+    signoff.textContent = kapitel.footerSignoff;
     footer.append(signoff);
   }
   return footer;
@@ -549,13 +549,13 @@ function shuffle(list) {
 }
 
 function lessonQuestions() {
-  const questions = island.phrases.map((phrase) => ({
+  const questions = kapitel.phrases.map((phrase) => ({
     kind: "Satz",
     german: phrase.german,
     italian: phrase.italian,
     pronunciation: phrase.pronunciation,
   }));
-  island.vocabulary.forEach((entry) => {
+  kapitel.vocabulary.forEach((entry) => {
     questions.push({
       kind: "Vokabel",
       german: entry.german,
@@ -563,7 +563,7 @@ function lessonQuestions() {
       pronunciation: entry.pronunciation,
     });
   });
-  island.grammar.forms.forEach((form) => {
+  kapitel.grammar.forms.forEach((form) => {
     questions.push({
       kind: "Form",
       german: `${form.person}: ${form.german}`,
@@ -620,7 +620,7 @@ function nextQuizCard() {
 }
 
 function mountQuizButton() {
-  if (!island || island.struktur !== "dialog" || !quizDialog) return;
+  if (!kapitel || kapitel.struktur !== "dialog" || !quizDialog) return;
   const button = document.createElement("button");
   button.type = "button";
   button.className = "quiz-open";
@@ -694,14 +694,14 @@ function grokKey() {
 
 function chapterBrief() {
   const lines = [
-    `Kapitel: ${island.title}`,
-    island.summary,
+    `Kapitel: ${kapitel.title}`,
+    kapitel.summary,
     "Sätze:",
-    ...island.phrases.map((phrase) => `- ${phrase.italian} | ${phrase.pronunciation} | ${phrase.german}`),
+    ...kapitel.phrases.map((phrase) => `- ${phrase.italian} | ${phrase.pronunciation} | ${phrase.german}`),
     "Vokabeln:",
-    ...island.vocabulary.map((entry) => `- ${entry.italian} | ${entry.pronunciation} | ${entry.german} | Plural: ${entry.plural}`),
-    `Verb ${island.grammar.verb} (${island.grammar.verbGloss}):`,
-    ...island.grammar.forms.map((form) => `- ${form.person}: ${form.italian} | ${form.pronunciation} | ${form.german}`),
+    ...kapitel.vocabulary.map((entry) => `- ${entry.italian} | ${entry.pronunciation} | ${entry.german} | Plural: ${entry.plural}`),
+    `Verb ${kapitel.grammar.verb} (${kapitel.grammar.verbGloss}):`,
+    ...kapitel.grammar.forms.map((form) => `- ${form.person}: ${form.italian} | ${form.pronunciation} | ${form.german}`),
   ];
   return lines.join("\n");
 }
@@ -1030,10 +1030,10 @@ function renderGrok() {
 function renderPronounLesson() {
   const lead = document.createElement("p");
   lead.className = "pronoun-lead";
-  lead.textContent = island.lead || "";
+  lead.textContent = kapitel.lead || "";
   const groups = document.createElement("div");
   groups.className = "pronoun-groups";
-  (island.groups || []).forEach((group) => {
+  (kapitel.groups || []).forEach((group) => {
     const section = document.createElement("section");
     section.className = "pronoun-group";
     const label = document.createElement("h2");
@@ -1075,17 +1075,17 @@ function renderPronounLesson() {
     groups.append(section);
   });
   const parts = [renderHero(), lead, groups];
-  if (island.footerNote || island.footerSignoff) parts.push(renderFooter());
+  if (kapitel.footerNote || kapitel.footerSignoff) parts.push(renderFooter());
   page.replaceChildren(...parts);
 }
 
 function renderSoundLesson() {
   const lead = document.createElement("p");
   lead.className = "pronoun-lead";
-  lead.textContent = island.lead || "";
+  lead.textContent = kapitel.lead || "";
   const groups = document.createElement("div");
   groups.className = "sound-groups";
-  (island.groups || []).forEach((group) => {
+  (kapitel.groups || []).forEach((group) => {
     const section = document.createElement("section");
     section.className = "sound-group";
     const label = document.createElement("h2");
@@ -1135,7 +1135,7 @@ function renderSoundLesson() {
     groups.append(section);
   });
   const parts = [renderHero(), lead, groups];
-  if (island.footerNote || island.footerSignoff) parts.push(renderFooter());
+  if (kapitel.footerNote || kapitel.footerSignoff) parts.push(renderFooter());
   page.replaceChildren(...parts);
 }
 
@@ -1162,23 +1162,23 @@ function renderUnsupported() {
 }
 
 function render() {
-  if (!islandId) {
+  if (!kapitelId) {
     renderHome();
     return;
   }
-  if (!island) {
+  if (!kapitel) {
     renderMissing();
     return;
   }
-  if (island.struktur === "dialog") {
+  if (kapitel.struktur === "dialog") {
     renderDialogLesson();
     return;
   }
-  if (island.struktur === "pronomen") {
+  if (kapitel.struktur === "pronomen") {
     renderPronounLesson();
     return;
   }
-  if (island.struktur === "aussprache") {
+  if (kapitel.struktur === "aussprache") {
     renderSoundLesson();
     return;
   }
