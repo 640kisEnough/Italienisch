@@ -667,7 +667,7 @@ function renderMissing() {
   page.replaceChildren(message);
 }
 
-const grokKeyName = "italienisch-xai-key";
+const grokKeyName = "italienisch-openai-key";
 const grokHistory = [];
 
 function grokKey() {
@@ -720,10 +720,11 @@ function grokFailure(status, data) {
       detail = "";
     }
   }
-  detail = detail.replace(/xai-[A-Za-z0-9_-]+/g, "xai-…");
+  detail = detail.replace(/xai-[A-Za-z0-9_-]+/g, "xai-…").replace(/sk-[A-Za-z0-9_-]+/g, "sk-…");
   if (detail.length > 280) detail = `${detail.slice(0, 280)}…`;
-  const code = data && typeof data.code === "string" && detail.includes(data.code) === false ? `${data.code}: ` : "";
-  return detail ? `xAI ${status}: ${code}${detail}` : `xAI ${status}: ohne Fehlertext.`;
+  const rawCode = data && (typeof data.code === "string" ? data.code : data.error && typeof data.error.code === "string" ? data.error.code : "");
+  const code = rawCode && detail.includes(rawCode) === false ? `${rawCode}: ` : "";
+  return detail ? `OpenAI ${status}: ${code}${detail}` : `OpenAI ${status}: ohne Fehlertext.`;
 }
 
 async function askGrok(text) {
@@ -734,27 +735,28 @@ async function askGrok(text) {
   ];
   let response;
   try {
-    response = await fetch("https://api.x.ai/v1/chat/completions", {
+    response = await fetch("https://api.openai.com/v1/chat/completions", {
       method: "POST",
       headers: {
         Authorization: `Bearer ${grokKey()}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: "grok-4.7",
+        model: "gpt-6.1-terra",
         messages,
         stream: false,
-        max_tokens: 500,
+        reasoning_effort: "none",
+        max_completion_tokens: 500,
       }),
     });
   } catch {
-    throw new Error("Die Verbindung zu Grok ist fehlgeschlagen.");
+    throw new Error("Die Verbindung zu OpenAI ist fehlgeschlagen.");
   }
   const data = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(grokFailure(response.status, data));
   const choice = data.choices && data.choices[0] && data.choices[0].message;
   const reply = String((choice && choice.content) || "").trim();
-  if (!reply) throw new Error("Grok hat keine Antwort geschickt.");
+  if (!reply) throw new Error("OpenAI hat keine Antwort geschickt.");
   grokHistory.push({ role: "user", content: text }, { role: "assistant", content: reply });
   if (grokHistory.length > 20) grokHistory.splice(0, grokHistory.length - 20);
   return reply;
@@ -763,31 +765,25 @@ async function askGrok(text) {
 function renderGrok() {
   const box = document.createElement("section");
   box.className = "grok-box";
-  box.setAttribute("aria-label", "Üben mit Grok");
+  box.setAttribute("aria-label", "Üben mit OpenAI");
   const heading = document.createElement("h2");
-  heading.textContent = "Üben mit Grok";
+  heading.textContent = "Üben mit OpenAI";
   const hint = document.createElement("p");
   hint.className = "hint";
-  hint.textContent = "Grok kennt dieses Kapitel und korrigiert dich. Der Schlüssel bleibt in diesem Browser.";
+  hint.textContent = "OpenAI kennt dieses Kapitel und korrigiert dich. Der Schlüssel bleibt in diesem Browser.";
   const account = document.createElement("a");
   account.className = "grok-account";
-  account.href = "https://console.x.ai/team/default/api-keys";
+  account.href = "https://platform.openai.com/api-keys";
   account.target = "_blank";
   account.rel = "noopener noreferrer";
   account.textContent = "Schlüssel anlegen";
-  const billing = document.createElement("a");
-  billing.className = "grok-account";
-  billing.href = "https://console.x.ai/team/default/billing";
-  billing.target = "_blank";
-  billing.rel = "noopener noreferrer";
-  billing.textContent = "Guthaben";
   const keyForm = document.createElement("form");
   keyForm.className = "grok-key";
   const keyField = document.createElement("input");
   keyField.type = "password";
   keyField.autocomplete = "off";
-  keyField.placeholder = "xAI-Schlüssel";
-  keyField.setAttribute("aria-label", "xAI-Schlüssel");
+  keyField.placeholder = "OpenAI-Schlüssel";
+  keyField.setAttribute("aria-label", "OpenAI-Schlüssel");
   const keyButton = document.createElement("button");
   keyButton.type = "submit";
   const keyStatus = document.createElement("p");
@@ -801,7 +797,7 @@ function renderGrok() {
   const field = document.createElement("textarea");
   field.rows = 3;
   field.placeholder = "Schreib auf Italienisch oder Deutsch.";
-  field.setAttribute("aria-label", "Dein Satz an Grok");
+  field.setAttribute("aria-label", "Dein Satz an OpenAI");
   const actions = document.createElement("div");
   actions.className = "grok-actions";
   const send = document.createElement("button");
@@ -820,7 +816,7 @@ function renderGrok() {
     line.className = `grok-line ${role}`;
     const who = document.createElement("span");
     who.className = "grok-who";
-    who.textContent = role === "user" ? "Du" : role === "error" ? "Hinweis" : "Grok";
+    who.textContent = role === "user" ? "Du" : role === "error" ? "Hinweis" : "OpenAI";
     const body = document.createElement("span");
     body.textContent = text;
     line.append(who, body);
@@ -862,7 +858,7 @@ function renderGrok() {
     if (!text || !grokKey() || send.disabled) return;
     field.value = "";
     addLine("user", text);
-    const pending = addLine("assistant", "Grok antwortet …");
+    const pending = addLine("assistant", "OpenAI antwortet …");
     send.disabled = true;
     field.disabled = true;
     try {
@@ -870,7 +866,7 @@ function renderGrok() {
       pending.querySelector("span:last-child").textContent = reply;
     } catch (error) {
       pending.remove();
-      addLine("error", error instanceof Error ? error.message : "Grok hat nicht geantwortet.");
+      addLine("error", error instanceof Error ? error.message : "OpenAI hat nicht geantwortet.");
     }
     refreshKey();
     field.focus();
@@ -879,7 +875,7 @@ function renderGrok() {
     grokHistory.splice(0, grokHistory.length);
     log.replaceChildren();
   });
-  keyForm.append(account, billing, keyField, keyButton);
+  keyForm.append(account, keyField, keyButton);
   box.append(heading, hint, keyForm, keyStatus, log, compose);
   refreshKey();
   return box;
