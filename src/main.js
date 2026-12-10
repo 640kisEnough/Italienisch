@@ -253,8 +253,8 @@ function renderToolbar() {
       );
     });
     announce(visible
-      ? "Italienische Dialogsätze eingeblendet."
-      : "Italienische Dialogsätze ausgeblendet. Deutsch und Aussprache bleiben sichtbar.");
+      ? "Italienische Dialogsätze und die Aussprache eingeblendet."
+      : "Italienische Dialogsätze und die Aussprache ausgeblendet. Deutsch bleibt sichtbar.");
   });
   bar.append(copy, toggle);
   return bar;

@@ -299,7 +299,8 @@ button:focus-visible {
 
 .translation { color: var(--muted); margin-top: 3px; }
 
-.dialog-italian-hidden .phrases .sentence { display: none; }
+.dialog-italian-hidden .phrases .sentence,
+.dialog-italian-hidden .phrases .pron { display: none; }
 
 .listen {
   width: 44px;
