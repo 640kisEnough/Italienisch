@@ -772,6 +772,49 @@
         { "icon": "conto", "italian": "il conto", "pronunciation": "il KON-to", "german": "die Rechnung", "plural": "i conti" },
         { "italian": "la carta", "pronunciation": "la KAR-ta", "german": "die Karte", "plural": "le carte" }
       ]
+    },
+    {
+      "id": "numeri-venti",
+      "struktur": "zahlen",
+      "ready": true,
+      "number": "08",
+      "title": "Da uno a venti",
+      "eyebrow": "Italiano per il viaggio",
+      "summary": "Eine Lektion zu den Zahlen von eins bis zwanzig",
+      "lead": "Eins bis zehn sind eigene Wörter. Von elf bis sechzehn hängt dieci hinten an. Ab siebzehn steht dieci vorn, und die Einerzahl behält die Betonung.",
+      "groups": [
+        {
+          "label": "1 bis 10",
+          "items": [
+            { "value": "1", "italian": "uno", "pronunciation": "U-no", "german": "eins" },
+            { "value": "2", "italian": "due", "pronunciation": "DU-e", "german": "zwei" },
+            { "value": "3", "italian": "tre", "pronunciation": "tre", "german": "drei" },
+            { "value": "4", "italian": "quattro", "pronunciation": "KWAT-tro", "german": "vier" },
+            { "value": "5", "italian": "cinque", "pronunciation": "TSCHIN-kwe", "german": "fünf" },
+            { "value": "6", "italian": "sei", "pronunciation": "SEI", "german": "sechs" },
+            { "value": "7", "italian": "sette", "pronunciation": "SET-te", "german": "sieben" },
+            { "value": "8", "italian": "otto", "pronunciation": "OT-to", "german": "acht" },
+            { "value": "9", "italian": "nove", "pronunciation": "NO-ve", "german": "neun" },
+            { "value": "10", "italian": "dieci", "pronunciation": "DIE-tschi", "german": "zehn" }
+          ]
+        },
+        {
+          "label": "11 bis 20",
+          "items": [
+            { "value": "11", "italian": "undici", "pronunciation": "UN-di-tschi", "german": "elf", "note": "uno und dieci. Das o von uno fällt weg." },
+            { "value": "12", "italian": "dodici", "pronunciation": "DO-di-tschi", "german": "zwölf", "note": "due und dieci. Das e von due fällt weg." },
+            { "value": "13", "italian": "tredici", "pronunciation": "TRE-di-tschi", "german": "dreizehn" },
+            { "value": "14", "italian": "quattordici", "pronunciation": "kwat-TOR-di-tschi", "german": "vierzehn", "note": "Die Betonung liegt auf TOR." },
+            { "value": "15", "italian": "quindici", "pronunciation": "KWIN-di-tschi", "german": "fünfzehn", "note": "Aus cinque und dieci." },
+            { "value": "16", "italian": "sedici", "pronunciation": "SE-di-tschi", "german": "sechzehn", "note": "Aus sei und dieci." },
+            { "value": "17", "italian": "diciassette", "pronunciation": "di-tschas-SET-te", "german": "siebzehn", "note": "Ab hier steht dieci vorn. Die Betonung bleibt auf sette." },
+            { "value": "18", "italian": "diciotto", "pronunciation": "di-TSCHOT-to", "german": "achtzehn", "note": "dieci und otto. Ein o fällt weg." },
+            { "value": "19", "italian": "diciannove", "pronunciation": "di-tschan-NO-ve", "german": "neunzehn", "note": "dieci und nove. Die Betonung bleibt auf nove." },
+            { "value": "20", "italian": "venti", "pronunciation": "VEN-ti", "german": "zwanzig" }
+          ]
+        }
+      ],
+      "footerNote": "Aussprache als deutsche Lautstütze; Betonung in GROSSBUCHSTABEN."
     }
   ],
   "woerter": {
@@ -1651,6 +1694,132 @@
       "grammar": "Abschiedsgruß, aus a, rivedere und ci.",
       "origin": "Arrivederci ist a rivederci, „bis zum Wiedersehen“: a, das Verb rivedere und ci, „uns“.",
       "note": "ci am Ende wird tschi. Man sagt es beim Weggehen."
+    },
+    "uno": {
+      "pronunciation": "U-no",
+      "meaning": "eins.",
+      "grammar": "Zahlwort.",
+      "origin": "Uno kommt von lateinisch unus, „einer“."
+    },
+    "tre": {
+      "pronunciation": "tre",
+      "meaning": "drei.",
+      "grammar": "Zahlwort.",
+      "origin": "Tre kommt von lateinisch tres."
+    },
+    "quattro": {
+      "pronunciation": "KWAT-tro",
+      "meaning": "vier.",
+      "grammar": "Zahlwort.",
+      "origin": "Quattro kommt von lateinisch quattuor."
+    },
+    "cinque": {
+      "pronunciation": "TSCHIN-kwe",
+      "meaning": "fünf.",
+      "grammar": "Zahlwort.",
+      "origin": "Cinque kommt von lateinisch quinque.",
+      "note": "c vor i wird tsch. qu wird kw."
+    },
+    "sei": {
+      "pronunciation": "SEI",
+      "meaning": "sechs.",
+      "grammar": "Zahlwort.",
+      "origin": "Sei kommt von lateinisch sex."
+    },
+    "sette": {
+      "pronunciation": "SET-te",
+      "meaning": "sieben.",
+      "grammar": "Zahlwort.",
+      "origin": "Sette kommt von lateinisch septem.",
+      "note": "Das doppelte t hält man kurz an."
+    },
+    "otto": {
+      "pronunciation": "OT-to",
+      "meaning": "acht.",
+      "grammar": "Zahlwort.",
+      "origin": "Otto kommt von lateinisch octo.",
+      "note": "Das doppelte t hält man kurz an."
+    },
+    "nove": {
+      "pronunciation": "NO-ve",
+      "meaning": "neun.",
+      "grammar": "Zahlwort.",
+      "origin": "Nove kommt von lateinisch novem."
+    },
+    "dieci": {
+      "pronunciation": "DIE-tschi",
+      "meaning": "zehn.",
+      "grammar": "Zahlwort.",
+      "origin": "Dieci kommt von lateinisch decem.",
+      "note": "ci am Ende wird tschi."
+    },
+    "undici": {
+      "pronunciation": "UN-di-tschi",
+      "meaning": "elf.",
+      "grammar": "Zahlwort.",
+      "origin": "Undici kommt von lateinisch undecim, aus unus und decem, „eins und zehn“.",
+      "note": "uno und dieci. Das o von uno fällt weg."
+    },
+    "dodici": {
+      "pronunciation": "DO-di-tschi",
+      "meaning": "zwölf.",
+      "grammar": "Zahlwort.",
+      "origin": "Dodici kommt von lateinisch duodecim, „zwei und zehn“.",
+      "note": "due und dieci. Das e von due fällt weg."
+    },
+    "tredici": {
+      "pronunciation": "TRE-di-tschi",
+      "meaning": "dreizehn.",
+      "grammar": "Zahlwort.",
+      "origin": "Tredici kommt von lateinisch tredecim, „drei und zehn“."
+    },
+    "quattordici": {
+      "pronunciation": "kwat-TOR-di-tschi",
+      "meaning": "vierzehn.",
+      "grammar": "Zahlwort.",
+      "origin": "Quattordici kommt von lateinisch quattuordecim, „vier und zehn“.",
+      "note": "Die Betonung liegt auf TOR."
+    },
+    "quindici": {
+      "pronunciation": "KWIN-di-tschi",
+      "meaning": "fünfzehn.",
+      "grammar": "Zahlwort.",
+      "origin": "Quindici kommt von lateinisch quindecim, „fünf und zehn“.",
+      "note": "Aus cinque und dieci."
+    },
+    "sedici": {
+      "pronunciation": "SE-di-tschi",
+      "meaning": "sechzehn.",
+      "grammar": "Zahlwort.",
+      "origin": "Sedici kommt von lateinisch sedecim, „sechs und zehn“.",
+      "note": "Aus sei und dieci."
+    },
+    "diciassette": {
+      "pronunciation": "di-tschas-SET-te",
+      "meaning": "siebzehn.",
+      "grammar": "Zahlwort.",
+      "origin": "Diciassette stellt dieci vor sette. Im Lateinischen hieß es decem et septem.",
+      "note": "Ab siebzehn steht dieci vorn. Die Betonung bleibt auf sette."
+    },
+    "diciotto": {
+      "pronunciation": "di-TSCHOT-to",
+      "meaning": "achtzehn.",
+      "grammar": "Zahlwort.",
+      "origin": "Diciotto stellt dieci vor otto, aus lateinisch decem und octo.",
+      "note": "Ein o von otto fällt weg."
+    },
+    "diciannove": {
+      "pronunciation": "di-tschan-NO-ve",
+      "meaning": "neunzehn.",
+      "grammar": "Zahlwort.",
+      "origin": "Diciannove stellt dieci vor nove, aus lateinisch decem und novem.",
+      "note": "Die Betonung bleibt auf nove."
+    },
+    "venti": {
+      "pronunciation": "VEN-ti",
+      "meaning": "zwanzig.",
+      "grammar": "Zahlwort.",
+      "origin": "Venti kommt von lateinisch viginti."
     }
   }
 }

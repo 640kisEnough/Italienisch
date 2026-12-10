@@ -280,6 +280,8 @@ button:focus-visible {
   color: var(--deep);
 }
 
+.num-zahlen { background: #2f6f8f; }
+
 .phrase:last-child .num { background: var(--terracotta); }
 
 .it {
@@ -688,6 +690,24 @@ button.source-link {
 }
 
 .pronoun-row:first-of-type { border-top: 0; }
+
+.number-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.number-row:first-of-type { border-top: 0; }
+
+.number-row .num {
+  width: auto;
+  min-width: 34px;
+  padding: 0 7px;
+  border-radius: 999px;
+}
 
 .pronoun-note {
   margin: 4px 0 0;
