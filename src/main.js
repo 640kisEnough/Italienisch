@@ -185,7 +185,7 @@ function renderHome() {
     link.className = "lesson-card";
     link.href = withReloadStamp(`index.html?kapitel=${encodeURIComponent(item.id)}`);
     const num = document.createElement("span");
-    num.className = "num";
+    num.className = `num num-${item.struktur}`;
     num.textContent = item.number;
     const text = document.createElement("span");
     text.className = "lesson-text";

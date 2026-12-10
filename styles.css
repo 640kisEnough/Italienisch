@@ -273,6 +273,13 @@ button:focus-visible {
   font-size: 0.86rem;
 }
 
+.lesson-card .num-pronomen { background: var(--terracotta); }
+
+.lesson-card .num-aussprache {
+  background: var(--gold);
+  color: var(--deep);
+}
+
 .phrase:last-child .num { background: var(--terracotta); }
 
 .it {
