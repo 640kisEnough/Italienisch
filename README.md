@@ -2,7 +2,7 @@
 
 Kleine, statische Lernseite für Italienisch im Urlaub. Eine **Lektion** ist ein kurzer, vorbereiteter Redebeitrag zu einem konkreten Gesprächsanlass: wenige Sätze laut sprechen, aus dem Gedächtnis abrufen, danach auf Rückfragen reagieren.
 
-Die Übersicht ist `index.html`. Jede Lektion nutzt dieselbe Seite, aufgerufen als `index.html?kapitel=…`. Die erste Lektion ist **Ordinare un caffè** (Espresso und Gebäck bestellen).
+Die Übersicht ist `index.html`. Ein Kapitel öffnet sich als `index.html?kapitel=…`. Jedes Kapitel nennt in `struktur`, welche Form es benutzt. Im Moment gibt es die Form `dialog` für Lektionen mit einem Mini-Dialog. Weitere Formen, zum Beispiel Grammatik, bekommen später eine eigene Form. Die erste Lektion ist **Ordinare un caffè**.
 
 ## Lernschritte
 
@@ -16,9 +16,9 @@ Beim Üben bleiben die deutsche Übersetzung und die Aussprache sichtbar. Italie
 
 ## Neue Lektion hinzufügen
 
-Der Text steht in `src/data/inhalt.json`. Form und Verhalten stehen in `index.html`, `src/main.js` und `styles.css` und gelten für jede Lektion. Die Übersicht listet jedes Kapitel mit `ready: true`.
+Der Text steht in `src/data/inhalt.json`. Die Form `dialog` steht in `index.html`, `src/main.js` und `styles.css`. Eine Änderung daran gilt für alle Kapitel mit `"struktur": "dialog"`. Die Übersicht listet jedes Kapitel mit `ready: true`.
 
-1. Ein Objekt in `kapitel` anlegen: `id`, `ready: true`, Titel, Sätze (`italian`, `pronunciation`, `german`), Grammatik, Vokabeln, Kontext, Quellen.
+1. Ein Objekt in `kapitel` anlegen: `id`, `struktur: "dialog"`, `ready: true`, Titel, Sätze (`italian`, `pronunciation`, `german`), Grammatik, Vokabeln, Kontext, Quellen.
 2. Jede vorkommende italienische Wortform in `woerter` eintragen: `pronunciation`, `meaning`, `grammar`, optional `note` und `source`.
 3. Bei einer Vokabel optional `icon` setzen. Die Zeichnung dazu liegt in `src/main.js`.
 

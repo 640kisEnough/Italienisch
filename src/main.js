@@ -563,7 +563,7 @@ function nextQuizCard() {
 }
 
 function mountQuizButton() {
-  if (!island || !quizDialog) return;
+  if (!island || island.struktur !== "dialog" || !quizDialog) return;
   const button = document.createElement("button");
   button.type = "button";
   button.className = "quiz-open";
@@ -624,15 +624,7 @@ function renderMissing() {
   page.replaceChildren(message);
 }
 
-function render() {
-  if (!islandId) {
-    renderHome();
-    return;
-  }
-  if (!island) {
-    renderMissing();
-    return;
-  }
+function renderDialogLesson() {
   const lower = document.createElement("section");
   lower.className = "lower";
   lower.append(renderGrammar(), renderVocabulary());
@@ -645,6 +637,28 @@ function render() {
     renderSources(),
     renderFooter(),
   );
+}
+
+function renderUnsupported() {
+  const message = document.createElement("p");
+  message.textContent = "Für diese Kapitelstruktur gibt es noch keine Form.";
+  page.replaceChildren(message);
+}
+
+function render() {
+  if (!islandId) {
+    renderHome();
+    return;
+  }
+  if (!island) {
+    renderMissing();
+    return;
+  }
+  if (island.struktur === "dialog") {
+    renderDialogLesson();
+    return;
+  }
+  renderUnsupported();
 }
 
 if ("speechSynthesis" in window) speechSynthesis.getVoices();

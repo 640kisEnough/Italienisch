@@ -2,6 +2,7 @@
   "kapitel": [
     {
       "id": "al-bar",
+      "struktur": "dialog",
       "ready": true,
       "number": "01",
       "title": "Ordinare un caffè",
