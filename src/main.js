@@ -728,6 +728,9 @@ function grokFailure(status, data) {
 }
 
 async function askGrok(text) {
+  if (!grokKey().startsWith("sk-")) {
+    throw new Error("Dieser Schlüssel beginnt nicht mit sk-. Lege einen OpenAI-Schlüssel über Schlüssel anlegen an.");
+  }
   const messages = [
     { role: "system", content: grokSystemPrompt() },
     ...grokHistory.slice(-10),
@@ -773,7 +776,7 @@ function renderGrok() {
   hint.textContent = "OpenAI kennt dieses Kapitel und korrigiert dich. Der Schlüssel bleibt in diesem Browser.";
   const account = document.createElement("a");
   account.className = "grok-account";
-  account.href = "https://platform.openai.com/api-keys";
+  account.href = "https://platform.openai.com/account/api-keys";
   account.target = "_blank";
   account.rel = "noopener noreferrer";
   account.textContent = "Schlüssel anlegen";
