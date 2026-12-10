@@ -196,6 +196,11 @@
           "german": "Ich hätte gern die Pasta mit Tomatensauce, bitte."
         },
         {
+          "italian": "E per me il pesce, per favore.",
+          "pronunciation": "e per me il PE-she, per fa-VO-re",
+          "german": "Und für mich den Fisch, bitte."
+        },
+        {
           "italian": "Il conto, per favore.",
           "pronunciation": "il KON-to, per fa-VO-re",
           "german": "Die Rechnung, bitte."
@@ -273,6 +278,11 @@
             "note": "Als Gericht meist Singular."
           },
           {
+            "singular": "il pesce",
+            "plural": "i pesci",
+            "gender": "maskulin"
+          },
+          {
             "singular": "il pomodoro",
             "plural": "i pomodori",
             "gender": "maskulin"
@@ -291,9 +301,9 @@
         ]
       },
       "context": {
-        "before": "Die Frage ",
-        "italian": "Che cosa mi consiglia?",
-        "after": " kommt vor der Bestellung. Zum Zahlen folgt la carta."
+        "before": "Eine Person bestellt ",
+        "italian": "la pasta",
+        "after": ", die andere il pesce. Danach kommt die Rechnung."
       },
       "sources": [
         {
@@ -303,6 +313,10 @@
         {
           "label": "pasta",
           "href": "https://www.treccani.it/vocabolario/pasta/"
+        },
+        {
+          "label": "pesce",
+          "href": "https://www.treccani.it/vocabolario/pesce/"
         },
         {
           "label": "pomodoro",
@@ -336,6 +350,12 @@
           "pronunciation": "la PA-sta",
           "german": "die Pasta",
           "plural": "le paste"
+        },
+        {
+          "italian": "il pesce",
+          "pronunciation": "il PE-she",
+          "german": "der Fisch",
+          "plural": "i pesci"
         },
         {
           "icon": "conto",
@@ -538,13 +558,13 @@
       "pronunciation": "il",
       "meaning": "der.",
       "grammar": "Bestimmter Artikel, maskulin Singular.",
-      "note": "Passt zum grammatischen Geschlecht: il tavolo, il caffè, il cornetto, il conto."
+      "note": "Passt zum grammatischen Geschlecht: il tavolo, il pesce, il caffè, il cornetto, il conto."
     },
     "i": {
       "pronunciation": "i",
       "meaning": "die.",
       "grammar": "Bestimmter Artikel, maskulin Plural.",
-      "note": "i tavoli, i caffè, i cornetti, i conti."
+      "note": "i tavoli, i pesci, i caffè, i cornetti, i conti."
     },
     "conto": {
       "pronunciation": "KON-to",
@@ -608,6 +628,21 @@
       "grammar": "Substantiv, feminin. Als Gericht meist Singular. Plural le paste für verschiedene Sorten.",
       "origin": "Pasta kommt aus spätlateinisch pasta und das aus griechisch pástē, „Mehl mit Wasser und Salz gemischt“.",
       "source": "https://www.treccani.it/vocabolario/pasta/"
+    },
+    "pesce": {
+      "pronunciation": "PE-she",
+      "meaning": "der Fisch.",
+      "grammar": "Substantiv, maskulin, Singular. Artikel il. Plural: i pesci.",
+      "note": "Die zweite Person bestellt den Fisch, die erste die Pasta.",
+      "origin": "Pesce geht auf lateinisch piscis zurück.",
+      "source": "https://www.treccani.it/vocabolario/pesce/"
+    },
+    "pesci": {
+      "pronunciation": "PE-shi",
+      "meaning": "die Fische.",
+      "grammar": "Substantiv, maskulin, Plural von pesce. Artikel: i.",
+      "origin": "Wie pesce aus lateinisch piscis.",
+      "source": "https://www.treccani.it/vocabolario/pesce/"
     },
     "paste": {
       "pronunciation": "PA-ste",
