@@ -667,6 +667,205 @@ function renderMissing() {
   page.replaceChildren(message);
 }
 
+const grokKeyName = "italienisch-xai-key";
+const grokHistory = [];
+
+function grokKey() {
+  try {
+    return (localStorage.getItem(grokKeyName) || "").trim();
+  } catch {
+    return "";
+  }
+}
+
+function chapterBrief() {
+  const lines = [
+    `Kapitel: ${island.title}`,
+    island.summary,
+    "Sätze:",
+    ...island.phrases.map((phrase) => `- ${phrase.italian} | ${phrase.pronunciation} | ${phrase.german}`),
+    "Vokabeln:",
+    ...island.vocabulary.map((entry) => `- ${entry.italian} | ${entry.pronunciation} | ${entry.german} | Plural: ${entry.plural}`),
+    `Verb ${island.grammar.verb} (${island.grammar.verbGloss}):`,
+    ...island.grammar.forms.map((form) => `- ${form.person}: ${form.italian} | ${form.pronunciation} | ${form.german}`),
+  ];
+  return lines.join("\n");
+}
+
+function grokSystemPrompt() {
+  return [
+    "Du bist ein geduldiger Italienischlehrer für Deutschsprachige.",
+    "Du übst nur das Kapitel unten. Der Lernende schreibt auf Italienisch oder Deutsch.",
+    "Korrigiere sanft und knapp. Wenn der Satz stimmt, sag das und lade zum nächsten Satz ein.",
+    "Eine Korrektur hat diese Reihenfolge: Italienisch, Aussprache als deutsche Lautstütze mit betonter Silbe in GROSSBUCHSTABEN, Deutsch, und nur wenn nötig ein kurzer Hinweis.",
+    "Erfinde keine Wortherkunft. Bleib bei den Sätzen und Wörtern des Kapitels.",
+    chapterBrief(),
+  ].join("\n\n");
+}
+
+function grokFailure(status, data) {
+  const detail = (data && data.error && data.error.message) || "";
+  if (status === 401) return "Der Schlüssel wurde abgelehnt. Prüfe ihn im xAI-Konto.";
+  if (status === 402 || status === 429) return "Grok nimmt die Anfrage gerade nicht an. Prüfe Guthaben und Limit im xAI-Konto.";
+  if (detail) return detail;
+  return "Grok hat nicht geantwortet.";
+}
+
+async function askGrok(text) {
+  const messages = [
+    { role: "system", content: grokSystemPrompt() },
+    ...grokHistory.slice(-10),
+    { role: "user", content: text },
+  ];
+  let response;
+  try {
+    response = await fetch("https://api.x.ai/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${grokKey()}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        model: "grok-4.7",
+        messages,
+        stream: false,
+        max_tokens: 500,
+      }),
+    });
+  } catch {
+    throw new Error("Die Verbindung zu Grok ist fehlgeschlagen.");
+  }
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(grokFailure(response.status, data));
+  const choice = data.choices && data.choices[0] && data.choices[0].message;
+  const reply = String((choice && choice.content) || "").trim();
+  if (!reply) throw new Error("Grok hat keine Antwort geschickt.");
+  grokHistory.push({ role: "user", content: text }, { role: "assistant", content: reply });
+  if (grokHistory.length > 20) grokHistory.splice(0, grokHistory.length - 20);
+  return reply;
+}
+
+function renderGrok() {
+  const box = document.createElement("section");
+  box.className = "grok-box";
+  box.setAttribute("aria-label", "Üben mit Grok");
+  const heading = document.createElement("h2");
+  heading.textContent = "Üben mit Grok";
+  const hint = document.createElement("p");
+  hint.className = "hint";
+  hint.append(
+    "Grok kennt dieses Kapitel und korrigiert dich. Der Schlüssel bleibt in diesem Browser. ",
+  );
+  const account = document.createElement("a");
+  account.href = "https://console.x.ai/";
+  account.target = "_blank";
+  account.rel = "noopener noreferrer";
+  account.textContent = "Schlüssel im xAI-Konto anlegen";
+  hint.append(account, ".");
+  const keyForm = document.createElement("form");
+  keyForm.className = "grok-key";
+  const keyField = document.createElement("input");
+  keyField.type = "password";
+  keyField.autocomplete = "off";
+  keyField.placeholder = "xAI-Schlüssel";
+  keyField.setAttribute("aria-label", "xAI-Schlüssel");
+  const keyButton = document.createElement("button");
+  keyButton.type = "submit";
+  const keyStatus = document.createElement("p");
+  keyStatus.className = "grok-status";
+  const log = document.createElement("div");
+  log.className = "grok-log";
+  log.setAttribute("role", "log");
+  log.setAttribute("aria-live", "polite");
+  const compose = document.createElement("form");
+  compose.className = "grok-compose";
+  const field = document.createElement("textarea");
+  field.rows = 3;
+  field.placeholder = "Schreib auf Italienisch oder Deutsch.";
+  field.setAttribute("aria-label", "Dein Satz an Grok");
+  const actions = document.createElement("div");
+  actions.className = "grok-actions";
+  const send = document.createElement("button");
+  send.type = "submit";
+  send.className = "grok-send";
+  send.textContent = "Senden";
+  const clear = document.createElement("button");
+  clear.type = "button";
+  clear.className = "grok-clear";
+  clear.textContent = "Gespräch leeren";
+  actions.append(send, clear);
+  compose.append(field, actions);
+
+  function addLine(role, text) {
+    const line = document.createElement("p");
+    line.className = `grok-line ${role}`;
+    const who = document.createElement("span");
+    who.className = "grok-who";
+    who.textContent = role === "user" ? "Du" : role === "error" ? "Hinweis" : "Grok";
+    const body = document.createElement("span");
+    body.textContent = text;
+    line.append(who, body);
+    log.append(line);
+    log.scrollTop = log.scrollHeight;
+    return line;
+  }
+
+  function refreshKey() {
+    const saved = grokKey().length > 0;
+    keyField.hidden = saved;
+    keyButton.textContent = saved ? "Schlüssel entfernen" : "Schlüssel speichern";
+    keyStatus.textContent = saved ? "Schlüssel ist in diesem Browser gespeichert." : "Ohne Schlüssel bleibt das Gespräch aus.";
+    field.disabled = !saved;
+    send.disabled = !saved;
+  }
+
+  keyForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    try {
+      if (grokKey()) {
+        localStorage.removeItem(grokKeyName);
+        keyField.value = "";
+      } else {
+        const value = keyField.value.trim();
+        if (!value) return;
+        localStorage.setItem(grokKeyName, value);
+        keyField.value = "";
+      }
+    } catch {
+      keyStatus.textContent = "Dieser Browser speichert den Schlüssel hier nicht.";
+      return;
+    }
+    refreshKey();
+  });
+  compose.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const text = field.value.trim();
+    if (!text || !grokKey() || send.disabled) return;
+    field.value = "";
+    addLine("user", text);
+    const pending = addLine("assistant", "Grok antwortet …");
+    send.disabled = true;
+    field.disabled = true;
+    try {
+      const reply = await askGrok(text);
+      pending.querySelector("span:last-child").textContent = reply;
+    } catch (error) {
+      pending.remove();
+      addLine("error", error instanceof Error ? error.message : "Grok hat nicht geantwortet.");
+    }
+    refreshKey();
+    field.focus();
+  });
+  clear.addEventListener("click", () => {
+    grokHistory.splice(0, grokHistory.length);
+    log.replaceChildren();
+  });
+  keyForm.append(keyField, keyButton);
+  box.append(heading, hint, keyForm, keyStatus, log, compose);
+  refreshKey();
+  return box;
+}
+
 function renderDialogLesson() {
   const lower = document.createElement("section");
   lower.className = "lower";
@@ -677,6 +876,7 @@ function renderDialogLesson() {
     renderPhrases(),
     lower,
     renderContext(),
+    renderGrok(),
     renderSources(),
     renderFooter(),
   );
