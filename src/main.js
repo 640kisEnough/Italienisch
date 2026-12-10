@@ -134,9 +134,7 @@ function renderHero() {
   site.textContent = "Italian Language Islands";
   const eyebrow = document.createElement("div");
   eyebrow.className = "eyebrow";
-  eyebrow.textContent = island.mark
-    ? `${island.eyebrow} · ${island.number} · ${island.mark}`
-    : `${island.eyebrow} · ${island.number}`;
+  eyebrow.textContent = `${island.eyebrow} · ${island.number}`;
   const heading = document.createElement("h1");
   heading.lang = "it";
   heading.textContent = island.title;
@@ -189,12 +187,6 @@ function renderHome() {
     gloss.className = "lesson-summary";
     gloss.textContent = item.summary;
     text.append(title, gloss);
-    if (item.mark) {
-      const mark = document.createElement("span");
-      mark.className = "lesson-mark";
-      mark.textContent = item.mark;
-      text.prepend(mark);
-    }
     link.append(num, text);
     list.append(link);
   });

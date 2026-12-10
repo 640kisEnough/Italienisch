@@ -198,14 +198,6 @@ button:focus-visible {
 
 .lesson-text { display: grid; gap: 2px; min-width: 0; }
 
-.lesson-mark {
-  color: var(--green);
-  font-size: 0.76rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  font-weight: 800;
-}
-
 .lesson-card .it { font-size: clamp(1.15rem, 2.4vw, 1.4rem); }
 
 .lesson-summary { color: var(--muted); }
