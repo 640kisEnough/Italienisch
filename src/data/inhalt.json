@@ -371,6 +371,72 @@
           "plural": "le carte"
         }
       ]
+    },
+    {
+      "id": "pronomi-soggetto",
+      "struktur": "pronomen",
+      "ready": true,
+      "number": "03",
+      "title": "Io, tu, Lei",
+      "eyebrow": "Italiano per il viaggio",
+      "summary": "Eine Lektion zu den Subjektpronomen",
+      "lead": "Diese Pronomen nennen die Person, die handelt. Oft genügt die Verbform. Das Pronomen setzt man dazu, wenn die Person betont werden soll.",
+      "groups": [
+        {
+          "label": "Singular",
+          "items": [
+            {
+              "italian": "io",
+              "pronunciation": "I-o",
+              "german": "ich"
+            },
+            {
+              "italian": "tu",
+              "pronunciation": "tu",
+              "german": "du",
+              "note": "Vertraute Anrede."
+            },
+            {
+              "italian": "lui",
+              "pronunciation": "LU-i",
+              "german": "er"
+            },
+            {
+              "italian": "lei",
+              "pronunciation": "LE-i",
+              "german": "sie"
+            },
+            {
+              "italian": "Lei",
+              "pronunciation": "LE-i",
+              "german": "Sie",
+              "note": "Höfliche Anrede an eine Person. Dieselbe Form wie lei, großgeschrieben."
+            }
+          ]
+        },
+        {
+          "label": "Plural",
+          "items": [
+            {
+              "italian": "noi",
+              "pronunciation": "NO-i",
+              "german": "wir"
+            },
+            {
+              "italian": "voi",
+              "pronunciation": "VO-i",
+              "german": "ihr",
+              "note": "Auch die höfliche Anrede an mehrere Personen."
+            },
+            {
+              "italian": "loro",
+              "pronunciation": "LO-ro",
+              "german": "sie"
+            }
+          ]
+        }
+      ],
+      "footerNote": "Aussprache als deutsche Lautstütze; Betonung in GROSSBUCHSTABEN."
     }
   ],
   "woerter": {
@@ -705,6 +771,48 @@
       "grammar": "Substantiv, feminin, Plural von carta. Artikel: le.",
       "origin": "Wie carta aus lateinisch charta.",
       "source": "https://www.treccani.it/vocabolario/carta/"
+    },
+    "io": {
+      "pronunciation": "I-o",
+      "meaning": "ich.",
+      "grammar": "Subjektpronomen, 1. Person Singular.",
+      "note": "Oft weglassbar, weil die Verbendung die Person schon zeigt. Man setzt es, um zu betonen."
+    },
+    "tu": {
+      "pronunciation": "tu",
+      "meaning": "du.",
+      "grammar": "Subjektpronomen, 2. Person Singular.",
+      "note": "Vertraute Anrede. Für Personal und Fremde bleibt Lei."
+    },
+    "lui": {
+      "pronunciation": "LU-i",
+      "meaning": "er.",
+      "grammar": "Subjektpronomen, 3. Person Singular, maskulin.",
+      "note": "Für eine männliche Person."
+    },
+    "lei": {
+      "pronunciation": "LE-i",
+      "meaning": "sie; höflich Sie.",
+      "grammar": "Subjektpronomen, 3. Person Singular, feminin. Großgeschrieben Lei ist die höfliche Anrede.",
+      "note": "lei meint eine weibliche Person. Lei, großgeschrieben, spricht eine Person höflich an. Die Verbform bleibt die der 3. Person Singular."
+    },
+    "noi": {
+      "pronunciation": "NO-i",
+      "meaning": "wir.",
+      "grammar": "Subjektpronomen, 1. Person Plural.",
+      "note": "Für die eigene Gruppe."
+    },
+    "voi": {
+      "pronunciation": "VO-i",
+      "meaning": "ihr.",
+      "grammar": "Subjektpronomen, 2. Person Plural.",
+      "note": "Unter Vertrauten ihr. Mehrere Personen spricht man höflich ebenfalls mit voi an."
+    },
+    "loro": {
+      "pronunciation": "LO-ro",
+      "meaning": "sie.",
+      "grammar": "Subjektpronomen, 3. Person Plural.",
+      "note": "Für mehrere Personen, über die man spricht."
     }
   }
 }

@@ -652,8 +652,45 @@ button.source-link {
   clip: rect(0, 0, 0, 0);
 }
 
+.pronoun-lead {
+  margin: 22px 0 0;
+  max-width: 42rem;
+}
+
+.pronoun-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.pronoun-group {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px 18px 6px;
+}
+
+.pronoun-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.pronoun-row:first-of-type { border-top: 0; }
+
+.pronoun-note {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
 @media (max-width: 760px) {
   .lower { grid-template-columns: 1fr; }
+  .pronoun-groups { grid-template-columns: 1fr; }
   .sun { right: 7%; width: 48px; height: 48px; }
   .phrase { grid-template-columns: 34px minmax(0, 1fr) 44px; gap: 9px; padding: 14px 12px; }
   .num { width: 30px; height: 30px; }

@@ -150,6 +150,7 @@ function renderHero() {
 
 const strukturNamen = {
   dialog: "Dialog",
+  pronomen: "Pronomen",
 };
 
 function strukturName(struktur) {
@@ -484,11 +485,14 @@ function renderFooter() {
   const footer = document.createElement("footer");
   footer.className = "foot";
   const note = document.createElement("span");
-  note.textContent = island.footerNote;
-  const signoff = document.createElement("span");
-  signoff.lang = "it";
-  signoff.textContent = island.footerSignoff;
-  footer.append(note, signoff);
+  note.textContent = island.footerNote || "";
+  footer.append(note);
+  if (island.footerSignoff) {
+    const signoff = document.createElement("span");
+    signoff.lang = "it";
+    signoff.textContent = island.footerSignoff;
+    footer.append(signoff);
+  }
   return footer;
 }
 
@@ -1022,6 +1026,58 @@ function renderGrok() {
   return box;
 }
 
+function renderPronounLesson() {
+  const lead = document.createElement("p");
+  lead.className = "pronoun-lead";
+  lead.textContent = island.lead || "";
+  const groups = document.createElement("div");
+  groups.className = "pronoun-groups";
+  (island.groups || []).forEach((group) => {
+    const section = document.createElement("section");
+    section.className = "pronoun-group";
+    const label = document.createElement("h2");
+    label.className = "section-label";
+    label.textContent = group.label;
+    section.append(label);
+    (group.items || []).forEach((item) => {
+      const row = document.createElement("article");
+      row.className = "pronoun-row";
+      const body = document.createElement("div");
+      const italian = document.createElement("div");
+      italian.className = "it";
+      italian.lang = "it";
+      fillItalian(italian, item.italian);
+      const pronunciation = document.createElement("div");
+      pronunciation.className = "pron";
+      pronunciation.textContent = item.pronunciation;
+      const german = document.createElement("div");
+      german.className = "translation";
+      german.textContent = item.german;
+      body.append(italian, pronunciation, german);
+      if (item.note) {
+        const note = document.createElement("p");
+        note.className = "pronoun-note";
+        note.textContent = item.note;
+        body.append(note);
+      }
+      const listen = document.createElement("button");
+      listen.type = "button";
+      listen.className = "listen";
+      listen.dataset.speak = item.italian;
+      listen.textContent = "▶";
+      listen.setAttribute("aria-pressed", "false");
+      listen.setAttribute("aria-label", `${item.italian} auf Italienisch vorlesen`);
+      listen.addEventListener("click", () => speakSentence(listen));
+      row.append(body, listen);
+      section.append(row);
+    });
+    groups.append(section);
+  });
+  const parts = [renderHero(), lead, groups];
+  if (island.footerNote || island.footerSignoff) parts.push(renderFooter());
+  page.replaceChildren(...parts);
+}
+
 function renderDialogLesson() {
   const lower = document.createElement("section");
   lower.className = "lower";
@@ -1055,6 +1111,10 @@ function render() {
   }
   if (island.struktur === "dialog") {
     renderDialogLesson();
+    return;
+  }
+  if (island.struktur === "pronomen") {
+    renderPronounLesson();
     return;
   }
   renderUnsupported();
