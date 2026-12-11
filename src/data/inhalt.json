@@ -1041,6 +1041,106 @@
         }
       ],
       "footerNote": "Aussprache als deutsche Lautstütze; Betonung in GROSSBUCHSTABEN."
+    },
+    {
+      "id": "alla-cassa",
+      "struktur": "dialog",
+      "ready": true,
+      "number": "12",
+      "title": "Alla cassa",
+      "eyebrow": "Italiano per il viaggio",
+      "summary": "Eine Lektion zu Geldbeträgen an der Kasse",
+      "phrasesLabel": "Sätze an der Kasse",
+      "phrases": [
+        {
+          "italian": "Sono diciotto euro e cinquanta.",
+          "pronunciation": "SO-no di-TSCHOT-to EU-ro e tschin-KWAN-ta",
+          "german": "Das macht achtzehn Euro fünfzig."
+        },
+        {
+          "italian": "Pago in contanti. Ecco venti euro.",
+          "pronunciation": "PA-go in kon-TAN-ti. EK-ko VEN-ti EU-ro",
+          "german": "Ich zahle bar. Hier, zwanzig Euro."
+        },
+        {
+          "italian": "Il resto è un euro e cinquanta.",
+          "pronunciation": "il RES-to è un EU-ro e tschin-KWAN-ta",
+          "german": "Das Rückgeld ist ein Euro fünfzig."
+        },
+        {
+          "italian": "Sono trentadue euro.",
+          "pronunciation": "SO-no tren-ta-DU-e EU-ro",
+          "german": "Das macht zweiunddreißig Euro."
+        },
+        {
+          "italian": "Ecco cinquanta euro.",
+          "pronunciation": "EK-ko tschin-KWAN-ta EU-ro",
+          "german": "Hier, fünfzig Euro."
+        },
+        {
+          "italian": "Do diciotto euro di resto.",
+          "pronunciation": "do di-TSCHOT-to EU-ro di RES-to",
+          "german": "Ich gebe achtzehn Euro zurück."
+        }
+      ],
+      "grammar": {
+        "verb": "dare",
+        "verbPronunciation": "DA-re",
+        "verbGloss": "geben",
+        "intro": [
+          { "text": "An der Kasse sagt man erst die Euro, dann " },
+          { "italian": "e" },
+          { "text": " und die Cent. " },
+          { "italian": "cinquanta" },
+          { "text": " nach " },
+          { "italian": "euro" },
+          { "text": " sind fünfzig Cent. " },
+          { "italian": "cinquanta euro" },
+          { "text": " sind fünfzig Euro. Vor " },
+          { "italian": "euro" },
+          { "text": " steht " },
+          { "italian": "un" },
+          { "text": ". " },
+          { "italian": "Pago" },
+          { "text": " ist die ich-Form von " },
+          { "italian": "pagare" },
+          { "text": ". Das Rückgeld gibt man mit " },
+          { "italian": "dare" },
+          { "text": ": " },
+          { "italian": "Do" },
+          { "text": " heißt „ich gebe“." }
+        ],
+        "forms": [
+          { "number": "singular", "person": "ich", "italian": "do", "pronunciation": "do", "german": "ich gebe" },
+          { "number": "singular", "person": "du", "italian": "dai", "pronunciation": "dai", "german": "du gibst" },
+          { "number": "singular", "person": "er / sie / höflich Lei", "italian": "dà", "pronunciation": "da", "german": "er/sie gibt; Sie geben" },
+          { "number": "plural", "person": "wir", "italian": "diamo", "pronunciation": "DYA-mo", "german": "wir geben" },
+          { "number": "plural", "person": "ihr", "italian": "date", "pronunciation": "DA-te", "german": "ihr gebt" },
+          { "number": "plural", "person": "sie", "italian": "danno", "pronunciation": "DAN-no", "german": "sie geben" }
+        ],
+        "nouns": [
+          { "singular": "l’euro", "plural": "gli euro", "gender": "maskulin", "note": "Der Plural bleibt euro." },
+          { "singular": "il resto", "plural": "i resti", "gender": "maskulin", "note": "An der Kasse: das Rückgeld." },
+          { "singular": "la cassa", "plural": "le casse", "gender": "feminin" },
+          { "singular": "il centesimo", "plural": "i centesimi", "gender": "maskulin", "note": "Die Cent lässt man an der Kasse meist weg." }
+        ]
+      },
+      "context": {
+        "before": "Mit ",
+        "italian": "Il resto è",
+        "after": " nennt die Kassiererin das Rückgeld."
+      },
+      "sources": [
+        { "label": "pagare", "href": "https://www.treccani.it/vocabolario/pagare/" }
+      ],
+      "footerNote": "Aussprache als deutsche Lautstütze; Betonung in GROSSBUCHSTABEN.",
+      "footerSignoff": "Grazie!",
+      "vocabulary": [
+        { "italian": "l’euro", "pronunciation": "l’EU-ro", "german": "der Euro", "plural": "gli euro" },
+        { "italian": "il resto", "pronunciation": "il RES-to", "german": "das Rückgeld", "plural": "i resti" },
+        { "italian": "la cassa", "pronunciation": "la KAS-sa", "german": "die Kasse", "plural": "le casse" },
+        { "italian": "il centesimo", "pronunciation": "il tschen-TE-si-mo", "german": "der Cent", "plural": "i centesimi" }
+      ]
     }
   ],
   "woerter": {
@@ -2395,6 +2495,157 @@
       "meaning": "vierundfünfzig.",
       "grammar": "Zahlwort, aus cinquanta und quattro.",
       "origin": "Cinquantaquattro setzt cinquanta und quattro zusammen."
+    },
+    "sono": {
+      "pronunciation": "SO-no",
+      "meaning": "ich bin; das macht.",
+      "grammar": "Indikativ Präsens, 1. Person Singular von essere.",
+      "origin": "Sono kommt von lateinisch sum, „ich bin“.",
+      "note": "An der Kasse heißt Sono … euro: das macht … Euro."
+    },
+    "euro": {
+      "pronunciation": "EU-ro",
+      "meaning": "der Euro.",
+      "grammar": "Substantiv, maskulin. Artikel l’. Der Plural bleibt gli euro.",
+      "origin": "Euro kommt von Europa, dem Namen des Erdteils.",
+      "note": "Die Form ändert sich nicht: un euro, venti euro."
+    },
+    "l'euro": {
+      "pronunciation": "l’EU-ro",
+      "meaning": "der Euro.",
+      "grammar": "l’ ist der Artikel lo vor Vokal. euro ist maskulin.",
+      "origin": "Euro kommt von Europa, dem Namen des Erdteils.",
+      "note": "Der Plural bleibt gli euro."
+    },
+    "pago": {
+      "pronunciation": "PA-go",
+      "meaning": "ich zahle.",
+      "grammar": "Indikativ Präsens, 1. Person Singular von pagare.",
+      "origin": "Form von pagare. Pagare kommt von lateinisch pacare, „beruhigen“.",
+      "note": "Pago in contanti heißt: ich zahle bar."
+    },
+    "in": {
+      "pronunciation": "in",
+      "meaning": "in; mit, in der Wendung in contanti.",
+      "grammar": "Präposition.",
+      "origin": "In kommt von lateinisch in.",
+      "note": "in contanti heißt bar."
+    },
+    "contanti": {
+      "pronunciation": "kon-TAN-ti",
+      "meaning": "Bargeld.",
+      "grammar": "Substantiv, maskulin, Plural. Hier ohne Artikel: in contanti.",
+      "origin": "Contanti kommt von contare, „zählen“, und meint das Geld, das man abzählen kann.",
+      "note": "Pago in contanti heißt bar zahlen, nicht mit Karte."
+    },
+    "ecco": {
+      "pronunciation": "EK-ko",
+      "meaning": "hier; bitte sehr.",
+      "grammar": "Hinweiswort beim Übergeben.",
+      "origin": "Ecco kommt von lateinisch ecce, „siehe“.",
+      "note": "An der Kasse sagt man Ecco, wenn man das Geld hinhält."
+    },
+    "resto": {
+      "pronunciation": "RES-to",
+      "meaning": "das Rückgeld.",
+      "grammar": "Substantiv, maskulin. Artikel il.",
+      "origin": "Resto kommt von restare, „übrig bleiben“, aus lateinisch restare.",
+      "note": "Il resto è … nennt den Betrag, den man zurückbekommt."
+    },
+    "resti": {
+      "pronunciation": "RES-ti",
+      "meaning": "die Reste.",
+      "grammar": "Substantiv, maskulin, Plural von resto. Artikel i.",
+      "origin": "Wie resto von restare, „übrig bleiben“.",
+      "note": "An der Kasse bleibt es im Singular: il resto."
+    },
+    "trentadue": {
+      "pronunciation": "tren-ta-DU-e",
+      "meaning": "zweiunddreißig.",
+      "grammar": "Zahlwort, aus trenta und due.",
+      "origin": "Trentadue setzt trenta und due zusammen. Das a von trenta bleibt.",
+      "note": "Vor due fällt kein Vokal weg. Das passiert vor uno und otto."
+    },
+    "di": {
+      "pronunciation": "di",
+      "meaning": "von; an, in der Wendung di resto.",
+      "grammar": "Präposition.",
+      "origin": "Di kommt von lateinisch de, „von“.",
+      "note": "euro di resto heißt Euro an Rückgeld."
+    },
+    "do": {
+      "pronunciation": "do",
+      "meaning": "ich gebe.",
+      "grammar": "Indikativ Präsens, 1. Person Singular von dare.",
+      "origin": "Form von dare. Dare kommt von lateinisch dare, „geben“.",
+      "note": "An der Kasse: ich gebe das Rückgeld."
+    },
+    "dare": {
+      "pronunciation": "DA-re",
+      "meaning": "geben.",
+      "grammar": "Infinitiv.",
+      "origin": "Dare kommt von lateinisch dare, „geben“.",
+      "note": "Damit gibt die Kassiererin das Rückgeld heraus."
+    },
+    "dai": {
+      "pronunciation": "dai",
+      "meaning": "du gibst.",
+      "grammar": "Indikativ Präsens, 2. Person Singular von dare.",
+      "origin": "Form von dare, aus lateinisch dare, „geben“."
+    },
+    "dà": {
+      "pronunciation": "da",
+      "meaning": "er/sie gibt; Sie geben.",
+      "grammar": "Indikativ Präsens, 3. Person Singular von dare. Auch die höfliche Form.",
+      "origin": "Form von dare, aus lateinisch dare, „geben“.",
+      "note": "Der Akzent unterscheidet dà, „gibt“, von da, „von“."
+    },
+    "diamo": {
+      "pronunciation": "DYA-mo",
+      "meaning": "wir geben.",
+      "grammar": "Indikativ Präsens, 1. Person Plural von dare.",
+      "origin": "Form von dare, aus lateinisch dare, „geben“."
+    },
+    "date": {
+      "pronunciation": "DA-te",
+      "meaning": "ihr gebt.",
+      "grammar": "Indikativ Präsens, 2. Person Plural von dare.",
+      "origin": "Form von dare, aus lateinisch dare, „geben“."
+    },
+    "danno": {
+      "pronunciation": "DAN-no",
+      "meaning": "sie geben.",
+      "grammar": "Indikativ Präsens, 3. Person Plural von dare.",
+      "origin": "Form von dare, aus lateinisch dare, „geben“.",
+      "note": "Das doppelte n hält man kurz an."
+    },
+    "cassa": {
+      "pronunciation": "KAS-sa",
+      "meaning": "die Kasse.",
+      "grammar": "Substantiv, feminin. Artikel la. Plural: le casse.",
+      "origin": "Cassa kommt von lateinisch capsa, „Kasten“.",
+      "note": "Das doppelte s hält man kurz an. Alla cassa heißt an der Kasse."
+    },
+    "casse": {
+      "pronunciation": "KAS-se",
+      "meaning": "die Kassen.",
+      "grammar": "Substantiv, feminin, Plural von cassa. Artikel le.",
+      "origin": "Wie cassa von lateinisch capsa, „Kasten“.",
+      "note": "Das doppelte s hält man kurz an."
+    },
+    "centesimo": {
+      "pronunciation": "tschen-TE-si-mo",
+      "meaning": "der Cent.",
+      "grammar": "Substantiv, maskulin. Artikel il. Plural: i centesimi.",
+      "origin": "Centesimo kommt von lateinisch centesimus, „der Hundertste“.",
+      "note": "An der Kasse sagt man die Centzahl meist ohne das Wort centesimi."
+    },
+    "centesimi": {
+      "pronunciation": "tschen-TE-si-mi",
+      "meaning": "die Cent.",
+      "grammar": "Substantiv, maskulin, Plural von centesimo. Artikel i.",
+      "origin": "Wie centesimo von lateinisch centesimus, „der Hundertste“.",
+      "note": "Im Satz an der Kasse fällt centesimi meist weg: euro e cinquanta."
     }
   }
 }
