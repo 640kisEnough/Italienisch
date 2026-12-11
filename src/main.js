@@ -126,6 +126,127 @@ function mountReloadButton() {
   document.body.append(button);
 }
 
+const ratingStorageKey = "italienisch-bewertung";
+
+function readRatings() {
+  try {
+    const data = JSON.parse(localStorage.getItem(ratingStorageKey) || "{}");
+    return data && typeof data === "object" ? data : {};
+  } catch {
+    return {};
+  }
+}
+
+function lessonRating(id) {
+  const value = readRatings()[id];
+  if (typeof value !== "number" || !Number.isInteger(value) || value < 0 || value > 10) return null;
+  return value;
+}
+
+function saveLessonRating(id, value) {
+  const ratings = readRatings();
+  ratings[id] = value;
+  try {
+    localStorage.setItem(ratingStorageKey, JSON.stringify(ratings));
+  } catch {
+    announce("Die Bewertung konnte nicht gespeichert werden.");
+  }
+}
+
+function ratingColor(value) {
+  const hue = 4 + 164 * (value / 10);
+  const light = [51.5, 44, 37, 31, 29.5, 30.5, 31.5, 32, 32, 31.5, 31][value];
+  return `hsl(${hue} 64% ${light}%)`;
+}
+
+function paintRatingBadge(badge, value) {
+  badge.classList.toggle("rating-unset", value === null);
+  badge.textContent = value === null ? "–" : String(value);
+  if (value === null) badge.style.removeProperty("--rating");
+  else badge.style.setProperty("--rating", ratingColor(value));
+}
+
+function ratingMark(id) {
+  const mark = document.createElement("span");
+  mark.className = "rating-badge";
+  const value = lessonRating(id);
+  paintRatingBadge(mark, value);
+  mark.title = value === null ? "Noch keine Bewertung" : `Bewertung ${value} von 10`;
+  return mark;
+}
+
+function renderRatingControl() {
+  const box = document.createElement("div");
+  box.className = "rating";
+  const opener = document.createElement("button");
+  opener.type = "button";
+  opener.className = "rating-open";
+  opener.setAttribute("aria-expanded", "false");
+  opener.setAttribute("aria-controls", "ratingPanel");
+  const badge = document.createElement("span");
+  badge.className = "rating-badge";
+  const name = document.createElement("span");
+  name.className = "rating-name";
+  name.textContent = "Bewertung";
+  opener.append(badge, name);
+  const panel = document.createElement("div");
+  panel.className = "rating-panel";
+  panel.id = "ratingPanel";
+  panel.hidden = true;
+  const label = document.createElement("label");
+  label.htmlFor = "ratingRange";
+  label.textContent = "Wie gut kannst du diese Lektion?";
+  const input = document.createElement("input");
+  input.type = "range";
+  input.id = "ratingRange";
+  input.className = "rating-range";
+  input.min = "0";
+  input.max = "10";
+  input.step = "1";
+  const stored = lessonRating(kapitel.id);
+  input.value = stored === null ? "0" : String(stored);
+  const scale = document.createElement("div");
+  scale.className = "rating-scale";
+  const low = document.createElement("span");
+  low.textContent = "0 unsicher, oft wiederholen";
+  const high = document.createElement("span");
+  high.textContent = "10 sicher";
+  scale.append(low, high);
+  panel.append(label, input, scale);
+
+  function paint() {
+    const value = lessonRating(kapitel.id);
+    paintRatingBadge(badge, value);
+    opener.setAttribute("aria-expanded", String(!panel.hidden));
+    opener.setAttribute("aria-label", value === null
+      ? "Bewertung setzen"
+      : `Bewertung ${value} von 10. Zum Ändern öffnen.`);
+    if (value !== null) input.style.accentColor = ratingColor(value);
+  }
+
+  opener.addEventListener("click", () => {
+    panel.hidden = !panel.hidden;
+    paint();
+    if (!panel.hidden) input.focus();
+  });
+  input.addEventListener("input", () => {
+    const value = Number(input.value);
+    saveLessonRating(kapitel.id, value);
+    paint();
+    announce(`Bewertung ${value} von 10.`);
+  });
+  paint();
+  box.append(opener, panel);
+  return box;
+}
+
+function mountLessonRating() {
+  const control = renderRatingControl();
+  const hero = page.querySelector(".hero");
+  if (hero) hero.after(control);
+  else page.prepend(control);
+}
+
 function renderHero() {
   const hero = document.createElement("header");
   hero.className = "hero";
@@ -202,7 +323,7 @@ function renderHome() {
     gloss.className = "lesson-summary";
     gloss.textContent = item.summary;
     text.append(kind, title, gloss);
-    link.append(num, text);
+    link.append(num, text, ratingMark(item.id));
     list.append(link);
   });
   page.replaceChildren(hero, list);
@@ -1541,23 +1662,12 @@ function render() {
     renderMissing();
     return;
   }
-  if (kapitel.struktur === "dialog") {
-    renderDialogLesson();
-    return;
-  }
-  if (kapitel.struktur === "pronomen") {
-    renderPronounLesson();
-    return;
-  }
-  if (kapitel.struktur === "aussprache" || kapitel.struktur === "geschlecht") {
-    renderSoundLesson();
-    return;
-  }
-  if (kapitel.struktur === "zahlen") {
-    renderNumberLesson();
-    return;
-  }
-  renderUnsupported();
+  if (kapitel.struktur === "dialog") renderDialogLesson();
+  else if (kapitel.struktur === "pronomen") renderPronounLesson();
+  else if (kapitel.struktur === "aussprache" || kapitel.struktur === "geschlecht") renderSoundLesson();
+  else if (kapitel.struktur === "zahlen") renderNumberLesson();
+  else renderUnsupported();
+  mountLessonRating();
 }
 
 if ("speechSynthesis" in window) speechSynthesis.getVoices();
