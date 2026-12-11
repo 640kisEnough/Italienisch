@@ -304,11 +304,11 @@ const sortStorageKey = "italienisch-sortierung";
 function currentSort() {
   try {
     const value = localStorage.getItem(sortStorageKey);
-    if (value === "typ" || value === "bewertung") return value;
+    if (value === "bewertung") return value;
   } catch {
-    return "folge";
+    return "typ";
   }
-  return "folge";
+  return "typ";
 }
 
 function saveSort(mode) {
@@ -386,7 +386,6 @@ function renderHome() {
   sortLabel.textContent = "Sortierung";
   sortBar.append(sortLabel);
   [
-    ["folge", "Lektionsfolge", "In der Lektionsfolge sortieren"],
     ["typ", "Lektionstyp", "Nach Lektionstyp sortieren"],
     ["bewertung", "Bewertung", "Nach Bewertung sortieren, niedrige zuerst"],
   ].forEach(([id, name, label]) => {
@@ -424,8 +423,7 @@ function renderHome() {
       list.append(group);
     });
   } else {
-    const items = mode === "bewertung" ? ready.slice().sort(byRating) : ready;
-    items.forEach((item) => list.append(lessonCard(item)));
+    ready.slice().sort(byRating).forEach((item) => list.append(lessonCard(item)));
   }
   page.replaceChildren(hero, sortBar, list);
 }
