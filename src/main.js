@@ -153,17 +153,36 @@ function saveLessonRating(id, value) {
   }
 }
 
-function ratingColor(value) {
-  const hue = 4 + 164 * (value / 10);
-  const light = [51.5, 44, 37, 31, 29.5, 30.5, 31.5, 32, 32, 31.5, 31][value];
-  return `hsl(${hue} 64% ${light}%)`;
+const ratingTones = [
+  ["hsl(6 70% 44%)", "#fff"],
+  ["hsl(18 74% 44%)", "#fff"],
+  ["hsl(28 82% 52%)", "var(--ink)"],
+  ["hsl(36 88% 52%)", "var(--ink)"],
+  ["hsl(44 92% 54%)", "var(--ink)"],
+  ["hsl(50 94% 54%)", "var(--ink)"],
+  ["hsl(68 88% 50%)", "var(--ink)"],
+  ["hsl(92 72% 46%)", "var(--ink)"],
+  ["hsl(122 52% 34%)", "#fff"],
+  ["hsl(140 46% 32%)", "#fff"],
+  ["hsl(152 46% 32%)", "#fff"],
+];
+
+function ratingTone(value) {
+  const [background, ink] = ratingTones[value];
+  return { background, ink };
 }
 
 function paintRatingBadge(badge, value) {
   badge.classList.toggle("rating-unset", value === null);
   badge.textContent = value === null ? "–" : String(value);
-  if (value === null) badge.style.removeProperty("--rating");
-  else badge.style.setProperty("--rating", ratingColor(value));
+  if (value === null) {
+    badge.style.removeProperty("--rating");
+    badge.style.removeProperty("color");
+    return;
+  }
+  const tone = ratingTone(value);
+  badge.style.setProperty("--rating", tone.background);
+  badge.style.color = tone.ink;
 }
 
 function ratingMark(id) {
@@ -221,7 +240,6 @@ function renderRatingControl() {
     opener.setAttribute("aria-label", value === null
       ? "Bewertung setzen"
       : `Bewertung ${value} von 10. Zum Ändern öffnen.`);
-    if (value !== null) input.style.accentColor = ratingColor(value);
   }
 
   opener.addEventListener("click", () => {
@@ -281,6 +299,64 @@ function strukturName(struktur) {
   return strukturNamen[struktur] || struktur;
 }
 
+const sortStorageKey = "italienisch-sortierung";
+
+function currentSort() {
+  try {
+    const value = localStorage.getItem(sortStorageKey);
+    if (value === "typ" || value === "bewertung") return value;
+  } catch {
+    return "folge";
+  }
+  return "folge";
+}
+
+function saveSort(mode) {
+  try {
+    localStorage.setItem(sortStorageKey, mode);
+  } catch {
+    announce("Die Sortierung konnte nicht gespeichert werden.");
+  }
+}
+
+function lessonCard(item) {
+  const link = document.createElement("a");
+  link.className = "lesson-card";
+  link.href = withReloadStamp(`index.html?kapitel=${encodeURIComponent(item.id)}`);
+  const num = document.createElement("span");
+  num.className = `num num-${item.struktur}`;
+  num.textContent = item.number;
+  const text = document.createElement("span");
+  text.className = "lesson-text";
+  const kind = document.createElement("span");
+  kind.className = "lesson-kind";
+  kind.textContent = strukturName(item.struktur);
+  const title = document.createElement("span");
+  title.className = "it";
+  title.lang = item.titleLang || "it";
+  title.textContent = item.title;
+  const gloss = document.createElement("span");
+  gloss.className = "lesson-summary";
+  gloss.textContent = item.summary;
+  text.append(kind, title, gloss);
+  link.append(num, text, ratingMark(item.id));
+  return link;
+}
+
+function byLessonNumber(a, b) {
+  return Number(a.number) - Number(b.number);
+}
+
+function byRating(a, b) {
+  const left = lessonRating(a.id);
+  const right = lessonRating(b.id);
+  if (left === null && right === null) return byLessonNumber(a, b);
+  if (left === null) return 1;
+  if (right === null) return -1;
+  if (left !== right) return left - right;
+  return byLessonNumber(a, b);
+}
+
 function renderHome() {
   document.title = "Lektionen — Italienisch";
   const hero = document.createElement("header");
@@ -300,33 +376,58 @@ function renderHome() {
   sun.className = "sun";
   sun.setAttribute("aria-hidden", "true");
   hero.append(site, eyebrow, heading, summary, sun);
+  const mode = currentSort();
+  const sortBar = document.createElement("div");
+  sortBar.className = "sortbar";
+  sortBar.setAttribute("role", "group");
+  sortBar.setAttribute("aria-label", "Sortierung");
+  const sortLabel = document.createElement("span");
+  sortLabel.className = "section-label";
+  sortLabel.textContent = "Sortierung";
+  sortBar.append(sortLabel);
+  [
+    ["folge", "Lektionsfolge", "In der Lektionsfolge sortieren"],
+    ["typ", "Lektionstyp", "Nach Lektionstyp sortieren"],
+    ["bewertung", "Bewertung", "Nach Bewertung sortieren, niedrige zuerst"],
+  ].forEach(([id, name, label]) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "sort-option";
+    button.textContent = name;
+    button.setAttribute("aria-pressed", String(mode === id));
+    button.setAttribute("aria-label", label);
+    button.addEventListener("click", () => {
+      saveSort(id);
+      renderHome();
+    });
+    sortBar.append(button);
+  });
   const list = document.createElement("section");
   list.className = "lesson-list";
   list.setAttribute("aria-label", "Lektionen");
-  kapitelListe.filter((item) => item.ready).forEach((item) => {
-    const link = document.createElement("a");
-    link.className = "lesson-card";
-    link.href = withReloadStamp(`index.html?kapitel=${encodeURIComponent(item.id)}`);
-    const num = document.createElement("span");
-    num.className = `num num-${item.struktur}`;
-    num.textContent = item.number;
-    const text = document.createElement("span");
-    text.className = "lesson-text";
-    const kind = document.createElement("span");
-    kind.className = "lesson-kind";
-    kind.textContent = strukturName(item.struktur);
-    const title = document.createElement("span");
-    title.className = "it";
-    title.lang = item.titleLang || "it";
-    title.textContent = item.title;
-    const gloss = document.createElement("span");
-    gloss.className = "lesson-summary";
-    gloss.textContent = item.summary;
-    text.append(kind, title, gloss);
-    link.append(num, text, ratingMark(item.id));
-    list.append(link);
-  });
-  page.replaceChildren(hero, list);
+  const ready = kapitelListe.filter((item) => item.ready);
+  if (mode === "typ") {
+    const order = [];
+    ready.forEach((item) => {
+      if (!order.includes(item.struktur)) order.push(item.struktur);
+    });
+    order.forEach((struktur) => {
+      const group = document.createElement("section");
+      group.className = "lesson-group";
+      const heading = document.createElement("h2");
+      heading.className = "section-label";
+      heading.textContent = strukturName(struktur);
+      group.append(heading);
+      ready.filter((item) => item.struktur === struktur).forEach((item) => {
+        group.append(lessonCard(item));
+      });
+      list.append(group);
+    });
+  } else {
+    const items = mode === "bewertung" ? ready.slice().sort(byRating) : ready;
+    items.forEach((item) => list.append(lessonCard(item)));
+  }
+  page.replaceChildren(hero, sortBar, list);
 }
 
 function mountBackButton() {
