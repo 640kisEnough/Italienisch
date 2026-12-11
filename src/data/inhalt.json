@@ -905,6 +905,104 @@
         { "italian": "la camera", "pronunciation": "la KA-me-ra", "german": "das Zimmer", "plural": "le camere" },
         { "italian": "l’albergo", "pronunciation": "l’al-BER-go", "german": "das Hotel", "plural": "gli alberghi" }
       ]
+    },
+    {
+      "id": "genere-nomi",
+      "struktur": "geschlecht",
+      "ready": true,
+      "number": "10",
+      "title": "Il genere dei nomi",
+      "eyebrow": "Italiano per il viaggio",
+      "summary": "Wahrscheinliches Geschlecht nach der Endung, und die Ausnahmen",
+      "lead": "Die Endung macht das Geschlecht wahrscheinlich, nicht sicher. Die häufige Zuordnung steht in der Mitte. Darunter stehen Ausnahmen, wo es sie gibt. Bei -e hilft die Endung nicht.",
+      "groups": [
+        {
+          "label": "Meist maskulin",
+          "rules": [
+            {
+              "pattern": "-o",
+              "sound": "meist maskulin",
+              "examples": [
+                { "italian": "il gatto", "pronunciation": "il GAT-to", "german": "die Katze" },
+                { "italian": "il libro", "pronunciation": "il LI-bro", "german": "das Buch" },
+                { "italian": "il tavolo", "pronunciation": "il TA-vo-lo", "german": "der Tisch" }
+              ],
+              "exceptions": [
+                { "italian": "la mano", "pronunciation": "la MA-no", "german": "die Hand" },
+                { "italian": "la foto", "pronunciation": "la FO-to", "german": "das Foto" },
+                { "italian": "la moto", "pronunciation": "la MO-to", "german": "das Motorrad" }
+              ],
+              "note": "mano war schon im Lateinischen weiblich. foto und moto sind Kurzformen von fotografia und motocicletta, beide weiblich."
+            },
+            {
+              "pattern": "-ore",
+              "sound": "meist maskulin",
+              "examples": [
+                { "italian": "il fiore", "pronunciation": "il FJO-re", "german": "die Blume" },
+                { "italian": "il colore", "pronunciation": "il ko-LO-re", "german": "die Farbe" },
+                { "italian": "il dottore", "pronunciation": "il dot-TO-re", "german": "der Arzt" }
+              ],
+              "note": "Bei -ore gibt es kaum Ausnahmen."
+            }
+          ]
+        },
+        {
+          "label": "Meist feminin",
+          "rules": [
+            {
+              "pattern": "-a",
+              "sound": "meist feminin",
+              "examples": [
+                { "italian": "la casa", "pronunciation": "la KA-sa", "german": "das Haus" },
+                { "italian": "la pasta", "pronunciation": "la PA-sta", "german": "die Pasta" },
+                { "italian": "la sera", "pronunciation": "la SE-ra", "german": "der Abend" }
+              ],
+              "exceptions": [
+                { "italian": "il problema", "pronunciation": "il pro-BLE-ma", "german": "das Problem" },
+                { "italian": "il programma", "pronunciation": "il pro-GRAM-ma", "german": "das Programm" },
+                { "italian": "il sistema", "pronunciation": "il si-STE-ma", "german": "das System" }
+              ],
+              "note": "Viele griechische Wörter auf -ma sind männlich, obwohl sie auf -a enden."
+            },
+            {
+              "pattern": "-ione",
+              "sound": "fast immer feminin",
+              "examples": [
+                { "italian": "la stazione", "pronunciation": "la sta-TSYO-ne", "german": "der Bahnhof" },
+                { "italian": "la colazione", "pronunciation": "la ko-la-TSYO-ne", "german": "das Frühstück" },
+                { "italian": "la prenotazione", "pronunciation": "la pre-no-ta-TSYO-ne", "german": "die Reservierung" }
+              ],
+              "note": "Diese Endung ist sehr verlässlich."
+            },
+            {
+              "pattern": "-tà",
+              "sound": "feminin",
+              "examples": [
+                { "italian": "la città", "pronunciation": "la tschit-TA", "german": "die Stadt" },
+                { "italian": "l’università", "pronunciation": "l’u-ni-ver-si-TÀ", "german": "die Universität" },
+                { "italian": "la libertà", "pronunciation": "la li-ber-TÀ", "german": "die Freiheit" }
+              ],
+              "note": "Der Plural bleibt gleich: le città, le università, le libertà. Der Akzent zeigt die Betonung am Ende."
+            }
+          ]
+        },
+        {
+          "label": "Unsicher",
+          "rules": [
+            {
+              "pattern": "-e",
+              "sound": "kein klares Geschlecht",
+              "examples": [
+                { "italian": "il nome", "pronunciation": "il NO-me", "german": "der Name" },
+                { "italian": "il mare", "pronunciation": "il MA-re", "german": "das Meer" },
+                { "italian": "la notte", "pronunciation": "la NOT-te", "german": "die Nacht" }
+              ],
+              "note": "Hier entscheidet die Endung nicht. Den Artikel lernt man mit dem Wort."
+            }
+          ]
+        }
+      ],
+      "footerNote": "Aussprache als deutsche Lautstütze; Betonung in GROSSBUCHSTABEN."
     }
   ],
   "woerter": {
@@ -2062,6 +2160,109 @@
       "grammar": "Familienname im Beispiel.",
       "origin": "Rossi gehört zu rosso, „rot“, und ist ein häufiger Familienname.",
       "note": "Das doppelte s hält man kurz an. Hier der Name für die Buchung."
+    },
+    "libro": {
+      "pronunciation": "LI-bro",
+      "meaning": "das Buch.",
+      "grammar": "Substantiv, maskulin. Artikel il. Plural: i libri.",
+      "origin": "Libro kommt von lateinisch liber, „Buch“."
+    },
+    "mano": {
+      "pronunciation": "MA-no",
+      "meaning": "die Hand.",
+      "grammar": "Substantiv, feminin, trotz der Endung -o. Artikel la. Plural: le mani.",
+      "origin": "Mano kommt von lateinisch manus, und das war schon weiblich.",
+      "note": "Eine bekannte Ausnahme zu -o."
+    },
+    "foto": {
+      "pronunciation": "FO-to",
+      "meaning": "das Foto.",
+      "grammar": "Substantiv, feminin, Kurzform. Artikel la. Der Plural bleibt le foto.",
+      "origin": "Foto ist die Kurzform von fotografia.",
+      "note": "fotografia ist weiblich, deshalb bleibt foto weiblich."
+    },
+    "moto": {
+      "pronunciation": "MO-to",
+      "meaning": "das Motorrad.",
+      "grammar": "Substantiv, feminin, Kurzform. Artikel la. Der Plural bleibt le moto.",
+      "origin": "Moto ist die Kurzform von motocicletta.",
+      "note": "motocicletta ist weiblich, deshalb bleibt moto weiblich."
+    },
+    "sera": {
+      "pronunciation": "SE-ra",
+      "meaning": "der Abend.",
+      "grammar": "Substantiv, feminin. Artikel la.",
+      "origin": "Sera kommt von lateinisch sera, „der späte Abend“."
+    },
+    "problema": {
+      "pronunciation": "pro-BLE-ma",
+      "meaning": "das Problem.",
+      "grammar": "Substantiv, maskulin, trotz der Endung -a. Artikel il. Plural: i problemi.",
+      "origin": "Problema kommt aus dem Griechischen und endet auf -ma.",
+      "note": "Griechische Wörter auf -ma sind im Italienischen meist männlich."
+    },
+    "programma": {
+      "pronunciation": "pro-GRAM-ma",
+      "meaning": "das Programm.",
+      "grammar": "Substantiv, maskulin, trotz der Endung -a. Artikel il. Plural: i programmi.",
+      "origin": "Programma kommt aus dem Griechischen und endet auf -ma.",
+      "note": "Wie problema männlich, obwohl es auf -a endet."
+    },
+    "sistema": {
+      "pronunciation": "si-STE-ma",
+      "meaning": "das System.",
+      "grammar": "Substantiv, maskulin, trotz der Endung -a. Artikel il. Plural: i sistemi.",
+      "origin": "Sistema kommt aus dem Griechischen und endet auf -ma.",
+      "note": "Wie problema männlich, obwohl es auf -a endet."
+    },
+    "stazione": {
+      "pronunciation": "sta-TSYO-ne",
+      "meaning": "der Bahnhof; die Station.",
+      "grammar": "Substantiv, feminin. Artikel la. Plural: le stazioni.",
+      "origin": "Stazione kommt von lateinisch statio, „das Stehen, der Standort“.",
+      "note": "Die Endung -ione ist fast immer weiblich."
+    },
+    "l'università": {
+      "pronunciation": "l’u-ni-ver-si-TÀ",
+      "meaning": "die Universität.",
+      "grammar": "l’ ist der Artikel la vor Vokal. università ist feminin. Der Plural bleibt le università.",
+      "origin": "Università kommt von lateinisch universitas, „Gesamtheit“.",
+      "note": "Der Akzent bleibt und zeigt die Betonung auf der letzten Silbe."
+    },
+    "libertà": {
+      "pronunciation": "li-ber-TÀ",
+      "meaning": "die Freiheit.",
+      "grammar": "Substantiv, feminin. Artikel la. Der Plural bleibt le libertà.",
+      "origin": "Libertà kommt von lateinisch libertas, „Freiheit“.",
+      "note": "Der Akzent bleibt und zeigt die Betonung auf der letzten Silbe."
+    },
+    "fiore": {
+      "pronunciation": "FJO-re",
+      "meaning": "die Blume.",
+      "grammar": "Substantiv, maskulin. Artikel il. Plural: i fiori.",
+      "origin": "Fiore kommt von lateinisch flos, floris, „Blume“.",
+      "note": "Die Endung -ore ist meist männlich."
+    },
+    "colore": {
+      "pronunciation": "ko-LO-re",
+      "meaning": "die Farbe.",
+      "grammar": "Substantiv, maskulin. Artikel il. Plural: i colori.",
+      "origin": "Colore kommt von lateinisch color, „Farbe“.",
+      "note": "Die Endung -ore ist meist männlich."
+    },
+    "dottore": {
+      "pronunciation": "dot-TO-re",
+      "meaning": "der Arzt.",
+      "grammar": "Substantiv, maskulin. Artikel il. Plural: i dottori.",
+      "origin": "Dottore kommt von lateinisch doctor, „Lehrer“.",
+      "note": "Die Endung -ore ist meist männlich. Das doppelte t hält man kurz an."
+    },
+    "mare": {
+      "pronunciation": "MA-re",
+      "meaning": "das Meer.",
+      "grammar": "Substantiv, maskulin. Artikel il. Plural: i mari.",
+      "origin": "Mare kommt von lateinisch mare.",
+      "note": "Die Endung -e sagt das Geschlecht nicht. mare ist männlich, notte ist weiblich."
     }
   }
 }

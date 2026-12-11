@@ -282,6 +282,8 @@ button:focus-visible {
 
 .num-zahlen { background: #2f6f8f; }
 
+.lesson-card .num-geschlecht { background: #8b4d6b; }
+
 .phrase:last-child .num { background: var(--terracotta); }
 
 .it {
@@ -750,6 +752,17 @@ button.source-link {
 }
 
 .sound-word + .sound-word { margin-top: 8px; }
+
+.exception-label {
+  margin: 12px 0 0;
+  color: var(--terracotta);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 750;
+}
+
+.exception-label + .sound-word { margin-top: 8px; }
 
 .sound-row:first-of-type { border-top: 0; }
 

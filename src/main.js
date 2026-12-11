@@ -153,6 +153,7 @@ const strukturNamen = {
   pronomen: "Pronomen",
   aussprache: "Aussprache",
   zahlen: "Zahlen",
+  geschlecht: "Geschlecht",
 };
 
 function strukturName(struktur) {
@@ -659,7 +660,41 @@ function lessonQuestions() {
   if (kapitel.struktur === "pronomen") return shuffle(pronounQuestions());
   if (kapitel.struktur === "aussprache") return shuffle(soundQuestions());
   if (kapitel.struktur === "zahlen") return shuffle(numberQuestions());
+  if (kapitel.struktur === "geschlecht") return shuffle(genderQuestions());
   return [];
+}
+
+function genderQuestions() {
+  const questions = [];
+  (kapitel.groups || []).forEach((group) => {
+    (group.rules || []).forEach((rule) => {
+      questions.push({
+        kind: "Endung",
+        german: `Welches Geschlecht legt „${rule.pattern}“ nahe?`,
+        italian: rule.sound,
+        pronunciation: "",
+        answerLang: "de",
+        revealLabel: "Antwort zeigen",
+      });
+      (rule.examples || []).forEach((item) => {
+        questions.push({
+          kind: group.label || "Nomen",
+          german: item.german,
+          italian: item.italian,
+          pronunciation: item.pronunciation,
+        });
+      });
+      (rule.exceptions || []).forEach((item) => {
+        questions.push({
+          kind: "Ausnahme",
+          german: `${item.german}, trotz ${rule.pattern}`,
+          italian: item.italian,
+          pronunciation: item.pronunciation,
+        });
+      });
+    });
+  });
+  return questions;
 }
 
 let quizCards = [];
@@ -851,10 +886,35 @@ function numberBrief() {
   return lines.filter(Boolean).join("\n");
 }
 
+function genderBrief() {
+  const lines = [
+    `Kapitel: ${kapitel.title}`,
+    kapitel.summary,
+    kapitel.lead || "",
+    "Endungen:",
+  ];
+  (kapitel.groups || []).forEach((group) => {
+    lines.push(group.label);
+    (group.rules || []).forEach((rule) => {
+      const examples = (rule.examples || [])
+        .map((item) => `${item.italian} | ${item.pronunciation} | ${item.german}`)
+        .join("; ");
+      const exceptions = (rule.exceptions || [])
+        .map((item) => `${item.italian} | ${item.pronunciation} | ${item.german}`)
+        .join("; ");
+      lines.push(`- ${rule.pattern} → ${rule.sound}${examples ? `: ${examples}` : ""}`);
+      if (exceptions) lines.push(`  Ausnahmen: ${exceptions}`);
+      if (rule.note) lines.push(`  ${rule.note}`);
+    });
+  });
+  return lines.filter(Boolean).join("\n");
+}
+
 function chapterBrief() {
   if (kapitel.struktur === "pronomen") return pronounBrief();
   if (kapitel.struktur === "aussprache") return soundBrief();
   if (kapitel.struktur === "zahlen") return numberBrief();
+  if (kapitel.struktur === "geschlecht") return genderBrief();
   return dialogBrief();
 }
 
@@ -868,6 +928,9 @@ function oralTask() {
   if (kapitel.struktur === "zahlen") {
     return "Der Lernende übt jetzt mündlich. Frag eine Zahl aus dem Kapitel ab und lass sie nachsprechen. Halte die Antwort kurz.";
   }
+  if (kapitel.struktur === "geschlecht") {
+    return "Der Lernende übt jetzt mündlich. Frag nach dem Artikel eines Nomens aus dem Kapitel. Sag, ob die Endung die Regel trifft oder eine Ausnahme ist. Halte die Antwort kurz.";
+  }
   return "Der Lernende übt jetzt mündlich. Halte die Antworten kurz, damit sie sich nachsprechen lassen.";
 }
 
@@ -880,6 +943,9 @@ function chatHint() {
   }
   if (kapitel.struktur === "zahlen") {
     return "Mündlich öffnet einen temporären Chat zu diesen Zahlen. Dort die Nachricht selbst absenden.";
+  }
+  if (kapitel.struktur === "geschlecht") {
+    return "Mündlich öffnet einen temporären Chat zum Geschlecht der Nomen. Dort die Nachricht selbst absenden.";
   }
   return "Mündlich öffnet einen temporären Chat. Dort die Nachricht selbst absenden.";
 }
@@ -907,6 +973,14 @@ function teacherLines() {
       "Korrigiere sanft und knapp die Zahl und die Betonung.",
       "Eine Korrektur hat diese Reihenfolge: Italienisch, Aussprache als deutsche Lautstütze mit betonter Silbe in GROSSBUCHSTABEN, Deutsch, und nur wenn nötig ein kurzer Hinweis.",
       "Erfinde keine Wortherkunft. Bleib bei den Zahlen des Kapitels.",
+    ];
+  }
+  if (kapitel.struktur === "geschlecht") {
+    return [
+      "Du übst nur das Geschlecht der Nomen in diesem Kapitel.",
+      "Die Endung macht das Geschlecht wahrscheinlich, nicht sicher. Nenne die Ausnahme, wenn es eine ist.",
+      "Eine Korrektur hat diese Reihenfolge: Italienisch mit Artikel, Aussprache als deutsche Lautstütze mit betonter Silbe in GROSSBUCHSTABEN, Deutsch, und nur wenn nötig ein kurzer Hinweis.",
+      "Erfinde keine Wortherkunft. Bleib bei den Endungen, Beispielen und Ausnahmen des Kapitels.",
     ];
   }
   return [
@@ -1358,6 +1432,35 @@ function renderNumberLesson() {
   page.replaceChildren(...parts);
 }
 
+function appendSpokenWords(parent, items) {
+  (items || []).forEach((item) => {
+    const word = document.createElement("div");
+    word.className = "sound-word";
+    const body = document.createElement("div");
+    const italian = document.createElement("div");
+    italian.className = "it";
+    italian.lang = "it";
+    fillItalian(italian, item.italian);
+    const pronunciation = document.createElement("div");
+    pronunciation.className = "pron";
+    pronunciation.textContent = item.pronunciation;
+    const german = document.createElement("div");
+    german.className = "translation";
+    german.textContent = item.german;
+    body.append(italian, pronunciation, german);
+    const listen = document.createElement("button");
+    listen.type = "button";
+    listen.className = "listen";
+    listen.dataset.speak = item.italian;
+    listen.textContent = "▶";
+    listen.setAttribute("aria-pressed", "false");
+    listen.setAttribute("aria-label", `${item.italian} auf Italienisch vorlesen`);
+    listen.addEventListener("click", () => speakSentence(listen));
+    word.append(body, listen);
+    parent.append(word);
+  });
+}
+
 function renderSoundLesson() {
   const lead = document.createElement("p");
   lead.className = "pronoun-lead";
@@ -1383,32 +1486,14 @@ function renderSoundLesson() {
       sound.textContent = rule.sound;
       const example = document.createElement("div");
       example.className = "sound-example";
-      (rule.examples || []).forEach((item) => {
-        const word = document.createElement("div");
-        word.className = "sound-word";
-        const body = document.createElement("div");
-        const italian = document.createElement("div");
-        italian.className = "it";
-        italian.lang = "it";
-        fillItalian(italian, item.italian);
-        const pronunciation = document.createElement("div");
-        pronunciation.className = "pron";
-        pronunciation.textContent = item.pronunciation;
-        const german = document.createElement("div");
-        german.className = "translation";
-        german.textContent = item.german;
-        body.append(italian, pronunciation, german);
-        const listen = document.createElement("button");
-        listen.type = "button";
-        listen.className = "listen";
-        listen.dataset.speak = item.italian;
-        listen.textContent = "▶";
-        listen.setAttribute("aria-pressed", "false");
-        listen.setAttribute("aria-label", `${item.italian} auf Italienisch vorlesen`);
-        listen.addEventListener("click", () => speakSentence(listen));
-        word.append(body, listen);
-        example.append(word);
-      });
+      appendSpokenWords(example, rule.examples);
+      if (rule.exceptions && rule.exceptions.length) {
+        const exceptions = document.createElement("p");
+        exceptions.className = "exception-label";
+        exceptions.textContent = "Ausnahmen";
+        example.append(exceptions);
+        appendSpokenWords(example, rule.exceptions);
+      }
       if (rule.note) {
         const note = document.createElement("p");
         note.className = "pronoun-note";
@@ -1464,7 +1549,7 @@ function render() {
     renderPronounLesson();
     return;
   }
-  if (kapitel.struktur === "aussprache") {
+  if (kapitel.struktur === "aussprache" || kapitel.struktur === "geschlecht") {
     renderSoundLesson();
     return;
   }
