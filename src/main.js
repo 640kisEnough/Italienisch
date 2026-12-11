@@ -127,30 +127,114 @@ function mountReloadButton() {
 }
 
 const ratingStorageKey = "italienisch-bewertung";
+const nutzerUrl = new URL("./data/nutzer.json", import.meta.url);
+if (reloadStamp) nutzerUrl.searchParams.set("neu", reloadStamp);
 
-function readRatings() {
+const ratingState = {
+  name: "NLM",
+  bewertungen: {},
+  server: false,
+};
+
+function cleanRatingMap(ratings) {
+  const clean = {};
+  if (!ratings || typeof ratings !== "object") return clean;
+  for (const [id, value] of Object.entries(ratings)) {
+    if (typeof value === "number" && Number.isInteger(value) && value >= 0 && value <= 10) clean[id] = value;
+  }
+  return clean;
+}
+
+function readLocalRatings() {
   try {
-    const data = JSON.parse(localStorage.getItem(ratingStorageKey) || "{}");
-    return data && typeof data === "object" ? data : {};
+    return cleanRatingMap(JSON.parse(localStorage.getItem(ratingStorageKey) || "{}"));
   } catch {
     return {};
   }
 }
 
+function applyRatings(name, bewertungen) {
+  if (typeof name === "string" && name.trim()) ratingState.name = name.trim();
+  ratingState.bewertungen = cleanRatingMap(bewertungen);
+}
+
+async function loadRatings() {
+  try {
+    const response = await fetch("api/bewertungen", { cache: "no-store" });
+    if (response.ok) {
+      const data = await response.json();
+      applyRatings(data.name, data.bewertungen);
+      ratingState.server = true;
+      await migrateLocalRatings();
+      return;
+    }
+  } catch {
+    ratingState.server = false;
+  }
+  try {
+    const response = await fetch(nutzerUrl);
+    if (response.ok) {
+      const data = await response.json();
+      const entry = data.nutzer && data.nutzer[data.aktuell];
+      applyRatings(data.aktuell, entry && entry.bewertungen);
+    }
+  } catch {
+    applyRatings(ratingState.name, {});
+  }
+  if (Object.keys(ratingState.bewertungen).length === 0) {
+    applyRatings(ratingState.name, readLocalRatings());
+  }
+}
+
+async function migrateLocalRatings() {
+  if (Object.keys(ratingState.bewertungen).length > 0) return;
+  const local = readLocalRatings();
+  for (const [id, value] of Object.entries(local)) {
+    await saveLessonRating(id, value, { quiet: true });
+  }
+}
+
 function lessonRating(id) {
-  const value = readRatings()[id];
+  const value = ratingState.bewertungen[id];
   if (typeof value !== "number" || !Number.isInteger(value) || value < 0 || value > 10) return null;
   return value;
 }
 
-function saveLessonRating(id, value) {
-  const ratings = readRatings();
-  ratings[id] = value;
-  try {
-    localStorage.setItem(ratingStorageKey, JSON.stringify(ratings));
-  } catch {
-    announce("Die Bewertung konnte nicht gespeichert werden.");
+async function saveLessonRating(id, value, options = {}) {
+  const previous = Object.prototype.hasOwnProperty.call(ratingState.bewertungen, id)
+    ? ratingState.bewertungen[id]
+    : undefined;
+  ratingState.bewertungen[id] = value;
+  if (ratingState.server) {
+    try {
+      const response = await fetch("api/bewertungen", {
+        method: "PUT",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ lektion: id, wert: value }),
+      });
+      if (response.ok) {
+        const data = await response.json();
+        applyRatings(data.name, data.bewertungen);
+        if (!options.quiet) announce(`Bewertung ${value} von 10, gespeichert für ${ratingState.name}.`);
+        return true;
+      }
+    } catch {
+      ratingState.server = false;
+    }
+    if (previous === undefined) delete ratingState.bewertungen[id];
+    else ratingState.bewertungen[id] = previous;
   }
+  try {
+    const local = readLocalRatings();
+    local[id] = value;
+    localStorage.setItem(ratingStorageKey, JSON.stringify(local));
+    ratingState.bewertungen[id] = value;
+  } catch {
+    if (!options.quiet) announce("Die Bewertung konnte nicht gespeichert werden.");
+    return false;
+  }
+  if (!options.quiet) announce(`Bewertung ${value} von 10.`);
+  return false;
 }
 
 const ratingTones = [
@@ -207,7 +291,10 @@ function renderRatingControl() {
   const name = document.createElement("span");
   name.className = "rating-name";
   name.textContent = "Bewertung";
-  opener.append(badge, name);
+  const who = document.createElement("span");
+  who.className = "rating-user";
+  who.textContent = `für ${ratingState.name}`;
+  opener.append(badge, name, who);
   const panel = document.createElement("div");
   panel.className = "rating-panel";
   panel.id = "ratingPanel";
@@ -247,11 +334,10 @@ function renderRatingControl() {
     paint();
     if (!panel.hidden) input.focus();
   });
-  input.addEventListener("input", () => {
+  input.addEventListener("input", async () => {
     const value = Number(input.value);
-    saveLessonRating(kapitel.id, value);
+    await saveLessonRating(kapitel.id, value);
     paint();
-    announce(`Bewertung ${value} von 10.`);
   });
   paint();
   box.append(opener, panel);
@@ -372,10 +458,13 @@ function renderHome() {
   heading.textContent = "Lektionen";
   const summary = document.createElement("p");
   summary.textContent = "Wähle eine Lektion und übe die Sätze.";
+  const who = document.createElement("p");
+  who.className = "rating-user";
+  who.textContent = `Bewertungen für ${ratingState.name}`;
   const sun = document.createElement("div");
   sun.className = "sun";
   sun.setAttribute("aria-hidden", "true");
-  hero.append(site, eyebrow, heading, summary, sun);
+  hero.append(site, eyebrow, heading, summary, who, sun);
   const mode = currentSort();
   const sortBar = document.createElement("div");
   sortBar.className = "sortbar";
@@ -1769,6 +1858,7 @@ function render() {
   mountLessonRating();
 }
 
+await loadRatings();
 if ("speechSynthesis" in window) speechSynthesis.getVoices();
 mountReloadButton();
 mountBackButton();

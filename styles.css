@@ -262,6 +262,14 @@ button:focus-visible {
 
 .rating-name { color: var(--ink); }
 
+.rating-user { color: var(--muted); font-weight: 650; }
+
+.hero .rating-user {
+  margin-top: 10px;
+  color: #dceae4;
+  font-weight: 650;
+}
+
 .rating-badge {
   width: 44px;
   height: 44px;
