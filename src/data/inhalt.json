@@ -1003,6 +1003,44 @@
         }
       ],
       "footerNote": "Aussprache als deutsche Lautstütze; Betonung in GROSSBUCHSTABEN."
+    },
+    {
+      "id": "numeri-cento",
+      "struktur": "zahlen",
+      "ready": true,
+      "number": "11",
+      "title": "Oltre venti",
+      "eyebrow": "Italiano per il viaggio",
+      "summary": "Eine Lektion zu den Zahlen über zwanzig",
+      "lead": "Ab dreißig hat jeder Zehner ein eigenes Wort. Die Einerzahl hängt man an. Vor uno und otto fällt der letzte Vokal des Zehners weg. tre behält einen Akzent und die Betonung am Ende.",
+      "groups": [
+        {
+          "label": "Zehner",
+          "items": [
+            { "value": "30", "italian": "trenta", "pronunciation": "TREN-ta", "german": "dreißig" },
+            { "value": "40", "italian": "quaranta", "pronunciation": "kwa-RAN-ta", "german": "vierzig" },
+            { "value": "50", "italian": "cinquanta", "pronunciation": "tschin-KWAN-ta", "german": "fünfzig" },
+            { "value": "60", "italian": "sessanta", "pronunciation": "ses-SAN-ta", "german": "sechzig", "note": "Das doppelte s hält man kurz an." },
+            { "value": "70", "italian": "settanta", "pronunciation": "set-TAN-ta", "german": "siebzig", "note": "Das doppelte t hält man kurz an." },
+            { "value": "80", "italian": "ottanta", "pronunciation": "ot-TAN-ta", "german": "achtzig", "note": "Das doppelte t hält man kurz an." },
+            { "value": "90", "italian": "novanta", "pronunciation": "no-VAN-ta", "german": "neunzig" },
+            { "value": "100", "italian": "cento", "pronunciation": "TSCHEN-to", "german": "hundert" }
+          ]
+        },
+        {
+          "label": "Zusammensetzen",
+          "items": [
+            { "value": "21", "italian": "ventuno", "pronunciation": "ven-TU-no", "german": "einundzwanzig", "note": "venti verliert das i vor uno." },
+            { "value": "22", "italian": "ventidue", "pronunciation": "ven-ti-DU-e", "german": "zweiundzwanzig", "note": "Vor due bleibt das i von venti." },
+            { "value": "23", "italian": "ventitré", "pronunciation": "ven-ti-TRE", "german": "dreiundzwanzig", "note": "tre behält den Akzent. Die Betonung liegt am Ende." },
+            { "value": "28", "italian": "ventotto", "pronunciation": "ven-TOT-to", "german": "achtundzwanzig", "note": "venti verliert das i vor otto." },
+            { "value": "31", "italian": "trentuno", "pronunciation": "tren-TU-no", "german": "einunddreißig", "note": "trenta verliert das a vor uno." },
+            { "value": "38", "italian": "trentotto", "pronunciation": "tren-TOT-to", "german": "achtunddreißig", "note": "trenta verliert das a vor otto." },
+            { "value": "54", "italian": "cinquantaquattro", "pronunciation": "tschin-kwan-ta-KWAT-tro", "german": "vierundfünfzig", "note": "Der Zehner bleibt ganz. quattro hängt man an." }
+          ]
+        }
+      ],
+      "footerNote": "Aussprache als deutsche Lautstütze; Betonung in GROSSBUCHSTABEN."
     }
   ],
   "woerter": {
@@ -2263,6 +2301,100 @@
       "grammar": "Substantiv, maskulin. Artikel il. Plural: i mari.",
       "origin": "Mare kommt von lateinisch mare.",
       "note": "Die Endung -e sagt das Geschlecht nicht. mare ist männlich, notte ist weiblich."
+    },
+    "trenta": {
+      "pronunciation": "TREN-ta",
+      "meaning": "dreißig.",
+      "grammar": "Zahlwort.",
+      "origin": "Trenta kommt von lateinisch triginta."
+    },
+    "quaranta": {
+      "pronunciation": "kwa-RAN-ta",
+      "meaning": "vierzig.",
+      "grammar": "Zahlwort.",
+      "origin": "Quaranta kommt von lateinisch quadraginta."
+    },
+    "cinquanta": {
+      "pronunciation": "tschin-KWAN-ta",
+      "meaning": "fünfzig.",
+      "grammar": "Zahlwort.",
+      "origin": "Cinquanta kommt von lateinisch quinquaginta."
+    },
+    "sessanta": {
+      "pronunciation": "ses-SAN-ta",
+      "meaning": "sechzig.",
+      "grammar": "Zahlwort.",
+      "origin": "Sessanta kommt von lateinisch sexaginta.",
+      "note": "Das doppelte s hält man kurz an."
+    },
+    "settanta": {
+      "pronunciation": "set-TAN-ta",
+      "meaning": "siebzig.",
+      "grammar": "Zahlwort.",
+      "origin": "Settanta kommt von lateinisch septuaginta.",
+      "note": "Das doppelte t hält man kurz an."
+    },
+    "ottanta": {
+      "pronunciation": "ot-TAN-ta",
+      "meaning": "achtzig.",
+      "grammar": "Zahlwort.",
+      "origin": "Ottanta kommt von lateinisch octoginta.",
+      "note": "Das doppelte t hält man kurz an."
+    },
+    "novanta": {
+      "pronunciation": "no-VAN-ta",
+      "meaning": "neunzig.",
+      "grammar": "Zahlwort.",
+      "origin": "Novanta kommt von lateinisch nonaginta."
+    },
+    "cento": {
+      "pronunciation": "TSCHEN-to",
+      "meaning": "hundert.",
+      "grammar": "Zahlwort.",
+      "origin": "Cento kommt von lateinisch centum.",
+      "note": "c vor e spricht man tsch."
+    },
+    "ventuno": {
+      "pronunciation": "ven-TU-no",
+      "meaning": "einundzwanzig.",
+      "grammar": "Zahlwort, aus venti und uno.",
+      "origin": "Ventuno setzt venti und uno zusammen. Das i von venti fällt vor uno weg."
+    },
+    "ventidue": {
+      "pronunciation": "ven-ti-DU-e",
+      "meaning": "zweiundzwanzig.",
+      "grammar": "Zahlwort, aus venti und due.",
+      "origin": "Ventidue setzt venti und due zusammen. Das i von venti bleibt."
+    },
+    "ventitré": {
+      "pronunciation": "ven-ti-TRE",
+      "meaning": "dreiundzwanzig.",
+      "grammar": "Zahlwort, aus venti und tre.",
+      "origin": "Ventitré setzt venti und tre zusammen. Der Akzent zeigt die Betonung am Ende."
+    },
+    "ventotto": {
+      "pronunciation": "ven-TOT-to",
+      "meaning": "achtundzwanzig.",
+      "grammar": "Zahlwort, aus venti und otto.",
+      "origin": "Ventotto setzt venti und otto zusammen. Das i von venti fällt vor otto weg."
+    },
+    "trentuno": {
+      "pronunciation": "tren-TU-no",
+      "meaning": "einunddreißig.",
+      "grammar": "Zahlwort, aus trenta und uno.",
+      "origin": "Trentuno setzt trenta und uno zusammen. Das a von trenta fällt vor uno weg."
+    },
+    "trentotto": {
+      "pronunciation": "tren-TOT-to",
+      "meaning": "achtunddreißig.",
+      "grammar": "Zahlwort, aus trenta und otto.",
+      "origin": "Trentotto setzt trenta und otto zusammen. Das a von trenta fällt vor otto weg."
+    },
+    "cinquantaquattro": {
+      "pronunciation": "tschin-kwan-ta-KWAT-tro",
+      "meaning": "vierundfünfzig.",
+      "grammar": "Zahlwort, aus cinquanta und quattro.",
+      "origin": "Cinquantaquattro setzt cinquanta und quattro zusammen."
     }
   }
 }
