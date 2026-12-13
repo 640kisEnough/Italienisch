@@ -924,11 +924,18 @@ function renderVoice() {
   refresh.type = "button";
   refresh.className = "source-link";
   refresh.textContent = "Liste aktualisieren";
+  const status = document.createElement("p");
+  status.className = "hint";
+  const showCount = () => {
+    const count = italianVoices().length;
+    status.textContent = count === 1 ? "1 italienische Stimme gefunden." : `${count} italienische Stimmen gefunden.`;
+  };
   refresh.addEventListener("click", () => {
     speechSynthesis.getVoices();
     fill();
-    announce(`${italianVoices().length} italienische Stimmen gefunden.`);
+    showCount();
   });
+  showCount();
   const test = document.createElement("button");
   test.type = "button";
   test.className = "source-link";
@@ -945,7 +952,10 @@ function renderVoice() {
     utterance.voice = voice;
     speechSynthesis.speak(utterance);
   });
-  section.append(label, text, select, test, refresh);
+  const actions = document.createElement("div");
+  actions.className = "backup-actions";
+  actions.append(test, refresh);
+  section.append(label, text, select, actions, status);
   return section;
 }
 
