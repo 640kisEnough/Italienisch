@@ -863,7 +863,7 @@ function italianVoices() {
 
 function italianVoice() {
   const saved = localStorage.getItem(voiceStorageKey);
-  const chosen = saved ? italianVoices().find((voice) => voice.name === saved) : null;
+  const chosen = saved ? italianVoices().find((voice) => voice.voiceURI === saved) : null;
   if (chosen) return chosen;
   const voices = speechSynthesis.getVoices();
   return voices.find((voice) => voice.localService && (voice.lang || "").toLowerCase().startsWith("it"))
@@ -886,6 +886,11 @@ function renderVoice() {
   const fill = () => {
     const current = localStorage.getItem(voiceStorageKey) || "";
     const voices = italianVoices();
+    const counts = {};
+    voices.forEach((voice) => {
+      counts[voice.name] = (counts[voice.name] || 0) + 1;
+    });
+    const seen = {};
     select.replaceChildren();
     if (voices.length === 0) {
       const none = document.createElement("option");
@@ -896,18 +901,33 @@ function renderVoice() {
     }
     select.disabled = false;
     voices.forEach((voice) => {
+      seen[voice.name] = (seen[voice.name] || 0) + 1;
       const option = document.createElement("option");
-      option.value = voice.name;
-      option.textContent = `${voice.name} (${voice.lang})`;
-      if (voice.name === current) option.selected = true;
+      option.value = voice.voiceURI;
+      const number = counts[voice.name] > 1 ? ` ${seen[voice.name]}` : "";
+      option.textContent = `${voice.name}${number} (${voice.lang})`;
+      if (voice.voiceURI === current) option.selected = true;
       select.append(option);
     });
   };
   fill();
   if ("speechSynthesis" in window) speechSynthesis.addEventListener("voiceschanged", fill);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") fill();
+  });
   select.addEventListener("change", () => {
     localStorage.setItem(voiceStorageKey, select.value);
-    announce(`Stimme ${select.value} gewählt.`);
+    const chosen = italianVoices().find((voice) => voice.voiceURI === select.value);
+    announce(`Stimme ${chosen ? chosen.name : ""} gewählt.`);
+  });
+  const refresh = document.createElement("button");
+  refresh.type = "button";
+  refresh.className = "source-link";
+  refresh.textContent = "Liste aktualisieren";
+  refresh.addEventListener("click", () => {
+    speechSynthesis.getVoices();
+    fill();
+    announce(`${italianVoices().length} italienische Stimmen gefunden.`);
   });
   const test = document.createElement("button");
   test.type = "button";
@@ -925,7 +945,7 @@ function renderVoice() {
     utterance.voice = voice;
     speechSynthesis.speak(utterance);
   });
-  section.append(label, text, select, test);
+  section.append(label, text, select, test, refresh);
   return section;
 }
 
