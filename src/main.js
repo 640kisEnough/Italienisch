@@ -559,7 +559,7 @@ function renderHome() {
   } else {
     ready.slice().sort(byRating).forEach((item) => list.append(lessonCard(item)));
   }
-  page.replaceChildren(hero, sortBar, list, renderBackup());
+  page.replaceChildren(hero, sortBar, list, renderVoice(), renderBackup());
 }
 
 function mountBackButton() {
@@ -855,11 +855,78 @@ function renderFooter() {
 
 let activeUtterance = null;
 
+const voiceStorageKey = "italienisch-stimme";
+
+function italianVoices() {
+  return speechSynthesis.getVoices().filter((voice) => (voice.lang || "").toLowerCase().startsWith("it"));
+}
+
 function italianVoice() {
+  const saved = localStorage.getItem(voiceStorageKey);
+  const chosen = saved ? italianVoices().find((voice) => voice.name === saved) : null;
+  if (chosen) return chosen;
   const voices = speechSynthesis.getVoices();
   return voices.find((voice) => voice.localService && (voice.lang || "").toLowerCase().startsWith("it"))
     || voices.find((voice) => (voice.lang || "").toLowerCase().startsWith("it"))
     || null;
+}
+
+function renderVoice() {
+  const section = document.createElement("section");
+  section.className = "backup voice";
+  section.setAttribute("aria-label", "Stimme zum Vorlesen");
+  const label = document.createElement("div");
+  label.className = "section-label";
+  label.textContent = "Stimme";
+  const text = document.createElement("p");
+  text.className = "hint";
+  text.textContent = "Die Stimme für die italienischen Sätze. Auf dem iPad gibt es in den Einstellungen unter Bedienungshilfen, Gesprochene Inhalte, Stimmen, Italienisch oft bessere Stimmen zum Herunterladen. Danach erscheinen sie hier.";
+  const select = document.createElement("select");
+  select.setAttribute("aria-label", "Italienische Stimme");
+  const fill = () => {
+    const current = localStorage.getItem(voiceStorageKey) || "";
+    const voices = italianVoices();
+    select.replaceChildren();
+    if (voices.length === 0) {
+      const none = document.createElement("option");
+      none.textContent = "Keine italienische Stimme gefunden";
+      select.append(none);
+      select.disabled = true;
+      return;
+    }
+    select.disabled = false;
+    voices.forEach((voice) => {
+      const option = document.createElement("option");
+      option.value = voice.name;
+      option.textContent = `${voice.name} (${voice.lang})`;
+      if (voice.name === current) option.selected = true;
+      select.append(option);
+    });
+  };
+  fill();
+  if ("speechSynthesis" in window) speechSynthesis.addEventListener("voiceschanged", fill);
+  select.addEventListener("change", () => {
+    localStorage.setItem(voiceStorageKey, select.value);
+    announce(`Stimme ${select.value} gewählt.`);
+  });
+  const test = document.createElement("button");
+  test.type = "button";
+  test.className = "source-link";
+  test.textContent = "Probe hören";
+  test.addEventListener("click", () => {
+    const voice = italianVoice();
+    if (!voice) {
+      announce("Keine italienische Stimme gefunden.");
+      return;
+    }
+    speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance("Buongiorno! Un caffè, per favore.");
+    utterance.lang = "it-IT";
+    utterance.voice = voice;
+    speechSynthesis.speak(utterance);
+  });
+  section.append(label, text, select, test);
+  return section;
 }
 
 function speakSentence(button) {
