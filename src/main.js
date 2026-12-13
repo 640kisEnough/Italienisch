@@ -792,7 +792,7 @@ function renderVocabulary() {
   const panel = document.createElement("article");
   panel.className = "panel white";
   const heading = document.createElement("h2");
-  heading.textContent = "Parole chiave";
+  heading.textContent = "Schlüsselwörter";
   const grid = document.createElement("div");
   grid.className = "vocab";
   kapitel.vocabulary.forEach((entry) => {
