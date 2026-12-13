@@ -1883,7 +1883,7 @@ function renderDialogLesson() {
     lower,
     renderContext(),
     renderGrok(),
-    renderSources(),
+    ...(kapitel.sources && kapitel.sources.length ? [renderSources()] : []),
     renderFooter(),
   );
 }

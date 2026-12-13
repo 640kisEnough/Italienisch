@@ -1141,6 +1141,164 @@
         { "italian": "la cassa", "pronunciation": "la KAS-sa", "german": "die Kasse", "plural": "le casse" },
         { "italian": "il centesimo", "pronunciation": "il tschen-TE-si-mo", "german": "der Cent", "plural": "i centesimi" }
       ]
+    },
+    {
+      "id": "tankstelle",
+      "struktur": "dialog",
+      "ready": true,
+      "number": "13",
+      "title": "An der Tankstelle",
+      "eyebrow": "Italiano per il viaggio",
+      "summary": "Eine Lektion zum Volltanken und Bezahlen an der Tankstelle",
+      "phrasesLabel": "Sätze an der Tankstelle",
+      "phrases": [
+        {
+          "italian": "Buongiorno! Il pieno, per favore.",
+          "pronunciation": "buon-DJOR-no! il PIE-no, per fa-VO-re",
+          "german": "Guten Tag! Volltanken, bitte."
+        },
+        {
+          "italian": "Benzina o gasolio?",
+          "pronunciation": "ben-ZI-na o ga-ZO-lio",
+          "german": "Benzin oder Diesel?"
+        },
+        {
+          "italian": "Benzina, per favore.",
+          "pronunciation": "ben-ZI-na, per fa-VO-re",
+          "german": "Benzin, bitte."
+        },
+        {
+          "italian": "Quanto le devo?",
+          "pronunciation": "KWAN-to le DE-vo",
+          "german": "Was schulde ich Ihnen?"
+        },
+        {
+          "italian": "Posso pagare con la carta?",
+          "pronunciation": "POS-so pa-GA-re kon la KAR-ta",
+          "german": "Kann ich mit Karte zahlen?"
+        },
+        {
+          "italian": "Grazie, buona giornata!",
+          "pronunciation": "GRA-tsje, BUO-na djor-NA-ta",
+          "german": "Danke, schönen Tag noch!"
+        }
+      ],
+      "grammar": {
+        "verb": "fare",
+        "verbPronunciation": "FA-re",
+        "verbGloss": "machen / tanken",
+        "intro": [
+          {
+            "italian": "Fare il pieno"
+          },
+          {
+            "text": " heißt wörtlich „das Volle machen“ und bedeutet tanken. Die Sorte nennt man mit "
+          },
+          {
+            "italian": "benzina"
+          },
+          {
+            "text": " für Benzin oder "
+          },
+          {
+            "italian": "gasolio"
+          },
+          {
+            "text": " für Diesel."
+          }
+        ],
+        "forms": [
+          {
+            "number": "singular",
+            "person": "ich",
+            "italian": "faccio",
+            "pronunciation": "FAT-cho",
+            "german": "ich mache / tanke"
+          },
+          {
+            "number": "singular",
+            "person": "du",
+            "italian": "fai",
+            "pronunciation": "fai",
+            "german": "du machst / tankst"
+          },
+          {
+            "number": "singular",
+            "person": "er / sie / höflich Lei",
+            "italian": "fa",
+            "pronunciation": "fa",
+            "german": "er/sie macht; Sie machen"
+          },
+          {
+            "number": "plural",
+            "person": "wir",
+            "italian": "facciamo",
+            "pronunciation": "fat-TSCHA-mo",
+            "german": "wir machen"
+          },
+          {
+            "number": "plural",
+            "person": "ihr",
+            "italian": "fate",
+            "pronunciation": "FA-te",
+            "german": "ihr macht"
+          },
+          {
+            "number": "plural",
+            "person": "sie",
+            "italian": "fanno",
+            "pronunciation": "FAN-no",
+            "german": "sie machen"
+          }
+        ],
+        "nouns": [
+          {
+            "singular": "il pieno",
+            "plural": "i pieni",
+            "gender": "maskulin",
+            "note": "An der Tankstelle sagt man den Singular."
+          },
+          {
+            "singular": "il distributore",
+            "plural": "i distributori",
+            "gender": "maskulin",
+            "note": "Die Tankstelle selbst, mit Zapfsäulen."
+          },
+          {
+            "singular": "la carta",
+            "plural": "le carte",
+            "gender": "feminin"
+          }
+        ]
+      },
+      "context": {
+        "before": "An der Tankstelle sagt man ",
+        "italian": "il pieno",
+        "after": " für volltanken. Das Wort für die Tankstelle ist il distributore."
+      },
+      "sources": [],
+      "footerNote": "Aussprache als deutsche Lautstütze; Betonung in GROSSBUCHSTABEN.",
+      "footerSignoff": "Buon viaggio!",
+      "vocabulary": [
+        {
+          "italian": "il distributore",
+          "pronunciation": "il dis-tri-bu-TO-re",
+          "german": "die Tankstelle",
+          "plural": "i distributori"
+        },
+        {
+          "italian": "il pieno",
+          "pronunciation": "il PIE-no",
+          "german": "das Volltanken",
+          "plural": "i pieni"
+        },
+        {
+          "italian": "la carta",
+          "pronunciation": "la KAR-ta",
+          "german": "die Karte, hier die Zahlungskarte",
+          "plural": "le carte"
+        }
+      ]
     }
   ],
   "woerter": {
@@ -2646,6 +2804,86 @@
       "grammar": "Substantiv, maskulin, Plural von centesimo. Artikel i.",
       "origin": "Wie centesimo von lateinisch centesimus, „der Hundertste“.",
       "note": "Im Satz an der Kasse fällt centesimi meist weg: euro e cinquanta."
+    },
+    "o": {
+      "pronunciation": "o",
+      "meaning": "oder",
+      "grammar": "Konjunktion. Verbindet zwei Auswahlmöglichkeiten."
+    },
+    "benzina": {
+      "pronunciation": "ben-ZI-na",
+      "meaning": "das Benzin.",
+      "grammar": "Substantiv, feminin, Singular. Artikel la."
+    },
+    "gasolio": {
+      "pronunciation": "ga-ZO-lio",
+      "meaning": "der Diesel.",
+      "grammar": "Substantiv, maskulin, Singular. Artikel il."
+    },
+    "pieno": {
+      "pronunciation": "PIE-no",
+      "meaning": "voll; als il pieno das Volltanken.",
+      "grammar": "Adjektiv, maskulin, Singular. Als Substantiv il pieno, Plural i pieni."
+    },
+    "quanto": {
+      "pronunciation": "KWAN-to",
+      "meaning": "wie viel.",
+      "grammar": "Fragewort, unveränderlich. Hier quanto le devo: „Was schulde ich Ihnen?“"
+    },
+    "devo": {
+      "pronunciation": "DE-vo",
+      "meaning": "ich schulde; ich muss.",
+      "grammar": "Verb dovere, ich-Form. Hier mit le: „ich schulde Ihnen“."
+    },
+    "buona": {
+      "pronunciation": "BUO-na",
+      "meaning": "gut; schön.",
+      "grammar": "Adjektiv, feminin, Singular. Passt zu giornata."
+    },
+    "giornata": {
+      "pronunciation": "djor-NA-ta",
+      "meaning": "der Tag, als Zeitraum.",
+      "grammar": "Substantiv, feminin, Singular. Artikel la. Plural le giornate. Buona giornata heißt „schönen Tag noch“."
+    },
+    "distributore": {
+      "pronunciation": "dis-tri-bu-TO-re",
+      "meaning": "die Tankstelle; auch der Zapfsäulen-Automat.",
+      "grammar": "Substantiv, maskulin, Singular. Artikel il. Plural i distributori."
+    },
+    "fare": {
+      "pronunciation": "FA-re",
+      "meaning": "machen; hier tanken.",
+      "grammar": "Infinitiv. In fare il pieno: volltanken."
+    },
+    "faccio": {
+      "pronunciation": "FAT-cho",
+      "meaning": "ich mache; ich tanke.",
+      "grammar": "Verb fare, ich-Form."
+    },
+    "fai": {
+      "pronunciation": "fai",
+      "meaning": "du machst.",
+      "grammar": "Verb fare, du-Form."
+    },
+    "fa": {
+      "pronunciation": "fa",
+      "meaning": "er/sie macht; Sie machen.",
+      "grammar": "Verb fare, er/sie-Form und höfliche Sie-Form."
+    },
+    "facciamo": {
+      "pronunciation": "fat-TSCHA-mo",
+      "meaning": "wir machen.",
+      "grammar": "Verb fare, wir-Form."
+    },
+    "fate": {
+      "pronunciation": "FA-te",
+      "meaning": "ihr macht.",
+      "grammar": "Verb fare, ihr-Form."
+    },
+    "fanno": {
+      "pronunciation": "FAN-no",
+      "meaning": "sie machen.",
+      "grammar": "Verb fare, sie-Form."
     }
   }
 }
