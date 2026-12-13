@@ -35,4 +35,4 @@ Nur ganze Zahlen von 0 bis 10 werden übernommen. Andere Einträge werden ignori
 
 ## Nicht mehr vorgesehen
 
-Ein Abgleich über einen Server, ein Cloudflare-Worker, ein Zugangsschlüssel und Fehlversuchs-Sperren sind verworfen. Der Aufwand stand in keinem Verhältnis zu den Daten. Die Datei `src/data/nutzer.json` und die Schnittstelle `api/bewertungen` in `serve.py` werden von der Seite nicht mehr genutzt.
+Ein Abgleich über einen Server, ein Cloudflare-Worker, ein Zugangsschlüssel und Fehlversuchs-Sperren sind verworfen. Der Aufwand stand in keinem Verhältnis zu den Daten. Die frühere Datei `src/data/nutzer.json` und die Schnittstelle `api/bewertungen` gibt es nicht mehr. `serve.py` liefert nur noch die statischen Dateien aus.
