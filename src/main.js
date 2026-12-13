@@ -897,27 +897,11 @@ function renderVoice() {
   const fill = () => {
     const current = localStorage.getItem(voiceStorageKey) || "";
     const voices = italianVoices();
-    const counts = {};
-    voices.forEach((voice) => {
-      counts[voice.name] = (counts[voice.name] || 0) + 1;
-    });
-    const seen = {};
-    select.replaceChildren();
-    if (voices.length === 0) {
-      const none = document.createElement("option");
-      none.textContent = "Keine italienische Stimme gefunden";
-      select.append(none);
-      select.disabled = true;
-      return;
-    }
-    select.disabled = false;
     const keys = voiceKeys(voices);
     voices.forEach((voice, index) => {
-      seen[voice.name] = (seen[voice.name] || 0) + 1;
       const option = document.createElement("option");
       option.value = keys[index];
-      const number = counts[voice.name] > 1 ? ` ${seen[voice.name]}` : "";
-      option.textContent = `${voice.name}${number} (${voice.lang})`;
+      option.textContent = `Stimme ${index + 1} (${voice.lang})`;
       if (keys[index] === current) option.selected = true;
       select.append(option);
     });
@@ -931,7 +915,7 @@ function renderVoice() {
     localStorage.setItem(voiceStorageKey, select.value);
     const list = italianVoices();
     const chosen = list[voiceKeys(list).indexOf(select.value)];
-    announce(`Stimme ${chosen ? chosen.name : ""} gewählt.`);
+    announce(`Stimme ${chosen ? italianVoices().indexOf(chosen) + 1 : ""} gewählt.`);
   });
   const refresh = document.createElement("button");
   refresh.type = "button";
