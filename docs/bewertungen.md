@@ -8,13 +8,13 @@ Es gibt keine Konten und keinen Server. Die Bewertungen liegen im Browser des Ge
 
 ## Speichern
 
-Jede Bewertung wird sofort im `localStorage` des Browsers gespeichert, unter dem Schlüssel `italienisch-bewertung`. Die Seite fragt beim Start `navigator.storage.persist()` an. Safari gewährt das nicht zuverlässig, deshalb gilt: Der Browser kann die Daten löschen, etwa nach längerer Nichtnutzung oder beim Löschen der Website-Daten.
+Jede Bewertung wird sofort im `localStorage` des Browsers gespeichert, unter dem Schlüssel `italienisch-bewertung`. Die Seite fragt beim Start `navigator.storage.persist()` an. Auf dem iPad läuft auch Chrome mit Apples WebKit-Engine, wie Safari. Dort gewährt der Browser die Anfrage nicht zuverlässig, deshalb gilt: Er kann die Daten löschen, etwa nach längerer Nichtnutzung oder beim Löschen der Website-Daten. Die Sicherungsdatei ist deshalb der eigentliche Schutz.
 
 ## Sicherung
 
 Unten auf der Übersicht gibt es den Bereich „Sicherung“:
 
-- **Bewertungen sichern** lädt eine Datei `italienisch-bewertungen-JJJJ-MM-TT.json` herunter. Auf dem iPad landet sie in der App „Dateien“ oder in den Downloads.
+- **Bewertungen sichern** lädt eine Datei `italienisch-bewertungen-JJJJ-MM-TT.json` herunter. Auf dem iPad speichert Chrome sie in seinen Downloads; sie ist in der App „Dateien“ zu finden.
 - **Sicherung einlesen** übernimmt die Bewertungen aus einer solchen Datei. Bei gleicher Lektion gewinnt die Datei; andere Lektionen bleiben erhalten.
 
 Der Bereich zeigt, wann zuletzt gesichert wurde. Die Sicherung ist ein Stand des Geräts, auf dem sie erstellt wurde, und wird beim Einlesen mit dem vorhandenen Stand zusammengeführt.
