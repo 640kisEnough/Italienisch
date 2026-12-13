@@ -1313,14 +1313,14 @@
       "pronunciation": "un",
       "meaning": "ein.",
       "grammar": "Unbestimmter Artikel, maskulin Singular.",
-      "origin": "Un kommt von lateinisch unus, „einer“.",
+      "origin": "Un kommt von lateinisch unus, „einer“. Englisch one und deutsch ein sind mit unus verwandt.",
       "note": "Steht hier vor männlichen Nomen: un tavolo, un caffè, un cornetto, un bicchiere."
     },
     "tavolo": {
       "pronunciation": "TA-vo-lo",
       "meaning": "der Tisch.",
       "grammar": "Substantiv, maskulin, Singular. Artikel il oder un. Plural: i tavoli.",
-      "origin": "Tavolo ist vom verwandten tavola abgeleitet; beide gehen auf lateinisch tabula („Brett, Tafel“) zurück.",
+      "origin": "Tavolo ist vom verwandten tavola abgeleitet; beide gehen auf lateinisch tabula („Brett, Tafel“) zurück. Englisch table und deutsch Tafel gehen ebenfalls auf tabula zurück.",
       "source": "https://www.treccani.it/vocabolario/tavolo/"
     },
     "tavoli": {
@@ -1341,7 +1341,7 @@
       "pronunciation": "DU-e",
       "meaning": "zwei.",
       "grammar": "Zahlwort.",
-      "origin": "Due kommt von lateinisch duo.",
+      "origin": "Due kommt von lateinisch duo. Englisch two und deutsch zwei sind mit duo verwandt.",
       "note": "Hier die Personenzahl: un tavolo per due."
     },
     "favore": {
@@ -1362,7 +1362,7 @@
       "pronunciation": "kaf-FE",
       "meaning": "der Kaffee; beim Bestellen meist ein Espresso.",
       "grammar": "Substantiv, maskulin. Artikel il. Plural i caffè, gleiche Schreibweise. Der Akzent markiert die Betonung auf der letzten Silbe.",
-      "origin": "Das Wort kam über türkisch kahve aus arabisch qahwa.",
+      "origin": "Das Wort kam über türkisch kahve aus arabisch qahwa. Im Deutschen Kaffee, im Englischen coffee: gleiche Wurzel über das Niederländische.",
       "source": "https://www.treccani.it/vocabolario/caffe/"
     },
     "e": {
@@ -1377,7 +1377,7 @@
       "meaning": "das Hörnchen, ein süßes Gebäck.",
       "grammar": "Substantiv, maskulin, Singular. Artikel il. Plural: i cornetti.",
       "note": "Das Doppel-t deutlich sprechen.",
-      "origin": "Verkleinerungsform von corno („Horn“); der Name erinnert an die gebogene Form.",
+      "origin": "Verkleinerungsform von corno („Horn“); der Name erinnert an die gebogene Form. Corno ist mit deutsch Horn und englisch horn verwandt.",
       "source": "https://www.treccani.it/vocabolario/cornetto/"
     },
     "me": {
@@ -1524,14 +1524,14 @@
       "pronunciation": "KON-to",
       "meaning": "die Rechnung.",
       "grammar": "Substantiv, maskulin, Singular. Artikel il. Plural: i conti.",
-      "origin": "Aus spätlateinisch computus („Berechnung“). Ein conto ist ursprünglich etwas, das berechnet wird.",
+      "origin": "Aus spätlateinisch computus („Berechnung“). Ein conto ist ursprünglich etwas, das berechnet wird. Das deutsche Konto ist aus italienisch conto entlehnt; englisch count ist verwandt.",
       "source": "https://www.treccani.it/vocabolario/conto/"
     },
     "conti": {
       "pronunciation": "KON-ti",
       "meaning": "die Rechnungen.",
       "grammar": "Substantiv, maskulin, Plural von conto. Artikel: i.",
-      "origin": "Wie conto aus spätlateinisch computus („Berechnung“).",
+      "origin": "Wie conto aus spätlateinisch computus („Berechnung“). Wie conto: Das deutsche Konto ist aus conto entlehnt.",
       "source": "https://www.treccani.it/vocabolario/conto/"
     },
     "volere": {
@@ -1587,7 +1587,7 @@
       "pronunciation": "PA-sta",
       "meaning": "die Pasta.",
       "grammar": "Substantiv, feminin. Als Gericht meist Singular. Plural le paste für verschiedene Sorten.",
-      "origin": "Pasta kommt aus spätlateinisch pasta und das aus griechisch pástē, „Mehl mit Wasser und Salz gemischt“.",
+      "origin": "Pasta kommt aus spätlateinisch pasta und das aus griechisch pástē, „Mehl mit Wasser und Salz gemischt“. Im Englischen paste, im Deutschen Paste: Lehnwörter aus demselben lateinischen Wort.",
       "source": "https://www.treccani.it/vocabolario/pasta/"
     },
     "pesce": {
@@ -1660,14 +1660,14 @@
       "meaning": "die Karte, hier die Zahlungskarte.",
       "grammar": "Substantiv, feminin, Singular. Artikel la. Plural: le carte.",
       "note": "Im Restaurant ist la carta die Karte zum Zahlen, nicht die Speisekarte. Die Speisekarte heißt il menu.",
-      "origin": "Carta geht auf lateinisch charta zurück, zunächst der Papyrus zum Schreiben.",
+      "origin": "Carta geht auf lateinisch charta zurück, zunächst der Papyrus zum Schreiben. Englisch card und chart gehen ebenfalls auf charta zurück; deutsch Karte auch.",
       "source": "https://www.treccani.it/vocabolario/carta/"
     },
     "carte": {
       "pronunciation": "KAR-te",
       "meaning": "die Karten.",
       "grammar": "Substantiv, feminin, Plural von carta. Artikel: le.",
-      "origin": "Wie carta aus lateinisch charta.",
+      "origin": "Wie carta aus lateinisch charta. Wie carta: Englisch card und chart gehen auf charta zurück.",
       "source": "https://www.treccani.it/vocabolario/carta/"
     },
     "io": {
@@ -1751,21 +1751,21 @@
       "pronunciation": "SKUO-la",
       "meaning": "die Schule.",
       "grammar": "Substantiv, feminin. Artikel la.",
-      "origin": "Scuola kommt von lateinisch schola, und das aus griechisch scholḗ, „Unterricht“.",
+      "origin": "Scuola kommt von lateinisch schola, und das aus griechisch scholḗ, „Unterricht“. Englisch school und deutsch Schule gehen auf griechisch scholē zurück.",
       "note": "scu wird sku."
     },
     "famiglia": {
       "pronunciation": "fa-MI-lja",
       "meaning": "die Familie.",
       "grammar": "Substantiv, feminin. Artikel la.",
-      "origin": "Famiglia kommt von lateinisch familia.",
+      "origin": "Famiglia kommt von lateinisch familia. Englisch family geht auf dasselbe lateinische Wort familia zurück.",
       "note": "gli wird lj. Das g spricht man nicht extra."
     },
     "palla": {
       "pronunciation": "PAL-la",
       "meaning": "der Ball.",
       "grammar": "Substantiv, feminin. Artikel la.",
-      "origin": "Palla ist ein germanisches Lehnwort und mit Ball verwandt.",
+      "origin": "Palla ist ein germanisches Lehnwort und mit Ball verwandt. Englisch ball und deutsch Ball sind mit dem germanischen Wort verwandt.",
       "note": "Das doppelte l hält man länger. pala mit einem l ist die Schaufel."
     },
     "perché": {
@@ -1786,7 +1786,7 @@
       "pronunciation": "TSCI-ne-ma",
       "meaning": "das Kino.",
       "grammar": "Substantiv, maskulin. Artikel il.",
-      "origin": "Cinema ist die Kurzform von cinematografo. Darin steckt griechisch kinema, „Bewegung“.",
+      "origin": "Cinema ist die Kurzform von cinematografo. Darin steckt griechisch kinema, „Bewegung“. Englisch cinema und deutsch Kino sind Kurzformen von cinematografo.",
       "note": "ci wird tsch. Hier ist das i der Vokal der ersten Silbe."
     },
     "casa": {
@@ -1821,7 +1821,7 @@
       "pronunciation": "GAT-to",
       "meaning": "die Katze.",
       "grammar": "Substantiv, maskulin. Artikel il.",
-      "origin": "Gatto kommt von lateinisch cattus.",
+      "origin": "Gatto kommt von lateinisch cattus. Englisch cat geht ebenfalls auf lateinisch cattus zurück.",
       "note": "ga wird g. Das doppelte t hält man kurz an."
     },
     "gusto": {
@@ -1835,7 +1835,7 @@
       "pronunciation": "FUN-gi",
       "meaning": "die Pilze.",
       "grammar": "Substantiv, maskulin, Plural von fungo.",
-      "origin": "Funghi ist der Plural von fungo, aus lateinisch fungus.",
+      "origin": "Funghi ist der Plural von fungo, aus lateinisch fungus. Englisch fungus ist das gleiche lateinische Wort.",
       "note": "gh wird g. Das h spricht man nicht."
     },
     "ghiaccio": {
@@ -1849,7 +1849,7 @@
       "pronunciation": "SCHE-na",
       "meaning": "die Szene.",
       "grammar": "Substantiv, feminin. Artikel la.",
-      "origin": "Scena kommt von lateinisch scaena, „Bühne“.",
+      "origin": "Scena kommt von lateinisch scaena, „Bühne“. Englisch scene und deutsch Szene gehen auf lateinisch scaena zurück.",
       "note": "sce wird sch."
     },
     "prosciutto": {
@@ -1870,7 +1870,7 @@
       "pronunciation": "DIS-ko",
       "meaning": "die Disko.",
       "grammar": "Substantiv, feminin. Artikel la.",
-      "origin": "Disco ist die Kurzform von discoteca. Darin steckt griechisch diskos, „Scheibe“.",
+      "origin": "Disco ist die Kurzform von discoteca. Darin steckt griechisch diskos, „Scheibe“. Englisch disc und disk gehen auf griechisch diskos zurück.",
       "note": "sco wird sk."
     },
     "bagno": {
@@ -1905,7 +1905,7 @@
       "pronunciation": "NOT-te",
       "meaning": "die Nacht.",
       "grammar": "Substantiv, feminin. Artikel la.",
-      "origin": "Notte kommt von lateinisch nox, noctis.",
+      "origin": "Notte kommt von lateinisch nox, noctis. Englisch night und deutsch Nacht sind urverwandt mit lateinisch nox.",
       "source": "https://www.treccani.it/vocabolario/notte/",
       "note": "Das doppelte t hält man kurz an. note mit einem t wäre die Note."
     },
@@ -1990,7 +1990,7 @@
       "pronunciation": "KA-me-ra",
       "meaning": "das Zimmer.",
       "grammar": "Substantiv, feminin. Artikel la. Plural: le camere.",
-      "origin": "Camera kommt von lateinisch camera, „Gewölbe“, und das aus griechisch kamára.",
+      "origin": "Camera kommt von lateinisch camera, „Gewölbe“, und das aus griechisch kamára. Englisch chamber geht ebenfalls auf lateinisch camera zurück.",
       "source": "https://www.treccani.it/vocabolario/camera/",
       "note": "Im Hotel das Gästezimmer."
     },
@@ -2013,7 +2013,7 @@
       "meaning": "die Nächte.",
       "grammar": "Substantiv, feminin, Plural von notte. Artikel: le.",
       "note": "Per due notti heißt für zwei Nächte.",
-      "origin": "Wie notte aus lateinisch nox, noctis.",
+      "origin": "Wie notte aus lateinisch nox, noctis. Wie notte: Englisch night und deutsch Nacht sind urverwandt.",
       "source": "https://www.treccani.it/vocabolario/notte/"
     },
     "a": {
@@ -2062,14 +2062,14 @@
       "pronunciation": "l’a-shen-SO-re",
       "meaning": "der Aufzug.",
       "grammar": "l’ ist der Artikel lo vor Vokal. ascensore ist maskulin. Plural: gli ascensori.",
-      "origin": "Ascensore gehört zu ascendere, „hinaufsteigen“, aus lateinisch ascendere.",
+      "origin": "Ascensore gehört zu ascendere, „hinaufsteigen“, aus lateinisch ascendere. Englisch ascend hat dieselbe Wurzel wie ascendere.",
       "note": "sc vor e wird sch."
     },
     "ascensori": {
       "pronunciation": "a-shen-SO-ri",
       "meaning": "die Aufzüge.",
       "grammar": "Substantiv, maskulin, Plural von ascensore. Artikel: gli.",
-      "origin": "Wie ascensore zu ascendere, „hinaufsteigen“, aus lateinisch ascendere.",
+      "origin": "Wie ascensore zu ascendere, „hinaufsteigen“, aus lateinisch ascendere. Wie ascensore: Englisch ascend hat dieselbe Wurzel.",
       "note": "sc vor e wird sch."
     },
     "buonanotte": {
@@ -2090,7 +2090,7 @@
       "pronunciation": "par-TI-re",
       "meaning": "abreisen.",
       "grammar": "Infinitiv. Regelmäßiges Verb auf -ire.",
-      "origin": "Partire kommt von lateinisch partire, „teilen“, zu pars, „Teil“.",
+      "origin": "Partire kommt von lateinisch partire, „teilen“, zu pars, „Teil“. Englisch part hat dieselbe lateinische Wurzel pars.",
       "source": "https://www.treccani.it/vocabolario/partire/",
       "note": "An der Rezeption die Abreise."
     },
@@ -2098,7 +2098,7 @@
       "pronunciation": "PAR-to",
       "meaning": "ich reise ab.",
       "grammar": "Indikativ Präsens, 1. Person Singular von partire.",
-      "origin": "Form von partire. Partire kommt von lateinisch partire, „teilen“.",
+      "origin": "Form von partire. Partire kommt von lateinisch partire, „teilen“. Wie partire: Englisch part hat die Wurzel pars.",
       "source": "https://www.treccani.it/vocabolario/partire/",
       "note": "Die eigene Abreise."
     },
@@ -2106,7 +2106,7 @@
       "pronunciation": "PAR-ti",
       "meaning": "du reist ab.",
       "grammar": "Indikativ Präsens, 2. Person Singular von partire.",
-      "origin": "Form von partire. Partire kommt von lateinisch partire, „teilen“.",
+      "origin": "Form von partire. Partire kommt von lateinisch partire, „teilen“. Wie partire: Englisch part hat die Wurzel pars.",
       "source": "https://www.treccani.it/vocabolario/partire/",
       "note": "Die du-Form."
     },
@@ -2114,7 +2114,7 @@
       "pronunciation": "PAR-te",
       "meaning": "er/sie reist ab; Sie reisen ab.",
       "grammar": "Indikativ Präsens, 3. Person Singular von partire. Dieselbe Form gilt für Lei.",
-      "origin": "Form von partire. Partire kommt von lateinisch partire, „teilen“.",
+      "origin": "Form von partire. Partire kommt von lateinisch partire, „teilen“. Wie partire: Englisch part hat die Wurzel pars.",
       "source": "https://www.treccani.it/vocabolario/partire/",
       "note": "Für eine Person oder die höfliche Anrede."
     },
@@ -2122,7 +2122,7 @@
       "pronunciation": "par-TYA-mo",
       "meaning": "wir reisen ab.",
       "grammar": "Indikativ Präsens, 1. Person Plural von partire.",
-      "origin": "Form von partire. Partire kommt von lateinisch partire, „teilen“.",
+      "origin": "Form von partire. Partire kommt von lateinisch partire, „teilen“. Wie partire: Englisch part hat die Wurzel pars.",
       "source": "https://www.treccani.it/vocabolario/partire/",
       "note": "Die zwei Gäste sagen das gemeinsam an der Rezeption."
     },
@@ -2130,7 +2130,7 @@
       "pronunciation": "par-TI-te",
       "meaning": "ihr reist ab.",
       "grammar": "Indikativ Präsens, 2. Person Plural von partire.",
-      "origin": "Form von partire. Partire kommt von lateinisch partire, „teilen“.",
+      "origin": "Form von partire. Partire kommt von lateinisch partire, „teilen“. Wie partire: Englisch part hat die Wurzel pars.",
       "source": "https://www.treccani.it/vocabolario/partire/",
       "note": "Die ihr-Form unter Vertrauten."
     },
@@ -2138,7 +2138,7 @@
       "pronunciation": "PAR-to-no",
       "meaning": "sie reisen ab.",
       "grammar": "Indikativ Präsens, 3. Person Plural von partire.",
-      "origin": "Form von partire. Partire kommt von lateinisch partire, „teilen“.",
+      "origin": "Form von partire. Partire kommt von lateinisch partire, „teilen“. Wie partire: Englisch part hat die Wurzel pars.",
       "source": "https://www.treccani.it/vocabolario/partire/",
       "note": "Für eine Gruppe, über die man spricht."
     },
@@ -2161,14 +2161,14 @@
       "pronunciation": "l’al-BER-go",
       "meaning": "das Hotel.",
       "grammar": "l’ ist der Artikel lo vor Vokal. albergo ist maskulin. Plural: gli alberghi.",
-      "origin": "Albergo geht auf gotisch haribergo zurück, „militärische Unterkunft“.",
+      "origin": "Albergo geht auf gotisch haribergo zurück, „militärische Unterkunft“. Im Deutschen Herberge: dasselbe germanische Wort.",
       "source": "https://www.treccani.it/vocabolario/albergo/"
     },
     "alberghi": {
       "pronunciation": "al-BER-gi",
       "meaning": "die Hotels.",
       "grammar": "Substantiv, maskulin, Plural von albergo. Artikel: gli.",
-      "origin": "Wie albergo aus gotisch haribergo, „militärische Unterkunft“.",
+      "origin": "Wie albergo aus gotisch haribergo, „militärische Unterkunft“. Im Deutschen Herberge: dasselbe germanische Wort.",
       "source": "https://www.treccani.it/vocabolario/albergo/",
       "note": "gh wird g. Das h spricht man nicht."
     },
@@ -2183,58 +2183,58 @@
       "pronunciation": "U-no",
       "meaning": "eins.",
       "grammar": "Zahlwort.",
-      "origin": "Uno kommt von lateinisch unus, „einer“."
+      "origin": "Uno kommt von lateinisch unus, „einer“. Englisch one und deutsch ein sind mit unus verwandt."
     },
     "tre": {
       "pronunciation": "tre",
       "meaning": "drei.",
       "grammar": "Zahlwort.",
-      "origin": "Tre kommt von lateinisch tres."
+      "origin": "Tre kommt von lateinisch tres. Englisch three und deutsch drei sind verwandt."
     },
     "quattro": {
       "pronunciation": "KWAT-tro",
       "meaning": "vier.",
       "grammar": "Zahlwort.",
-      "origin": "Quattro kommt von lateinisch quattuor."
+      "origin": "Quattro kommt von lateinisch quattuor. Englisch four und deutsch vier sind verwandt."
     },
     "cinque": {
       "pronunciation": "TSCHIN-kwe",
       "meaning": "fünf.",
       "grammar": "Zahlwort.",
-      "origin": "Cinque kommt von lateinisch quinque.",
+      "origin": "Cinque kommt von lateinisch quinque. Englisch five und deutsch fünf sind verwandt.",
       "note": "c vor i wird tsch. qu wird kw."
     },
     "sei": {
       "pronunciation": "SEI",
       "meaning": "sechs.",
       "grammar": "Zahlwort.",
-      "origin": "Sei kommt von lateinisch sex."
+      "origin": "Sei kommt von lateinisch sex. Englisch six und deutsch sechs sind verwandt."
     },
     "sette": {
       "pronunciation": "SET-te",
       "meaning": "sieben.",
       "grammar": "Zahlwort.",
-      "origin": "Sette kommt von lateinisch septem.",
+      "origin": "Sette kommt von lateinisch septem. Englisch seven und deutsch sieben sind verwandt.",
       "note": "Das doppelte t hält man kurz an."
     },
     "otto": {
       "pronunciation": "OT-to",
       "meaning": "acht.",
       "grammar": "Zahlwort.",
-      "origin": "Otto kommt von lateinisch octo.",
+      "origin": "Otto kommt von lateinisch octo. Englisch eight und deutsch acht sind verwandt.",
       "note": "Das doppelte t hält man kurz an."
     },
     "nove": {
       "pronunciation": "NO-ve",
       "meaning": "neun.",
       "grammar": "Zahlwort.",
-      "origin": "Nove kommt von lateinisch novem."
+      "origin": "Nove kommt von lateinisch novem. Englisch nine und deutsch neun sind verwandt."
     },
     "dieci": {
       "pronunciation": "DIE-tschi",
       "meaning": "zehn.",
       "grammar": "Zahlwort.",
-      "origin": "Dieci kommt von lateinisch decem.",
+      "origin": "Dieci kommt von lateinisch decem. Englisch ten und deutsch zehn sind verwandt.",
       "note": "ci am Ende wird tschi."
     },
     "undici": {
@@ -2309,14 +2309,14 @@
       "pronunciation": "PRON-to",
       "meaning": "hallo, am Telefon.",
       "grammar": "Anrufsformel beim Abnehmen.",
-      "origin": "Pronto kommt von lateinisch promptus, „bereit“.",
+      "origin": "Pronto kommt von lateinisch promptus, „bereit“. Englisch prompt geht auf dasselbe lateinische Wort zurück.",
       "note": "Am Telefon sagt man Pronto statt Buongiorno, wenn man abnimmt."
     },
     "albergo": {
       "pronunciation": "al-BER-go",
       "meaning": "das Hotel.",
       "grammar": "Substantiv, maskulin. Artikel l’ vor Vokal. Plural: gli alberghi.",
-      "origin": "Albergo geht auf gotisch haribergo zurück, „militärische Unterkunft“.",
+      "origin": "Albergo geht auf gotisch haribergo zurück, „militärische Unterkunft“. Im Deutschen Herberge: dasselbe germanische Wort.",
       "source": "https://www.treccani.it/vocabolario/albergo/"
     },
     "roma": {
@@ -2380,13 +2380,13 @@
       "pronunciation": "per-SO-na",
       "meaning": "die Person.",
       "grammar": "Substantiv, feminin. Artikel la. Plural: le persone.",
-      "origin": "Persona kommt von lateinisch persona."
+      "origin": "Persona kommt von lateinisch persona. Englisch person geht auf dasselbe lateinische Wort persona zurück."
     },
     "persone": {
       "pronunciation": "per-SO-ne",
       "meaning": "die Personen.",
       "grammar": "Substantiv, feminin, Plural von persona. Artikel: le.",
-      "origin": "Wie persona aus lateinisch persona."
+      "origin": "Wie persona aus lateinisch persona. Wie persona: Englisch person geht auf lateinisch persona zurück."
     },
     "da": {
       "pronunciation": "da",
@@ -2406,7 +2406,7 @@
       "pronunciation": "lu-ne-DÌ",
       "meaning": "Montag.",
       "grammar": "Wochentag, maskulin. Der Akzent bleibt: il lunedì.",
-      "origin": "Lunedì kommt von lateinisch Lunae dies, „Tag des Mondes“.",
+      "origin": "Lunedì kommt von lateinisch Lunae dies, „Tag des Mondes“. Englisch Monday und deutsch Montag sind Lehnübersetzungen von lateinisch Lunae dies: Mond-Tag.",
       "note": "Der Akzent zeigt die Betonung auf der letzten Silbe."
     },
     "va": {
@@ -2441,14 +2441,14 @@
       "pronunciation": "NO-me",
       "meaning": "der Name.",
       "grammar": "Substantiv, maskulin. Artikel il. Plural: i nomi.",
-      "origin": "Nome kommt von lateinisch nomen, „Name“.",
+      "origin": "Nome kommt von lateinisch nomen, „Name“. Englisch name und deutsch Name sind mit lateinisch nomen verwandt.",
       "note": "A nome Rossi heißt auf den Namen Rossi."
     },
     "nomi": {
       "pronunciation": "NO-mi",
       "meaning": "die Namen.",
       "grammar": "Substantiv, maskulin, Plural von nome. Artikel: i.",
-      "origin": "Wie nome aus lateinisch nomen, „Name“."
+      "origin": "Wie nome aus lateinisch nomen, „Name“. Wie nome: Englisch name und deutsch Name sind mit lateinisch nomen verwandt."
     },
     "rossi": {
       "pronunciation": "ROS-si",
@@ -2461,13 +2461,13 @@
       "pronunciation": "LI-bro",
       "meaning": "das Buch.",
       "grammar": "Substantiv, maskulin. Artikel il. Plural: i libri.",
-      "origin": "Libro kommt von lateinisch liber, „Buch“."
+      "origin": "Libro kommt von lateinisch liber, „Buch“. Englisch library hat dieselbe lateinische Wurzel liber."
     },
     "mano": {
       "pronunciation": "MA-no",
       "meaning": "die Hand.",
       "grammar": "Substantiv, feminin, trotz der Endung -o. Artikel la. Plural: le mani.",
-      "origin": "Mano kommt von lateinisch manus, und das war schon weiblich.",
+      "origin": "Mano kommt von lateinisch manus, und das war schon weiblich. Englisch manual und deutsch manuell gehen auf dasselbe lateinische Wort zurück.",
       "note": "Eine bekannte Ausnahme zu -o."
     },
     "foto": {
@@ -2494,70 +2494,70 @@
       "pronunciation": "pro-BLE-ma",
       "meaning": "das Problem.",
       "grammar": "Substantiv, maskulin, trotz der Endung -a. Artikel il. Plural: i problemi.",
-      "origin": "Problema kommt aus dem Griechischen und endet auf -ma.",
+      "origin": "Problema kommt aus dem Griechischen und endet auf -ma. Englisch problem und deutsch Problem stammen aus demselben griechischen Wort.",
       "note": "Griechische Wörter auf -ma sind im Italienischen meist männlich."
     },
     "programma": {
       "pronunciation": "pro-GRAM-ma",
       "meaning": "das Programm.",
       "grammar": "Substantiv, maskulin, trotz der Endung -a. Artikel il. Plural: i programmi.",
-      "origin": "Programma kommt aus dem Griechischen und endet auf -ma.",
+      "origin": "Programma kommt aus dem Griechischen und endet auf -ma. Englisch program und deutsch Programm stammen aus demselben griechischen Wort.",
       "note": "Wie problema männlich, obwohl es auf -a endet."
     },
     "sistema": {
       "pronunciation": "si-STE-ma",
       "meaning": "das System.",
       "grammar": "Substantiv, maskulin, trotz der Endung -a. Artikel il. Plural: i sistemi.",
-      "origin": "Sistema kommt aus dem Griechischen und endet auf -ma.",
+      "origin": "Sistema kommt aus dem Griechischen und endet auf -ma. Englisch system und deutsch System stammen aus demselben griechischen Wort.",
       "note": "Wie problema männlich, obwohl es auf -a endet."
     },
     "stazione": {
       "pronunciation": "sta-TSYO-ne",
       "meaning": "der Bahnhof; die Station.",
       "grammar": "Substantiv, feminin. Artikel la. Plural: le stazioni.",
-      "origin": "Stazione kommt von lateinisch statio, „das Stehen, der Standort“.",
+      "origin": "Stazione kommt von lateinisch statio, „das Stehen, der Standort“. Englisch station und deutsch Station: gleiche Wurzel.",
       "note": "Die Endung -ione ist fast immer weiblich."
     },
     "l'università": {
       "pronunciation": "l’u-ni-ver-si-TÀ",
       "meaning": "die Universität.",
       "grammar": "l’ ist der Artikel la vor Vokal. università ist feminin. Der Plural bleibt le università.",
-      "origin": "Università kommt von lateinisch universitas, „Gesamtheit“.",
+      "origin": "Università kommt von lateinisch universitas, „Gesamtheit“. Englisch university und deutsch Universität gehen auf lateinisch universitas zurück.",
       "note": "Der Akzent bleibt und zeigt die Betonung auf der letzten Silbe."
     },
     "libertà": {
       "pronunciation": "li-ber-TÀ",
       "meaning": "die Freiheit.",
       "grammar": "Substantiv, feminin. Artikel la. Der Plural bleibt le libertà.",
-      "origin": "Libertà kommt von lateinisch libertas, „Freiheit“.",
+      "origin": "Libertà kommt von lateinisch libertas, „Freiheit“. Englisch liberty geht auf lateinisch libertas zurück.",
       "note": "Der Akzent bleibt und zeigt die Betonung auf der letzten Silbe."
     },
     "fiore": {
       "pronunciation": "FJO-re",
       "meaning": "die Blume.",
       "grammar": "Substantiv, maskulin. Artikel il. Plural: i fiori.",
-      "origin": "Fiore kommt von lateinisch flos, floris, „Blume“.",
+      "origin": "Fiore kommt von lateinisch flos, floris, „Blume“. Englisch flower ist mit lateinisch flos verwandt.",
       "note": "Die Endung -ore ist meist männlich."
     },
     "colore": {
       "pronunciation": "ko-LO-re",
       "meaning": "die Farbe.",
       "grammar": "Substantiv, maskulin. Artikel il. Plural: i colori.",
-      "origin": "Colore kommt von lateinisch color, „Farbe“.",
+      "origin": "Colore kommt von lateinisch color, „Farbe“. Englisch color ist direkt aus dem Lateinischen übernommen.",
       "note": "Die Endung -ore ist meist männlich."
     },
     "dottore": {
       "pronunciation": "dot-TO-re",
       "meaning": "der Arzt.",
       "grammar": "Substantiv, maskulin. Artikel il. Plural: i dottori.",
-      "origin": "Dottore kommt von lateinisch doctor, „Lehrer“.",
+      "origin": "Dottore kommt von lateinisch doctor, „Lehrer“. Englisch doctor und deutsch Doktor gehen auf lateinisch doctor zurück.",
       "note": "Die Endung -ore ist meist männlich. Das doppelte t hält man kurz an."
     },
     "mare": {
       "pronunciation": "MA-re",
       "meaning": "das Meer.",
       "grammar": "Substantiv, maskulin. Artikel il. Plural: i mari.",
-      "origin": "Mare kommt von lateinisch mare.",
+      "origin": "Mare kommt von lateinisch mare. Englisch marine gehört zu lateinisch mare.",
       "note": "Die Endung -e sagt das Geschlecht nicht. mare ist männlich, notte ist weiblich."
     },
     "trenta": {
@@ -2609,7 +2609,7 @@
       "pronunciation": "TSCHEN-to",
       "meaning": "hundert.",
       "grammar": "Zahlwort.",
-      "origin": "Cento kommt von lateinisch centum.",
+      "origin": "Cento kommt von lateinisch centum. Englisch hundred und deutsch hundert sind verwandt.",
       "note": "c vor e spricht man tsch."
     },
     "ventuno": {
@@ -2707,14 +2707,14 @@
       "pronunciation": "RES-to",
       "meaning": "das Rückgeld.",
       "grammar": "Substantiv, maskulin. Artikel il.",
-      "origin": "Resto kommt von restare, „übrig bleiben“, aus lateinisch restare.",
+      "origin": "Resto kommt von restare, „übrig bleiben“, aus lateinisch restare. Englisch rest und deutsch Rest gehen auf lateinisch restare zurück.",
       "note": "Il resto è … nennt den Betrag, den man zurückbekommt."
     },
     "resti": {
       "pronunciation": "RES-ti",
       "meaning": "die Reste.",
       "grammar": "Substantiv, maskulin, Plural von resto. Artikel i.",
-      "origin": "Wie resto von restare, „übrig bleiben“.",
+      "origin": "Wie resto von restare, „übrig bleiben“. Wie resto: Englisch rest und deutsch Rest gehen auf restare zurück.",
       "note": "An der Kasse bleibt es im Singular: il resto."
     },
     "trentadue": {
@@ -2781,28 +2781,28 @@
       "pronunciation": "KAS-sa",
       "meaning": "die Kasse.",
       "grammar": "Substantiv, feminin. Artikel la. Plural: le casse.",
-      "origin": "Cassa kommt von lateinisch capsa, „Kasten“.",
+      "origin": "Cassa kommt von lateinisch capsa, „Kasten“. Englisch case und deutsch Kasse gehen auf lateinisch capsa zurück; Kasse ist aus italienisch cassa entlehnt.",
       "note": "Das doppelte s hält man kurz an. Alla cassa heißt an der Kasse."
     },
     "casse": {
       "pronunciation": "KAS-se",
       "meaning": "die Kassen.",
       "grammar": "Substantiv, feminin, Plural von cassa. Artikel le.",
-      "origin": "Wie cassa von lateinisch capsa, „Kasten“.",
+      "origin": "Wie cassa von lateinisch capsa, „Kasten“. Wie cassa: Englisch case und deutsch Kasse gehen auf capsa zurück.",
       "note": "Das doppelte s hält man kurz an."
     },
     "centesimo": {
       "pronunciation": "tschen-TE-si-mo",
       "meaning": "der Cent.",
       "grammar": "Substantiv, maskulin. Artikel il. Plural: i centesimi.",
-      "origin": "Centesimo kommt von lateinisch centesimus, „der Hundertste“.",
+      "origin": "Centesimo kommt von lateinisch centesimus, „der Hundertste“. Englisch cent und deutsch Cent gehen auf lateinisch centum zurück.",
       "note": "An der Kasse sagt man die Centzahl meist ohne das Wort centesimi."
     },
     "centesimi": {
       "pronunciation": "tschen-TE-si-mi",
       "meaning": "die Cent.",
       "grammar": "Substantiv, maskulin, Plural von centesimo. Artikel i.",
-      "origin": "Wie centesimo von lateinisch centesimus, „der Hundertste“.",
+      "origin": "Wie centesimo von lateinisch centesimus, „der Hundertste“. Wie centesimo: Englisch cent und deutsch Cent gehen auf centum zurück.",
       "note": "Im Satz an der Kasse fällt centesimi meist weg: euro e cinquanta."
     },
     "o": {
