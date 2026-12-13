@@ -80,7 +80,7 @@ Nützliche Notizen:
 - *Vorrei* ist die höfliche Konditionalform von *volere* („wollen/möchten“) und entspricht beim Bestellen etwa „Ich hätte gern“.
 - Im italienischen Alltag meint *un caffè* beim Bestellen meist einen Espresso.
 - *il conto → i conti*, *il tavolo → i tavoli*, *il cornetto → i cornetti*. *il caffè → i caffè* bleibt in der Schreibweise gleich.
-- Relevante Wortherkünfte: *tavolo* ist von *tavola* abgeleitet; beide gehen auf lateinisch *tabula* zurück. *caffè* kam über türkisch *kahve* aus arabisch *qahwa*. *cornetto* ist ein Diminutiv zu *corno* („Horn“). *conto* geht auf spätlateinisch *computus* („Berechnung“) zurück. Diese Hinweise mit Treccani belegen und an den passenden Wort-Popups verlinken.
+- Relevante Wortherkünfte: *tavolo* ist von *tavola* abgeleitet; beide gehen auf lateinisch *tabula* zurück. *caffè* kam über türkisch *kahve* aus arabisch *qahwa*. *cornetto* ist ein Diminutiv zu *corno* („Horn“). *conto* geht auf spätlateinisch *computus* („Berechnung“) zurück. Diese Hinweise an den passenden Wort-Popups anzeigen.
 
 ### Grammatikpanel
 
@@ -233,45 +233,45 @@ Nutze den folgenden vorhandenen Ein-Datei-Prototyp als Ausgangspunkt für Look, 
 </div></article>
 </section>
 <aside class="etymology"><strong>KONTEXT</strong> In Italien bedeutet <span lang="it">un caffè</span> im Alltag meist einen Espresso.</aside>
-<p class="sources">Wortherkünfte: <a href="https://www.treccani.it/vocabolario/tavolo/" target="_blank" rel="noreferrer">tavolo</a>, <a href="https://www.treccani.it/vocabolario/caffe/" target="_blank" rel="noreferrer">caffè</a>, <a href="https://www.treccani.it/vocabolario/cornetto/" target="_blank" rel="noreferrer">cornetto</a>, <a href="https://www.treccani.it/vocabolario/conto/" target="_blank" rel="noreferrer">conto</a> · Treccani, Vocabolario online.</p>
+<p class="sources">Wortherkünfte: tavolo, caffè, cornetto, conto</p>
 <footer class="foot"><span>Aussprache als deutsche Lautstütze; Betonung in GROSSBUCHSTABEN.</span><span>Buona ordinazione!</span></footer>
 </main>
-<dialog id="wordDialog" aria-labelledby="wordTitle"><div class="pop-head"><div><div class="section-label">Wortnotiz</div><h2 id="wordTitle" lang="it"></h2></div><button class="close" type="button" aria-label="Schließen">×</button></div><div class="pop-body"><p class="pop-pron" id="wordPron"></p><p class="pop-meaning" id="wordMeaning"></p><p class="pop-extra" id="wordExtra"></p><a class="source-link" id="wordSource" target="_blank" rel="noreferrer" hidden>Wortherkunft bei Treccani ↗</a></div></dialog>
+<dialog id="wordDialog" aria-labelledby="wordTitle"><div class="pop-head"><div><div class="section-label">Wortnotiz</div><h2 id="wordTitle" lang="it"></h2></div><button class="close" type="button" aria-label="Schließen">×</button></div><div class="pop-body"><p class="pop-pron" id="wordPron"></p><p class="pop-meaning" id="wordMeaning"></p><p class="pop-extra" id="wordExtra"></p></div></dialog>
 <div class="live" id="liveStatus" aria-live="polite"></div>
 <script>
 const notes={
- buongiorno:{pron:"buon-DJOR-no",meaning:"Guten Morgen / Guten Tag.",extra:"Zusammengesetzt aus buon(o) („gut“) und giorno („Tag“). Als Gruß tagsüber üblich.",source:""},
- un:{pron:"un",meaning:"ein; unbestimmter Artikel, männlich Singular.",extra:"Vor einem männlichen Nomen, z. B. un tavolo oder un caffè.",source:""},
- tavolo:{pron:"TA-vo-lo",meaning:"der Tisch · Plural: i tavoli",extra:"Tavolo ist vom verwandten tavola abgeleitet; beide gehen auf lateinisch tabula („Brett, Tafel“) zurück.",source:"https://www.treccani.it/vocabolario/tavolo/"},
- per:{pron:"per",meaning:"für; durch.",extra:"Hier gibt es die Anzahl an: per due = für zwei.",source:""},
- due:{pron:"DU-e",meaning:"zwei.",extra:"Eine sehr häufige Zahl; aus lateinisch duo.",source:""},
- favore:{pron:"fa-VO-re",meaning:"der Gefallen; die Freundlichkeit.",extra:"Per favore heißt wörtlich etwa „aus Freundlichkeit“ und entspricht „bitte“.",source:""},
- vorrei:{pron:"vor-REI",meaning:"ich hätte gern; ich möchte.",extra:"Höfliche Form von volere („wollen/möchten“), wörtlich etwa „ich würde wollen“.",source:""},
- caffè:{pron:"kaf-FE",meaning:"der Kaffee; beim Bestellen meist ein Espresso.",extra:"Über türkisch kahve aus arabisch qahwa. Der Akzent zeigt die Betonung auf der letzten Silbe.",source:"https://www.treccani.it/vocabolario/caffe/"},
- e:{pron:"e",meaning:"und.",extra:"Vor einem folgenden Vokal wird e nicht verändert: caffè e un cornetto.",source:""},
- cornetto:{pron:"kor-NET-to",meaning:"das Hörnchen, ein süßes Gebäck.",extra:"Verkleinerungsform von corno („Horn“); der Name erinnert an die gebogene Form. Doppel-t deutlich sprechen.",source:"https://www.treccani.it/vocabolario/cornetto/"},
- che:{pron:"ke",meaning:"was; welcher / welche.",extra:"In che cosa mi consiglia? bildet che cosa zusammen die Frage „was?“.",source:""},
- cosa:{pron:"KOH-sa",meaning:"die Sache; was.",extra:"Che cosa heißt zusammen „was“.",source:""},
- mi:{pron:"mi",meaning:"mir.",extra:"Unbetontes Objektpronomen; steht hier vor dem Verb: mi consiglia = empfehlen Sie mir.",source:""},
- consiglia:{pron:"kon-SIL-ya",meaning:"empfehlen Sie.",extra:"Form von consigliare („empfehlen“), höfliche Anrede mit Lei.",source:""},
- volere:{pron:"vo-LE-re",meaning:"wollen; möchten.",extra:"Unregelmäßiges Verb; vorrei ist seine höfliche Konditionalform.",source:""},
- vorresti:{pron:"vor-RES-ti",meaning:"du hättest gern.",extra:"Konditionalform von volere.",source:""},
- vorrebbe:{pron:"vor-REB-be",meaning:"er/sie hätte gern.",extra:"Konditionalform von volere; auch höfliche Form für Lei.",source:""},
- vorremmo:{pron:"vor-REM-mo",meaning:"wir hätten gern.",extra:"Konditionalform von volere.",source:""},
- vorreste:{pron:"vor-RES-te",meaning:"ihr hättet gern.",extra:"Konditionalform von volere.",source:""},
- vorrebbero:{pron:"vor-REB-be-ro",meaning:"sie hätten gern.",extra:"Konditionalform von volere.",source:""},
- i:{pron:"i",meaning:"die; bestimmter Artikel, männlich Plural.",extra:"Steht hier vor männlichen Nomen im Plural: i tavoli, i conti.",source:""},
- tavoli:{pron:"TA-vo-li",meaning:"die Tische.",extra:"Plural von tavolo.",source:"https://www.treccani.it/vocabolario/tavolo/"},
- conti:{pron:"KON-ti",meaning:"die Rechnungen; die Beträge.",extra:"Plural von conto.",source:"https://www.treccani.it/vocabolario/conto/"},
- cornetti:{pron:"kor-NET-ti",meaning:"die Hörnchen.",extra:"Plural von cornetto.",source:"https://www.treccani.it/vocabolario/cornetto/"},
- il:{pron:"il",meaning:"der; bestimmter Artikel, männlich Singular.",extra:"Der Artikel passt zum grammatischen Geschlecht des Nomens: il conto.",source:""},
- conto:{pron:"KON-to",meaning:"die Rechnung; der Betrag.",extra:"Aus spätlateinisch computus („Berechnung“). Die Wortfamilie hilft beim Merken: ein conto ist ursprünglich etwas, das berechnet wird.",source:"https://www.treccani.it/vocabolario/conto/"}
+ buongiorno:{pron:"buon-DJOR-no",meaning:"Guten Morgen / Guten Tag.",extra:"Zusammengesetzt aus buon(o) („gut“) und giorno („Tag“). Als Gruß tagsüber üblich."},
+ un:{pron:"un",meaning:"ein; unbestimmter Artikel, männlich Singular.",extra:"Vor einem männlichen Nomen, z. B. un tavolo oder un caffè."},
+ tavolo:{pron:"TA-vo-lo",meaning:"der Tisch · Plural: i tavoli",extra:"Tavolo ist vom verwandten tavola abgeleitet; beide gehen auf lateinisch tabula („Brett, Tafel“) zurück."},
+ per:{pron:"per",meaning:"für; durch.",extra:"Hier gibt es die Anzahl an: per due = für zwei."},
+ due:{pron:"DU-e",meaning:"zwei.",extra:"Eine sehr häufige Zahl; aus lateinisch duo."},
+ favore:{pron:"fa-VO-re",meaning:"der Gefallen; die Freundlichkeit.",extra:"Per favore heißt wörtlich etwa „aus Freundlichkeit“ und entspricht „bitte“."},
+ vorrei:{pron:"vor-REI",meaning:"ich hätte gern; ich möchte.",extra:"Höfliche Form von volere („wollen/möchten“), wörtlich etwa „ich würde wollen“."},
+ caffè:{pron:"kaf-FE",meaning:"der Kaffee; beim Bestellen meist ein Espresso.",extra:"Über türkisch kahve aus arabisch qahwa. Der Akzent zeigt die Betonung auf der letzten Silbe."},
+ e:{pron:"e",meaning:"und.",extra:"Vor einem folgenden Vokal wird e nicht verändert: caffè e un cornetto."},
+ cornetto:{pron:"kor-NET-to",meaning:"das Hörnchen, ein süßes Gebäck.",extra:"Verkleinerungsform von corno („Horn“); der Name erinnert an die gebogene Form. Doppel-t deutlich sprechen."},
+ che:{pron:"ke",meaning:"was; welcher / welche.",extra:"In che cosa mi consiglia? bildet che cosa zusammen die Frage „was?“."},
+ cosa:{pron:"KOH-sa",meaning:"die Sache; was.",extra:"Che cosa heißt zusammen „was“."},
+ mi:{pron:"mi",meaning:"mir.",extra:"Unbetontes Objektpronomen; steht hier vor dem Verb: mi consiglia = empfehlen Sie mir."},
+ consiglia:{pron:"kon-SIL-ya",meaning:"empfehlen Sie.",extra:"Form von consigliare („empfehlen“), höfliche Anrede mit Lei."},
+ volere:{pron:"vo-LE-re",meaning:"wollen; möchten.",extra:"Unregelmäßiges Verb; vorrei ist seine höfliche Konditionalform."},
+ vorresti:{pron:"vor-RES-ti",meaning:"du hättest gern.",extra:"Konditionalform von volere."},
+ vorrebbe:{pron:"vor-REB-be",meaning:"er/sie hätte gern.",extra:"Konditionalform von volere; auch höfliche Form für Lei."},
+ vorremmo:{pron:"vor-REM-mo",meaning:"wir hätten gern.",extra:"Konditionalform von volere."},
+ vorreste:{pron:"vor-RES-te",meaning:"ihr hättet gern.",extra:"Konditionalform von volere."},
+ vorrebbero:{pron:"vor-REB-be-ro",meaning:"sie hätten gern.",extra:"Konditionalform von volere."},
+ i:{pron:"i",meaning:"die; bestimmter Artikel, männlich Plural.",extra:"Steht hier vor männlichen Nomen im Plural: i tavoli, i conti."},
+ tavoli:{pron:"TA-vo-li",meaning:"die Tische.",extra:"Plural von tavolo."},
+ conti:{pron:"KON-ti",meaning:"die Rechnungen; die Beträge.",extra:"Plural von conto."},
+ cornetti:{pron:"kor-NET-ti",meaning:"die Hörnchen.",extra:"Plural von cornetto."},
+ il:{pron:"il",meaning:"der; bestimmter Artikel, männlich Singular.",extra:"Der Artikel passt zum grammatischen Geschlecht des Nomens: il conto."},
+ conto:{pron:"KON-to",meaning:"die Rechnung; der Betrag.",extra:"Aus spätlateinisch computus („Berechnung“). Die Wortfamilie hilft beim Merken: ein conto ist ursprünglich etwas, das berechnet wird."}
 };
 function normalize(w){return w.toLocaleLowerCase('it-IT').replace(/[’']/g,"'")}
 function makeClickable(el){const text=el.textContent;const re=/[\p{L}]+(?:['’][\p{L}]+)*/gu;let last=0;let html='';for(const m of text.matchAll(re)){html+=escapeHtml(text.slice(last,m.index));const word=m[0];html+=`<button class="word" type="button" data-word="${escapeAttr(word)}" aria-label="Wortnotiz: ${escapeAttr(word)}">${escapeHtml(word)}</button>`;last=m.index+word.length}html+=escapeHtml(text.slice(last));el.innerHTML=html}
 function escapeHtml(s){return s.replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}function escapeAttr(s){return escapeHtml(s)}
 document.querySelectorAll('#page [lang="it"]').forEach(makeClickable);
-const dlg=document.getElementById('wordDialog');document.addEventListener('click',e=>{const b=e.target.closest('.word');if(!b)return;const w=b.dataset.word;const info=notes[normalize(w)]||{pron:'',meaning:'Schau dir das Wort im Satz an.',extra:'Für dieses Wort gibt es hier keine zusätzliche Notiz.',source:''};document.getElementById('wordTitle').textContent=w;document.getElementById('wordPron').textContent=info.pron?'Aussprache: '+info.pron:'';document.getElementById('wordMeaning').textContent=info.meaning;document.getElementById('wordExtra').textContent=info.extra;const a=document.getElementById('wordSource');if(info.source){a.href=info.source;a.hidden=false}else{a.hidden=true;a.removeAttribute('href')}dlg.showModal()});
+const dlg=document.getElementById('wordDialog');document.addEventListener('click',e=>{const b=e.target.closest('.word');if(!b)return;const w=b.dataset.word;const info=notes[normalize(w)]||{pron:'',meaning:'Schau dir das Wort im Satz an.',extra:'Für dieses Wort gibt es hier keine zusätzliche Notiz.'};document.getElementById('wordTitle').textContent=w;document.getElementById('wordPron').textContent=info.pron?'Aussprache: '+info.pron:'';document.getElementById('wordMeaning').textContent=info.meaning;document.getElementById('wordExtra').textContent=info.extra;dlg.showModal()});
 dlg.querySelector('.close').addEventListener('click',()=>dlg.close());dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 const page=document.getElementById('page'),toggle=document.getElementById('translationToggle');toggle.addEventListener('click',()=>{const hide=!page.classList.contains('translations-hidden');page.classList.toggle('translations-hidden',hide);toggle.setAttribute('aria-pressed',String(hide));toggle.textContent=hide?'Deutsche Übersetzung einblenden':'Deutsche Übersetzung ausblenden'});
 const live=document.getElementById('liveStatus');document.querySelectorAll('[data-speak]').forEach(btn=>btn.addEventListener('click',()=>{if(!('speechSynthesis'in window)){live.textContent='Vorlesen wird von diesem Browser nicht unterstützt.';return}speechSynthesis.cancel();document.querySelectorAll('.listen').forEach(b=>b.setAttribute('aria-pressed','false'));const u=new SpeechSynthesisUtterance(btn.dataset.speak);u.lang='it-IT';const voice=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith('it'));if(voice)u.voice=voice;btn.setAttribute('aria-pressed','true');u.onend=()=>btn.setAttribute('aria-pressed','false');u.onerror=()=>{btn.setAttribute('aria-pressed','false');live.textContent='Die Vorlesestimme ist auf diesem Gerät nicht verfügbar.'};speechSynthesis.speak(u)}));
