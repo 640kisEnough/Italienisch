@@ -709,7 +709,6 @@ button:focus-visible {
 
 .context-strip .word { border-bottom-color: #b9d7cc; color: white; }
 
-.sources { font-size: 0.76rem; color: var(--muted); margin: 10px 0 0; }
 
 .foot {
   display: flex;
@@ -816,7 +815,6 @@ button.source-link {
 
 .origin p { margin: 0 0 8px; }
 
-#wordSource { font-size: 0.87rem; }
 
 .live {
   position: absolute;

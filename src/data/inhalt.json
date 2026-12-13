@@ -119,24 +119,6 @@
         "italian": "un caffè",
         "after": " im Alltag meist einen Espresso."
       },
-      "sources": [
-        {
-          "label": "tavolo",
-          "href": "https://www.treccani.it/vocabolario/tavolo/"
-        },
-        {
-          "label": "caffè",
-          "href": "https://www.treccani.it/vocabolario/caffe/"
-        },
-        {
-          "label": "cornetto",
-          "href": "https://www.treccani.it/vocabolario/cornetto/"
-        },
-        {
-          "label": "conto",
-          "href": "https://www.treccani.it/vocabolario/conto/"
-        }
-      ],
       "footerNote": "Aussprache als deutsche Lautstütze; Betonung in GROSSBUCHSTABEN.",
       "footerSignoff": "Buona ordinazione!",
       "vocabulary": [
@@ -305,36 +287,6 @@
         "italian": "la pasta",
         "after": ", die andere il pesce. Danach kommt die Rechnung."
       },
-      "sources": [
-        {
-          "label": "tavolo",
-          "href": "https://www.treccani.it/vocabolario/tavolo/"
-        },
-        {
-          "label": "pasta",
-          "href": "https://www.treccani.it/vocabolario/pasta/"
-        },
-        {
-          "label": "pesce",
-          "href": "https://www.treccani.it/vocabolario/pesce/"
-        },
-        {
-          "label": "pomodoro",
-          "href": "https://www.treccani.it/vocabolario/pomodoro/"
-        },
-        {
-          "label": "conto",
-          "href": "https://www.treccani.it/vocabolario/conto/"
-        },
-        {
-          "label": "carta",
-          "href": "https://www.treccani.it/vocabolario/carta/"
-        },
-        {
-          "label": "pagare",
-          "href": "https://www.treccani.it/vocabolario/pagare/"
-        }
-      ],
       "footerNote": "Aussprache als deutsche Lautstütze; Betonung in GROSSBUCHSTABEN.",
       "footerSignoff": "Buon appetito!",
       "vocabulary": [
@@ -681,10 +633,6 @@
         "italian": "Ho una prenotazione",
         "after": ", wenn das Zimmer schon bestellt ist."
       },
-      "sources": [
-        { "label": "camera", "href": "https://www.treccani.it/vocabolario/camera/" },
-        { "label": "notte", "href": "https://www.treccani.it/vocabolario/notte/" }
-      ],
       "footerNote": "Aussprache als deutsche Lautstütze; Betonung in GROSSBUCHSTABEN.",
       "footerSignoff": "Buon soggiorno!",
       "vocabulary": [
@@ -759,11 +707,6 @@
         "italian": "Partiamo oggi",
         "after": " meldet man die Abreise, bevor man zahlt."
       },
-      "sources": [
-        { "label": "albergo", "href": "https://www.treccani.it/vocabolario/albergo/" },
-        { "label": "partire", "href": "https://www.treccani.it/vocabolario/partire/" },
-        { "label": "uscire", "href": "https://www.treccani.it/vocabolario/uscire/" }
-      ],
       "footerNote": "Aussprache als deutsche Lautstütze; Betonung in GROSSBUCHSTABEN.",
       "footerSignoff": "Buon viaggio!",
       "vocabulary": [
@@ -892,11 +835,6 @@
         "italian": "Pronto",
         "after": ". Danach nennt man den Wunsch: Vorrei prenotare una camera."
       },
-      "sources": [
-        { "label": "albergo", "href": "https://www.treccani.it/vocabolario/albergo/" },
-        { "label": "camera", "href": "https://www.treccani.it/vocabolario/camera/" },
-        { "label": "notte", "href": "https://www.treccani.it/vocabolario/notte/" }
-      ],
       "footerNote": "Aussprache als deutsche Lautstütze; Betonung in GROSSBUCHSTABEN.",
       "footerSignoff": "A presto!",
       "vocabulary": [
@@ -1130,9 +1068,6 @@
         "italian": "Il resto è",
         "after": " nennt die Kassiererin das Rückgeld."
       },
-      "sources": [
-        { "label": "pagare", "href": "https://www.treccani.it/vocabolario/pagare/" }
-      ],
       "footerNote": "Aussprache als deutsche Lautstütze; Betonung in GROSSBUCHSTABEN.",
       "footerSignoff": "Grazie!",
       "vocabulary": [
@@ -1276,7 +1211,6 @@
         "italian": "il pieno",
         "after": " für volltanken. Das Wort für die Tankstelle ist il distributore."
       },
-      "sources": [],
       "footerNote": "Aussprache als deutsche Lautstütze; Betonung in GROSSBUCHSTABEN.",
       "footerSignoff": "Buon viaggio!",
       "vocabulary": [
@@ -1320,15 +1254,13 @@
       "pronunciation": "TA-vo-lo",
       "meaning": "der Tisch.",
       "grammar": "Substantiv, maskulin, Singular. Artikel il oder un. Plural: i tavoli.",
-      "origin": "Tavolo ist vom verwandten tavola abgeleitet; beide gehen auf lateinisch tabula („Brett, Tafel“) zurück. Englisch table und deutsch Tafel gehen ebenfalls auf tabula zurück.",
-      "source": "https://www.treccani.it/vocabolario/tavolo/"
+      "origin": "Tavolo ist vom verwandten tavola abgeleitet; beide gehen auf lateinisch tabula („Brett, Tafel“) zurück. Englisch table und deutsch Tafel gehen ebenfalls auf tabula zurück."
     },
     "tavoli": {
       "pronunciation": "TA-vo-li",
       "meaning": "die Tische.",
       "grammar": "Substantiv, maskulin, Plural von tavolo. Artikel: i.",
-      "origin": "Tavolo geht über tavola auf lateinisch tabula („Brett, Tafel“) zurück.",
-      "source": "https://www.treccani.it/vocabolario/tavolo/"
+      "origin": "Tavolo geht über tavola auf lateinisch tabula („Brett, Tafel“) zurück."
     },
     "per": {
       "pronunciation": "per",
@@ -1362,8 +1294,7 @@
       "pronunciation": "kaf-FE",
       "meaning": "der Kaffee; beim Bestellen meist ein Espresso.",
       "grammar": "Substantiv, maskulin. Artikel il. Plural i caffè, gleiche Schreibweise. Der Akzent markiert die Betonung auf der letzten Silbe.",
-      "origin": "Das Wort kam über türkisch kahve aus arabisch qahwa. Im Deutschen Kaffee, im Englischen coffee: gleiche Wurzel über das Niederländische.",
-      "source": "https://www.treccani.it/vocabolario/caffe/"
+      "origin": "Das Wort kam über türkisch kahve aus arabisch qahwa. Im Deutschen Kaffee, im Englischen coffee: gleiche Wurzel über das Niederländische."
     },
     "e": {
       "pronunciation": "e",
@@ -1377,8 +1308,7 @@
       "meaning": "das Hörnchen, ein süßes Gebäck.",
       "grammar": "Substantiv, maskulin, Singular. Artikel il. Plural: i cornetti.",
       "note": "Das Doppel-t deutlich sprechen.",
-      "origin": "Verkleinerungsform von corno („Horn“); der Name erinnert an die gebogene Form. Corno ist mit deutsch Horn und englisch horn verwandt.",
-      "source": "https://www.treccani.it/vocabolario/cornetto/"
+      "origin": "Verkleinerungsform von corno („Horn“); der Name erinnert an die gebogene Form. Corno ist mit deutsch Horn und englisch horn verwandt."
     },
     "me": {
       "pronunciation": "me",
@@ -1412,8 +1342,7 @@
       "pronunciation": "kor-NET-ti",
       "meaning": "die Hörnchen.",
       "grammar": "Substantiv, maskulin, Plural von cornetto. Artikel: i.",
-      "origin": "Diminutiv zu corno („Horn“).",
-      "source": "https://www.treccani.it/vocabolario/cornetto/"
+      "origin": "Diminutiv zu corno („Horn“)."
     },
     "che": {
       "pronunciation": "ke",
@@ -1524,15 +1453,13 @@
       "pronunciation": "KON-to",
       "meaning": "die Rechnung.",
       "grammar": "Substantiv, maskulin, Singular. Artikel il. Plural: i conti.",
-      "origin": "Aus spätlateinisch computus („Berechnung“). Ein conto ist ursprünglich etwas, das berechnet wird. Das deutsche Konto ist aus italienisch conto entlehnt; englisch count ist verwandt.",
-      "source": "https://www.treccani.it/vocabolario/conto/"
+      "origin": "Aus spätlateinisch computus („Berechnung“). Ein conto ist ursprünglich etwas, das berechnet wird. Das deutsche Konto ist aus italienisch conto entlehnt; englisch count ist verwandt."
     },
     "conti": {
       "pronunciation": "KON-ti",
       "meaning": "die Rechnungen.",
       "grammar": "Substantiv, maskulin, Plural von conto. Artikel: i.",
-      "origin": "Wie conto aus spätlateinisch computus („Berechnung“). Wie conto: Das deutsche Konto ist aus conto entlehnt.",
-      "source": "https://www.treccani.it/vocabolario/conto/"
+      "origin": "Wie conto aus spätlateinisch computus („Berechnung“). Wie conto: Das deutsche Konto ist aus conto entlehnt."
     },
     "volere": {
       "pronunciation": "vo-LE-re",
@@ -1587,31 +1514,27 @@
       "pronunciation": "PA-sta",
       "meaning": "die Pasta.",
       "grammar": "Substantiv, feminin. Als Gericht meist Singular. Plural le paste für verschiedene Sorten.",
-      "origin": "Pasta kommt aus spätlateinisch pasta und das aus griechisch pástē, „Mehl mit Wasser und Salz gemischt“. Im Englischen paste, im Deutschen Paste: Lehnwörter aus demselben lateinischen Wort.",
-      "source": "https://www.treccani.it/vocabolario/pasta/"
+      "origin": "Pasta kommt aus spätlateinisch pasta und das aus griechisch pástē, „Mehl mit Wasser und Salz gemischt“. Im Englischen paste, im Deutschen Paste: Lehnwörter aus demselben lateinischen Wort."
     },
     "pesce": {
       "pronunciation": "PE-she",
       "meaning": "der Fisch.",
       "grammar": "Substantiv, maskulin, Singular. Artikel il. Plural: i pesci.",
       "note": "Die zweite Person bestellt den Fisch, die erste die Pasta.",
-      "origin": "Pesce geht auf lateinisch piscis zurück.",
-      "source": "https://www.treccani.it/vocabolario/pesce/"
+      "origin": "Pesce geht auf lateinisch piscis zurück."
     },
     "pesci": {
       "pronunciation": "PE-shi",
       "meaning": "die Fische.",
       "grammar": "Substantiv, maskulin, Plural von pesce. Artikel: i.",
-      "origin": "Wie pesce aus lateinisch piscis.",
-      "source": "https://www.treccani.it/vocabolario/pesce/"
+      "origin": "Wie pesce aus lateinisch piscis."
     },
     "paste": {
       "pronunciation": "PA-ste",
       "meaning": "die Pastasorten.",
       "grammar": "Substantiv, feminin, Plural von pasta. Artikel: le.",
       "note": "Für das Gericht auf dem Teller bleibt es bei la pasta.",
-      "origin": "Wie pasta aus spätlateinisch pasta.",
-      "source": "https://www.treccani.it/vocabolario/pasta/"
+      "origin": "Wie pasta aus spätlateinisch pasta."
     },
     "al": {
       "pronunciation": "al",
@@ -1624,15 +1547,13 @@
       "pronunciation": "po-mo-DO-ro",
       "meaning": "die Tomate; in al pomodoro die Tomatensauce.",
       "grammar": "Substantiv, maskulin, Singular. Artikel il. Plural: i pomodori.",
-      "origin": "Pomodoro ist aus pomo d’oro entstanden, „goldener Apfel“.",
-      "source": "https://www.treccani.it/vocabolario/pomodoro/"
+      "origin": "Pomodoro ist aus pomo d’oro entstanden, „goldener Apfel“."
     },
     "pomodori": {
       "pronunciation": "po-mo-DO-ri",
       "meaning": "die Tomaten.",
       "grammar": "Substantiv, maskulin, Plural von pomodoro. Artikel: i.",
-      "origin": "Wie pomodoro aus pomo d’oro, „goldener Apfel“.",
-      "source": "https://www.treccani.it/vocabolario/pomodoro/"
+      "origin": "Wie pomodoro aus pomo d’oro, „goldener Apfel“."
     },
     "posso": {
       "pronunciation": "POS-so",
@@ -1645,8 +1566,7 @@
       "pronunciation": "pa-GA-re",
       "meaning": "zahlen.",
       "grammar": "Infinitiv. Hier nach posso.",
-      "origin": "Pagare kommt von lateinisch pacare, „beruhigen“, zu pax, „Frieden“: eine Schuld begleichen hieß, den Gläubiger zu beruhigen.",
-      "source": "https://www.treccani.it/vocabolario/pagare/"
+      "origin": "Pagare kommt von lateinisch pacare, „beruhigen“, zu pax, „Frieden“: eine Schuld begleichen hieß, den Gläubiger zu beruhigen."
     },
     "con": {
       "pronunciation": "kon",
@@ -1660,15 +1580,13 @@
       "meaning": "die Karte, hier die Zahlungskarte.",
       "grammar": "Substantiv, feminin, Singular. Artikel la. Plural: le carte.",
       "note": "Im Restaurant ist la carta die Karte zum Zahlen, nicht die Speisekarte. Die Speisekarte heißt il menu.",
-      "origin": "Carta geht auf lateinisch charta zurück, zunächst der Papyrus zum Schreiben. Englisch card und chart gehen ebenfalls auf charta zurück; deutsch Karte auch.",
-      "source": "https://www.treccani.it/vocabolario/carta/"
+      "origin": "Carta geht auf lateinisch charta zurück, zunächst der Papyrus zum Schreiben. Englisch card und chart gehen ebenfalls auf charta zurück; deutsch Karte auch."
     },
     "carte": {
       "pronunciation": "KAR-te",
       "meaning": "die Karten.",
       "grammar": "Substantiv, feminin, Plural von carta. Artikel: le.",
-      "origin": "Wie carta aus lateinisch charta. Wie carta: Englisch card und chart gehen auf charta zurück.",
-      "source": "https://www.treccani.it/vocabolario/carta/"
+      "origin": "Wie carta aus lateinisch charta. Wie carta: Englisch card und chart gehen auf charta zurück."
     },
     "io": {
       "pronunciation": "I-o",
@@ -1906,7 +1824,6 @@
       "meaning": "die Nacht.",
       "grammar": "Substantiv, feminin. Artikel la.",
       "origin": "Notte kommt von lateinisch nox, noctis. Englisch night und deutsch Nacht sind urverwandt mit lateinisch nox.",
-      "source": "https://www.treccani.it/vocabolario/notte/",
       "note": "Das doppelte t hält man kurz an. note mit einem t wäre die Note."
     },
     "città": {
@@ -1991,15 +1908,13 @@
       "meaning": "das Zimmer.",
       "grammar": "Substantiv, feminin. Artikel la. Plural: le camere.",
       "origin": "Camera kommt von lateinisch camera, „Gewölbe“, und das aus griechisch kamára. Englisch chamber geht ebenfalls auf lateinisch camera zurück.",
-      "source": "https://www.treccani.it/vocabolario/camera/",
       "note": "Im Hotel das Gästezimmer."
     },
     "camere": {
       "pronunciation": "KA-me-re",
       "meaning": "die Zimmer.",
       "grammar": "Substantiv, feminin, Plural von camera. Artikel: le.",
-      "origin": "Wie camera von lateinisch camera, „Gewölbe“.",
-      "source": "https://www.treccani.it/vocabolario/camera/"
+      "origin": "Wie camera von lateinisch camera, „Gewölbe“."
     },
     "doppia": {
       "pronunciation": "DOP-pya",
@@ -2013,8 +1928,7 @@
       "meaning": "die Nächte.",
       "grammar": "Substantiv, feminin, Plural von notte. Artikel: le.",
       "note": "Per due notti heißt für zwei Nächte.",
-      "origin": "Wie notte aus lateinisch nox, noctis. Wie notte: Englisch night und deutsch Nacht sind urverwandt.",
-      "source": "https://www.treccani.it/vocabolario/notte/"
+      "origin": "Wie notte aus lateinisch nox, noctis. Wie notte: Englisch night und deutsch Nacht sind urverwandt."
     },
     "a": {
       "pronunciation": "a",
@@ -2091,7 +2005,6 @@
       "meaning": "abreisen.",
       "grammar": "Infinitiv. Regelmäßiges Verb auf -ire.",
       "origin": "Partire kommt von lateinisch partire, „teilen“, zu pars, „Teil“. Englisch part hat dieselbe lateinische Wurzel pars.",
-      "source": "https://www.treccani.it/vocabolario/partire/",
       "note": "An der Rezeption die Abreise."
     },
     "parto": {
@@ -2099,7 +2012,6 @@
       "meaning": "ich reise ab.",
       "grammar": "Indikativ Präsens, 1. Person Singular von partire.",
       "origin": "Form von partire. Partire kommt von lateinisch partire, „teilen“. Wie partire: Englisch part hat die Wurzel pars.",
-      "source": "https://www.treccani.it/vocabolario/partire/",
       "note": "Die eigene Abreise."
     },
     "parti": {
@@ -2107,7 +2019,6 @@
       "meaning": "du reist ab.",
       "grammar": "Indikativ Präsens, 2. Person Singular von partire.",
       "origin": "Form von partire. Partire kommt von lateinisch partire, „teilen“. Wie partire: Englisch part hat die Wurzel pars.",
-      "source": "https://www.treccani.it/vocabolario/partire/",
       "note": "Die du-Form."
     },
     "parte": {
@@ -2115,7 +2026,6 @@
       "meaning": "er/sie reist ab; Sie reisen ab.",
       "grammar": "Indikativ Präsens, 3. Person Singular von partire. Dieselbe Form gilt für Lei.",
       "origin": "Form von partire. Partire kommt von lateinisch partire, „teilen“. Wie partire: Englisch part hat die Wurzel pars.",
-      "source": "https://www.treccani.it/vocabolario/partire/",
       "note": "Für eine Person oder die höfliche Anrede."
     },
     "partiamo": {
@@ -2123,7 +2033,6 @@
       "meaning": "wir reisen ab.",
       "grammar": "Indikativ Präsens, 1. Person Plural von partire.",
       "origin": "Form von partire. Partire kommt von lateinisch partire, „teilen“. Wie partire: Englisch part hat die Wurzel pars.",
-      "source": "https://www.treccani.it/vocabolario/partire/",
       "note": "Die zwei Gäste sagen das gemeinsam an der Rezeption."
     },
     "partite": {
@@ -2131,7 +2040,6 @@
       "meaning": "ihr reist ab.",
       "grammar": "Indikativ Präsens, 2. Person Plural von partire.",
       "origin": "Form von partire. Partire kommt von lateinisch partire, „teilen“. Wie partire: Englisch part hat die Wurzel pars.",
-      "source": "https://www.treccani.it/vocabolario/partire/",
       "note": "Die ihr-Form unter Vertrauten."
     },
     "partono": {
@@ -2139,7 +2047,6 @@
       "meaning": "sie reisen ab.",
       "grammar": "Indikativ Präsens, 3. Person Plural von partire.",
       "origin": "Form von partire. Partire kommt von lateinisch partire, „teilen“. Wie partire: Englisch part hat die Wurzel pars.",
-      "source": "https://www.treccani.it/vocabolario/partire/",
       "note": "Für eine Gruppe, über die man spricht."
     },
     "l'uscita": {
@@ -2147,29 +2054,25 @@
       "meaning": "der Ausgang.",
       "grammar": "l’ ist der Artikel la vor Vokal. uscita ist feminin. Plural: le uscite.",
       "origin": "Uscita gehört zu uscire. Uscire kommt von lateinisch exire, „hinausgehen“.",
-      "source": "https://www.treccani.it/vocabolario/uscire/",
       "note": "sci wird sch. Das i ist hier der Vokal."
     },
     "uscite": {
       "pronunciation": "u-SHI-te",
       "meaning": "die Ausgänge.",
       "grammar": "Substantiv, feminin, Plural von uscita. Artikel: le.",
-      "origin": "Wie uscita zu uscire, von lateinisch exire, „hinausgehen“.",
-      "source": "https://www.treccani.it/vocabolario/uscire/"
+      "origin": "Wie uscita zu uscire, von lateinisch exire, „hinausgehen“."
     },
     "l'albergo": {
       "pronunciation": "l’al-BER-go",
       "meaning": "das Hotel.",
       "grammar": "l’ ist der Artikel lo vor Vokal. albergo ist maskulin. Plural: gli alberghi.",
-      "origin": "Albergo geht auf gotisch haribergo zurück, „militärische Unterkunft“. Im Deutschen Herberge: dasselbe germanische Wort.",
-      "source": "https://www.treccani.it/vocabolario/albergo/"
+      "origin": "Albergo geht auf gotisch haribergo zurück, „militärische Unterkunft“. Im Deutschen Herberge: dasselbe germanische Wort."
     },
     "alberghi": {
       "pronunciation": "al-BER-gi",
       "meaning": "die Hotels.",
       "grammar": "Substantiv, maskulin, Plural von albergo. Artikel: gli.",
       "origin": "Wie albergo aus gotisch haribergo, „militärische Unterkunft“. Im Deutschen Herberge: dasselbe germanische Wort.",
-      "source": "https://www.treccani.it/vocabolario/albergo/",
       "note": "gh wird g. Das h spricht man nicht."
     },
     "arrivederci": {
@@ -2316,8 +2219,7 @@
       "pronunciation": "al-BER-go",
       "meaning": "das Hotel.",
       "grammar": "Substantiv, maskulin. Artikel l’ vor Vokal. Plural: gli alberghi.",
-      "origin": "Albergo geht auf gotisch haribergo zurück, „militärische Unterkunft“. Im Deutschen Herberge: dasselbe germanische Wort.",
-      "source": "https://www.treccani.it/vocabolario/albergo/"
+      "origin": "Albergo geht auf gotisch haribergo zurück, „militärische Unterkunft“. Im Deutschen Herberge: dasselbe germanische Wort."
     },
     "roma": {
       "pronunciation": "RO-ma",
@@ -2806,81 +2708,97 @@
       "note": "Im Satz an der Kasse fällt centesimi meist weg: euro e cinquanta."
     },
     "o": {
+      "origin": "Die Konjunktion o geht auf lateinisch aut, „oder“, zurück.",
       "pronunciation": "o",
       "meaning": "oder",
       "grammar": "Konjunktion. Verbindet zwei Auswahlmöglichkeiten."
     },
     "benzina": {
+      "origin": "Benzina kommt aus dem Französischen benzine. Das Wort ist von Benzoe abgeleitet, dem Harz, aus dem der Stoff zuerst gewonnen wurde. Deutsch Benzin ist aus demselben französischen Wort entlehnt.",
       "pronunciation": "ben-ZI-na",
       "meaning": "das Benzin.",
       "grammar": "Substantiv, feminin, Singular. Artikel la."
     },
     "gasolio": {
+      "origin": "Gasolio ist aus englisch gas oil übernommen: Gas und Öl. Im Deutschen heißt der Stoff Gasöl.",
       "pronunciation": "ga-ZO-lio",
       "meaning": "der Diesel.",
       "grammar": "Substantiv, maskulin, Singular. Artikel il."
     },
     "pieno": {
+      "origin": "Pieno geht auf lateinisch plenus, „voll“, zurück. Englisch full und deutsch voll gehören zur selben indogermanischen Wurzel *pele-, „füllen“.",
       "pronunciation": "PIE-no",
       "meaning": "voll; als il pieno das Volltanken.",
       "grammar": "Adjektiv, maskulin, Singular. Als Substantiv il pieno, Plural i pieni."
     },
     "quanto": {
+      "origin": "Quanto kommt von lateinisch quantus, „wie groß“, „wie viel“. Englisch quantity ist mit demselben Wort verwandt.",
       "pronunciation": "KWAN-to",
       "meaning": "wie viel.",
       "grammar": "Fragewort, unveränderlich. Hier quanto le devo: „Was schulde ich Ihnen?“"
     },
     "devo": {
+      "origin": "Devo ist die ich-Form von dovere, „schulden, müssen“. Dovere kommt von lateinisch debere, „schulden“. Englisch debt ist mit debere verwandt.",
       "pronunciation": "DE-vo",
       "meaning": "ich schulde; ich muss.",
       "grammar": "Verb dovere, ich-Form. Hier mit le: „ich schulde Ihnen“."
     },
     "buona": {
+      "origin": "Buona ist die feminine Form von buono, „gut“. Buono kommt von lateinisch bonus, „gut“. Englisch bonus und deutsch Bonus stammen aus demselben lateinischen Wort.",
       "pronunciation": "BUO-na",
       "meaning": "gut; schön.",
       "grammar": "Adjektiv, feminin, Singular. Passt zu giornata."
     },
     "giornata": {
+      "origin": "Giornata ist von giorno abgeleitet, lateinisch diurnum, „das Tägliche“. Die Endung -ata beschreibt eine Zeitspanne. Englisch journey hängt ebenfalls mit diurnum zusammen.",
       "pronunciation": "djor-NA-ta",
       "meaning": "der Tag, als Zeitraum.",
       "grammar": "Substantiv, feminin, Singular. Artikel la. Plural le giornate. Buona giornata heißt „schönen Tag noch“."
     },
     "distributore": {
+      "origin": "Distributore kommt von lateinisch distribuere, „verteilen“. Englisch distributor und deutsch Distributor gehen auf dasselbe Verb zurück.",
       "pronunciation": "dis-tri-bu-TO-re",
       "meaning": "die Tankstelle; auch der Zapfsäulen-Automat.",
       "grammar": "Substantiv, maskulin, Singular. Artikel il. Plural i distributori."
     },
     "fare": {
+      "origin": "Fare kommt von lateinisch facere, „machen“. Englisch fact und factory gehören zur selben lateinischen Wurzel.",
       "pronunciation": "FA-re",
       "meaning": "machen; hier tanken.",
       "grammar": "Infinitiv. In fare il pieno: volltanken."
     },
     "faccio": {
+      "origin": "Form von fare. Fare kommt von lateinisch facere, „machen“.",
       "pronunciation": "FAT-cho",
       "meaning": "ich mache; ich tanke.",
       "grammar": "Verb fare, ich-Form."
     },
     "fai": {
+      "origin": "Form von fare. Fare kommt von lateinisch facere, „machen“.",
       "pronunciation": "fai",
       "meaning": "du machst.",
       "grammar": "Verb fare, du-Form."
     },
     "fa": {
+      "origin": "Form von fare. Fare kommt von lateinisch facere, „machen“.",
       "pronunciation": "fa",
       "meaning": "er/sie macht; Sie machen.",
       "grammar": "Verb fare, er/sie-Form und höfliche Sie-Form."
     },
     "facciamo": {
+      "origin": "Form von fare. Fare kommt von lateinisch facere, „machen“.",
       "pronunciation": "fat-TSCHA-mo",
       "meaning": "wir machen.",
       "grammar": "Verb fare, wir-Form."
     },
     "fate": {
+      "origin": "Form von fare. Fare kommt von lateinisch facere, „machen“.",
       "pronunciation": "FA-te",
       "meaning": "ihr macht.",
       "grammar": "Verb fare, ihr-Form."
     },
     "fanno": {
+      "origin": "Form von fare. Fare kommt von lateinisch facere, „machen“.",
       "pronunciation": "FAN-no",
       "meaning": "sie machen.",
       "grammar": "Verb fare, sie-Form."

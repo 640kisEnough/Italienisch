@@ -91,7 +91,6 @@ function openNote(button) {
   const originButton = document.getElementById("wordOriginButton");
   const originPanel = document.getElementById("wordOrigin");
   const originText = document.getElementById("wordOriginText");
-  const source = document.getElementById("wordSource");
   originPanel.hidden = true;
   originButton.setAttribute("aria-expanded", "false");
   originText.textContent = origin;
@@ -99,13 +98,6 @@ function openNote(button) {
     originButton.hidden = false;
   } else {
     originButton.hidden = true;
-  }
-  if (info.source) {
-    source.href = info.source;
-    source.hidden = false;
-  } else {
-    source.hidden = true;
-    source.removeAttribute("href");
   }
   noteOpener = button;
   if (!dialog.open) dialog.showModal();
@@ -841,24 +833,6 @@ function renderContext() {
   fillItalian(italian, kapitel.context.italian);
   aside.append(label, ` ${kapitel.context.before}`, italian, kapitel.context.after);
   return aside;
-}
-
-function renderSources() {
-  const paragraph = document.createElement("p");
-  paragraph.className = "sources";
-  paragraph.append("Wortherkünfte: ");
-  kapitel.sources.forEach((source, index) => {
-    if (index > 0) paragraph.append(", ");
-    const link = document.createElement("a");
-    link.href = source.href;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.lang = "it";
-    link.textContent = source.label;
-    paragraph.append(link);
-  });
-  paragraph.append(" · Treccani, Vocabolario online.");
-  return paragraph;
 }
 
 function renderFooter() {
@@ -1883,7 +1857,6 @@ function renderDialogLesson() {
     lower,
     renderContext(),
     renderGrok(),
-    ...(kapitel.sources && kapitel.sources.length ? [renderSources()] : []),
     renderFooter(),
   );
 }

@@ -18,11 +18,11 @@ Beim Üben bleiben die deutsche Übersetzung und die Aussprache sichtbar. Italie
 
 Der Text steht in `src/data/inhalt.json`. Die Form `dialog` steht in `index.html`, `src/main.js` und `styles.css`. Eine Änderung daran gilt für alle Kapitel mit `"struktur": "dialog"`. Die Übersicht listet jedes Kapitel mit `ready: true`.
 
-1. Ein Objekt in `kapitel` anlegen: `id`, `struktur: "dialog"`, `ready: true`, Titel, Sätze (`italian`, `pronunciation`, `german`), Grammatik, Vokabeln, Kontext, Quellen.
-2. Jede vorkommende italienische Wortform in `woerter` eintragen: `pronunciation`, `meaning`, `grammar`, optional `note` und `source`.
+1. Ein Objekt in `kapitel` anlegen: `id`, `struktur: "dialog"`, `ready: true`, Titel, Sätze (`italian`, `pronunciation`, `german`), Grammatik, Vokabeln, Kontext.
+2. Jede vorkommende italienische Wortform in `woerter` eintragen: `pronunciation`, `meaning`, `grammar`, `origin`, optional `note`.
 3. Bei einer Vokabel optional `icon` setzen. Die Zeichnung dazu liegt in `src/main.js`.
 
-Keine leeren Platzhalter anlegen. Wortherkünfte nur mit belegter Quelle, hier Treccani. Keine eigene HTML-Datei pro Lektion.
+Keine leeren Platzhalter anlegen. Jede Wortherkunft kurz halten. Wo es ein verwandtes Wort im Englischen oder Deutschen gibt, nennen. Keine eigene HTML-Datei pro Lektion.
 
 ## Lokal starten
 
@@ -36,9 +36,9 @@ Dann [http://127.0.0.1:8765/](http://127.0.0.1:8765/) öffnen.
 
 Vorlesen nutzt die Web Speech API im Browser (`it-IT`). Ohne installierte italienische Stimme erscheint ein Hinweis; es wird keine externe Audio-API aufgerufen. Unter Windows liegt eine italienische Stimme oft erst nach dem Sprachpaket „Italienisch“ bereit.
 
-## Quellen
+## Wortherkünfte
 
-Wortherkünfte von *tavolo*, *caffè*, *cornetto* und *conto* sind mit dem [Treccani Vocabolario](https://www.treccani.it/vocabolario/) verknüpft. Die Aussprachehilfen sind didaktische Lautstützen für Deutschsprachige, keine IPA-Umschrift.
+Die Wortherkünfte sind kurze Lernhinweise aus Sprachwissen. Sie sind nicht mit Wörterbuch-Links belegt. Die Aussprachehilfen sind didaktische Lautstützen für Deutschsprachige, keine IPA-Umschrift.
 
 ## GitHub und Website
 
