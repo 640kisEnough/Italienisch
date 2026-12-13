@@ -1119,15 +1119,12 @@
         }
       ],
       "grammar": {
-        "verb": "fare",
-        "verbPronunciation": "FA-re",
-        "verbGloss": "machen / tanken",
         "intro": [
           {
-            "italian": "Fare il pieno"
+            "italian": "Il pieno"
           },
           {
-            "text": " heißt wörtlich „das Volle machen“ und bedeutet tanken. Die Sorte nennt man mit "
+            "text": " ist das Volltanken. Die Sorte nennt man mit "
           },
           {
             "italian": "benzina"
@@ -1140,50 +1137,6 @@
           },
           {
             "text": " für Diesel."
-          }
-        ],
-        "forms": [
-          {
-            "number": "singular",
-            "person": "ich",
-            "italian": "faccio",
-            "pronunciation": "FAT-cho",
-            "german": "ich mache / tanke"
-          },
-          {
-            "number": "singular",
-            "person": "du",
-            "italian": "fai",
-            "pronunciation": "fai",
-            "german": "du machst / tankst"
-          },
-          {
-            "number": "singular",
-            "person": "er / sie / höflich Lei",
-            "italian": "fa",
-            "pronunciation": "fa",
-            "german": "er/sie macht; Sie machen"
-          },
-          {
-            "number": "plural",
-            "person": "wir",
-            "italian": "facciamo",
-            "pronunciation": "fat-TSCHA-mo",
-            "german": "wir machen"
-          },
-          {
-            "number": "plural",
-            "person": "ihr",
-            "italian": "fate",
-            "pronunciation": "FA-te",
-            "german": "ihr macht"
-          },
-          {
-            "number": "plural",
-            "person": "sie",
-            "italian": "fanno",
-            "pronunciation": "FAN-no",
-            "german": "sie machen"
           }
         ],
         "nouns": [
@@ -2760,48 +2713,6 @@
       "pronunciation": "dis-tri-bu-TO-re",
       "meaning": "die Tankstelle; auch der Zapfsäulen-Automat.",
       "grammar": "Substantiv, maskulin, Singular. Artikel il. Plural i distributori."
-    },
-    "fare": {
-      "origin": "Fare kommt von lateinisch facere, „machen“. Englisch fact und factory gehören zur selben lateinischen Wurzel.",
-      "pronunciation": "FA-re",
-      "meaning": "machen; hier tanken.",
-      "grammar": "Infinitiv. In fare il pieno: volltanken."
-    },
-    "faccio": {
-      "origin": "Form von fare. Fare kommt von lateinisch facere, „machen“.",
-      "pronunciation": "FAT-cho",
-      "meaning": "ich mache; ich tanke.",
-      "grammar": "Verb fare, ich-Form."
-    },
-    "fai": {
-      "origin": "Form von fare. Fare kommt von lateinisch facere, „machen“.",
-      "pronunciation": "fai",
-      "meaning": "du machst.",
-      "grammar": "Verb fare, du-Form."
-    },
-    "fa": {
-      "origin": "Form von fare. Fare kommt von lateinisch facere, „machen“.",
-      "pronunciation": "fa",
-      "meaning": "er/sie macht; Sie machen.",
-      "grammar": "Verb fare, er/sie-Form und höfliche Sie-Form."
-    },
-    "facciamo": {
-      "origin": "Form von fare. Fare kommt von lateinisch facere, „machen“.",
-      "pronunciation": "fat-TSCHA-mo",
-      "meaning": "wir machen.",
-      "grammar": "Verb fare, wir-Form."
-    },
-    "fate": {
-      "origin": "Form von fare. Fare kommt von lateinisch facere, „machen“.",
-      "pronunciation": "FA-te",
-      "meaning": "ihr macht.",
-      "grammar": "Verb fare, ihr-Form."
-    },
-    "fanno": {
-      "origin": "Form von fare. Fare kommt von lateinisch facere, „machen“.",
-      "pronunciation": "FAN-no",
-      "meaning": "sie machen.",
-      "grammar": "Verb fare, sie-Form."
     }
   }
 }

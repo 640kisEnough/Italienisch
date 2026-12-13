@@ -714,14 +714,15 @@ function renderGrammar() {
   panel.className = "panel";
   const kicker = document.createElement("h2");
   kicker.textContent = "Formen zum Mitnehmen";
+  const hasVerb = Boolean(kapitel.grammar.verb);
   const heading = document.createElement("h3");
   const verb = document.createElement("span");
   verb.lang = "it";
-  fillItalian(verb, kapitel.grammar.verb);
-  heading.append(verb, ` · ${kapitel.grammar.verbGloss}`);
+  fillItalian(verb, kapitel.grammar.verb || "");
+  heading.append(verb, ` · ${kapitel.grammar.verbGloss || ""}`);
   const pron = document.createElement("p");
   pron.className = "pron";
-  pron.textContent = kapitel.grammar.verbPronunciation;
+  pron.textContent = kapitel.grammar.verbPronunciation || "";
   const lead = document.createElement("p");
   lead.className = "subtle";
   (kapitel.grammar.intro || []).forEach((part) => {
@@ -734,8 +735,9 @@ function renderGrammar() {
     }
     lead.append(part.text || "");
   });
-  const singularForms = kapitel.grammar.forms.filter((form) => form.number === "singular");
-  const pluralForms = kapitel.grammar.forms.filter((form) => form.number === "plural");
+  const forms = kapitel.grammar.forms || [];
+  const singularForms = forms.filter((form) => form.number === "singular");
+  const pluralForms = forms.filter((form) => form.number === "plural");
   const verbBlock = document.createElement("div");
   verbBlock.className = "grammar-block";
   const verbLabel = document.createElement("strong");
@@ -781,7 +783,8 @@ function renderGrammar() {
     body.append(row);
   });
   nouns.append(nounLabel, table);
-  panel.append(kicker, heading, pron, lead, verbBlock, nouns);
+  if (hasVerb) panel.append(kicker, heading, pron, lead, verbBlock, nouns);
+  else panel.append(kicker, lead, nouns);
   return panel;
 }
 
@@ -918,7 +921,7 @@ function dialogQuestions() {
       pronunciation: entry.pronunciation,
     });
   });
-  kapitel.grammar.forms.forEach((form) => {
+  (kapitel.grammar.forms || []).forEach((form) => {
     questions.push({
       kind: "Form",
       german: `${form.person}: ${form.german}`,
@@ -1162,8 +1165,12 @@ function dialogBrief() {
     ...kapitel.phrases.map((phrase) => `- ${phrase.italian} | ${phrase.pronunciation} | ${phrase.german}`),
     "Vokabeln:",
     ...kapitel.vocabulary.map((entry) => `- ${entry.italian} | ${entry.pronunciation} | ${entry.german} | Plural: ${entry.plural}`),
-    `Verb ${kapitel.grammar.verb} (${kapitel.grammar.verbGloss}):`,
-    ...kapitel.grammar.forms.map((form) => `- ${form.person}: ${form.italian} | ${form.pronunciation} | ${form.german}`),
+    ...(kapitel.grammar.verb
+      ? [
+          `Verb ${kapitel.grammar.verb} (${kapitel.grammar.verbGloss}):`,
+          ...(kapitel.grammar.forms || []).map((form) => `- ${form.person}: ${form.italian} | ${form.pronunciation} | ${form.german}`),
+        ]
+      : []),
   ];
   return lines.join("\n");
 }
