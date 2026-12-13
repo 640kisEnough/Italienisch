@@ -797,6 +797,16 @@ button.source-link {
   cursor: pointer;
 }
 
+.backup {
+  margin-top: 36px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.backup p { margin: 4px 0 6px; }
+
+.backup-actions { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+
 .origin {
   margin-top: 8px;
   padding: 12px 14px;

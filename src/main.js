@@ -127,13 +127,11 @@ function mountReloadButton() {
 }
 
 const ratingStorageKey = "italienisch-bewertung";
-const nutzerUrl = new URL("./data/nutzer.json", import.meta.url);
-if (reloadStamp) nutzerUrl.searchParams.set("neu", reloadStamp);
+const backupStorageKey = "italienisch-sicherung";
 
 const ratingState = {
   name: "NLM",
   bewertungen: {},
-  server: false,
 };
 
 function cleanRatingMap(ratings) {
@@ -159,38 +157,16 @@ function applyRatings(name, bewertungen) {
 }
 
 async function loadRatings() {
-  try {
-    const response = await fetch("api/bewertungen", { cache: "no-store" });
-    if (response.ok) {
-      const data = await response.json();
-      applyRatings(data.name, data.bewertungen);
-      ratingState.server = true;
-      await migrateLocalRatings();
-      return;
-    }
-  } catch {
-    ratingState.server = false;
-  }
-  try {
-    const response = await fetch(nutzerUrl);
-    if (response.ok) {
-      const data = await response.json();
-      const entry = data.nutzer && data.nutzer[data.aktuell];
-      applyRatings(data.aktuell, entry && entry.bewertungen);
-    }
-  } catch {
-    applyRatings(ratingState.name, {});
-  }
-  if (Object.keys(ratingState.bewertungen).length === 0) {
-    applyRatings(ratingState.name, readLocalRatings());
-  }
+  applyRatings(ratingState.name, readLocalRatings());
+  requestPersistentStorage();
 }
 
-async function migrateLocalRatings() {
-  if (Object.keys(ratingState.bewertungen).length > 0) return;
-  const local = readLocalRatings();
-  for (const [id, value] of Object.entries(local)) {
-    await saveLessonRating(id, value, { quiet: true });
+// Safari darf den Speicher ohne Nachfrage nicht zusichern. Die Anfrage schadet nicht und hilft, wo der Browser sie annimmt.
+function requestPersistentStorage() {
+  try {
+    navigator.storage?.persist?.().catch(() => {});
+  } catch {
+    // Ohne diese Funktion bleibt der Browser-Speicher wie er ist.
   }
 }
 
@@ -205,36 +181,113 @@ async function saveLessonRating(id, value, options = {}) {
     ? ratingState.bewertungen[id]
     : undefined;
   ratingState.bewertungen[id] = value;
-  if (ratingState.server) {
-    try {
-      const response = await fetch("api/bewertungen", {
-        method: "PUT",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ lektion: id, wert: value }),
-      });
-      if (response.ok) {
-        const data = await response.json();
-        applyRatings(data.name, data.bewertungen);
-        if (!options.quiet) announce(`Bewertung ${value} von 10, gespeichert für ${ratingState.name}.`);
-        return true;
-      }
-    } catch {
-      ratingState.server = false;
-    }
-    if (previous === undefined) delete ratingState.bewertungen[id];
-    else ratingState.bewertungen[id] = previous;
-  }
   try {
     const local = readLocalRatings();
     local[id] = value;
     localStorage.setItem(ratingStorageKey, JSON.stringify(local));
-    ratingState.bewertungen[id] = value;
   } catch {
+    if (previous === undefined) delete ratingState.bewertungen[id];
+    else ratingState.bewertungen[id] = previous;
     if (!options.quiet) announce("Die Bewertung konnte nicht gespeichert werden.");
     return false;
   }
   if (!options.quiet) announce(`Bewertung ${value} von 10.`);
-  return false;
+  return true;
+}
+
+function lastBackupText() {
+  const stamp = localStorage.getItem(backupStorageKey);
+  if (!stamp) return "Noch keine Sicherung.";
+  const date = new Date(stamp);
+  if (Number.isNaN(date.getTime())) return "Noch keine Sicherung.";
+  const days = Math.floor((Date.now() - date.getTime()) / 86400000);
+  const when = days <= 0 ? "heute" : days === 1 ? "gestern" : `vor ${days} Tagen`;
+  return `Letzte Sicherung: ${when}.`;
+}
+
+function exportRatings() {
+  const stand = new Date();
+  const payload = {
+    exportiert: stand.toISOString(),
+    name: ratingState.name,
+    bewertungen: cleanRatingMap(ratingState.bewertungen),
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2) + "\n"], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const day = stand.toISOString().slice(0, 10);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `italienisch-bewertungen-${day}.json`;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  localStorage.setItem(backupStorageKey, stand.toISOString());
+  announce("Sicherung gespeichert.");
+}
+
+async function importRatings(file) {
+  let incoming;
+  try {
+    const data = JSON.parse(await file.text());
+    incoming = cleanRatingMap(data && data.bewertungen);
+  } catch {
+    announce("Diese Datei konnte nicht gelesen werden.");
+    return;
+  }
+  if (Object.keys(incoming).length === 0) {
+    announce("Die Datei enthält keine Bewertungen.");
+    return;
+  }
+  const merged = { ...readLocalRatings(), ...incoming };
+  try {
+    localStorage.setItem(ratingStorageKey, JSON.stringify(merged));
+  } catch {
+    announce("Die Bewertungen konnten nicht übernommen werden.");
+    return;
+  }
+  applyRatings(ratingState.name, merged);
+  announce(`${Object.keys(incoming).length} Bewertungen übernommen.`);
+  renderHome();
+}
+
+function renderBackup() {
+  const section = document.createElement("section");
+  section.className = "backup";
+  section.setAttribute("aria-label", "Sicherung der Bewertungen");
+  const label = document.createElement("div");
+  label.className = "section-label";
+  label.textContent = "Sicherung";
+  const text = document.createElement("p");
+  text.className = "hint";
+  text.textContent = `Die Bewertungen liegen nur in diesem Browser. ${lastBackupText()}`;
+  const actions = document.createElement("div");
+  actions.className = "backup-actions";
+  const save = document.createElement("button");
+  save.type = "button";
+  save.className = "source-link";
+  save.textContent = "Bewertungen sichern";
+  save.addEventListener("click", () => {
+    exportRatings();
+    text.textContent = `Die Bewertungen liegen nur in diesem Browser. ${lastBackupText()}`;
+  });
+  const load = document.createElement("button");
+  load.type = "button";
+  load.className = "source-link";
+  load.textContent = "Sicherung einlesen";
+  const input = document.createElement("input");
+  input.type = "file";
+  input.accept = ".json,application/json";
+  input.hidden = true;
+  load.addEventListener("click", () => input.click());
+  input.addEventListener("change", () => {
+    const file = input.files && input.files[0];
+    if (file) importRatings(file);
+    input.value = "";
+  });
+  actions.append(save, load, input);
+  section.append(label, text, actions);
+  return section;
 }
 
 const ratingTones = [
@@ -514,7 +567,7 @@ function renderHome() {
   } else {
     ready.slice().sort(byRating).forEach((item) => list.append(lessonCard(item)));
   }
-  page.replaceChildren(hero, sortBar, list);
+  page.replaceChildren(hero, sortBar, list, renderBackup());
 }
 
 function mountBackButton() {
