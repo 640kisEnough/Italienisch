@@ -861,13 +861,24 @@ function italianVoices() {
   return speechSynthesis.getVoices().filter((voice) => (voice.lang || "").toLowerCase().startsWith("it"));
 }
 
+// Gleiche Kennungen kommen vor. Der Schlüssel zählt deshalb das Vorkommen mit.
+function voiceKeys(voices) {
+  const count = {};
+  return voices.map((voice) => {
+    const base = `${voice.name}|${voice.voiceURI}`;
+    count[base] = (count[base] || 0) + 1;
+    return `${base}|${count[base]}`;
+  });
+}
+
 function italianVoice() {
   const saved = localStorage.getItem(voiceStorageKey);
-  const chosen = saved ? italianVoices().find((voice) => voice.voiceURI === saved) : null;
-  if (chosen) return chosen;
-  const voices = speechSynthesis.getVoices();
-  return voices.find((voice) => voice.localService && (voice.lang || "").toLowerCase().startsWith("it"))
-    || voices.find((voice) => (voice.lang || "").toLowerCase().startsWith("it"))
+  const voices = italianVoices();
+  const index = saved ? voiceKeys(voices).indexOf(saved) : -1;
+  if (index >= 0) return voices[index];
+  const all = speechSynthesis.getVoices();
+  return all.find((voice) => voice.localService && (voice.lang || "").toLowerCase().startsWith("it"))
+    || all.find((voice) => (voice.lang || "").toLowerCase().startsWith("it"))
     || null;
 }
 
@@ -900,13 +911,14 @@ function renderVoice() {
       return;
     }
     select.disabled = false;
-    voices.forEach((voice) => {
+    const keys = voiceKeys(voices);
+    voices.forEach((voice, index) => {
       seen[voice.name] = (seen[voice.name] || 0) + 1;
       const option = document.createElement("option");
-      option.value = voice.voiceURI;
+      option.value = keys[index];
       const number = counts[voice.name] > 1 ? ` ${seen[voice.name]}` : "";
       option.textContent = `${voice.name}${number} (${voice.lang})`;
-      if (voice.voiceURI === current) option.selected = true;
+      if (keys[index] === current) option.selected = true;
       select.append(option);
     });
   };
@@ -917,7 +929,8 @@ function renderVoice() {
   });
   select.addEventListener("change", () => {
     localStorage.setItem(voiceStorageKey, select.value);
-    const chosen = italianVoices().find((voice) => voice.voiceURI === select.value);
+    const list = italianVoices();
+    const chosen = list[voiceKeys(list).indexOf(select.value)];
     announce(`Stimme ${chosen ? chosen.name : ""} gewählt.`);
   });
   const refresh = document.createElement("button");
