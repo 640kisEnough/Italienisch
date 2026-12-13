@@ -663,7 +663,7 @@ function phraseListenButton(phrase, index, tempo) {
   button.dataset.speak = phrase.italian;
   button.dataset.sentenceNumber = String(index + 1);
   button.dataset.tempo = tempo;
-  button.dataset.rate = slow ? "0.7" : "1";
+  button.dataset.rate = slow ? "0.6" : "1";
   button.setAttribute("aria-pressed", "false");
   button.setAttribute("aria-label", phraseListenLabel(button, true));
   button.title = slow ? "Verlangsamt" : "Normal";
