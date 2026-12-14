@@ -2023,7 +2023,6 @@ function oralTask() {
 
 function chatHint() {
   const provider = oralProvider();
-  if (provider.inPage) return "Mündlich startet hier ein Sprachgespräch mit Claude. Tippe auf Sprechen und sag deinen Satz auf Italienisch.";
   const base = chatHintBase();
   return provider.temporary ? base : base.replace("einen temporären Chat", `einen neuen Chat bei ${provider.name}`);
 }
@@ -2087,13 +2086,14 @@ function teacherLines() {
 
 // Der Knopf „Mündlich“ öffnet wahlweise ChatGPT oder Claude. Die Wahl steht in den Einstellungen.
 const oralProviders = {
-  chatgpt: { name: "ChatGPT", label: "ChatGPT (eigene App)", temporary: true },
-  claude: { name: "Claude", label: "Claude (eigene App)", temporary: false },
-  "claude-seite": { name: "Claude", label: "Claude hier in der Seite", temporary: false, inPage: true },
+  chatgpt: { name: "ChatGPT", temporary: true },
+  claude: { name: "Claude", temporary: false },
 };
 
 function oralProviderId() {
   const value = storageGet(syncedSettings.muendlich);
+  // „claude-seite“ gab es kurz als Sprachgespräch in der Seite; es zählt jetzt als Claude.
+  if (value === "claude-seite") return "claude";
   return value in oralProviders ? value : "chatgpt";
 }
 
@@ -2109,7 +2109,7 @@ function claudeUrl() {
 }
 
 function oralUrl() {
-  return oralProviderId() === "chatgpt" ? chatGptUrl() : claudeUrl();
+  return oralProviderId() === "claude" ? claudeUrl() : chatGptUrl();
 }
 
 function renderOralProvider() {
@@ -2121,25 +2121,21 @@ function renderOralProvider() {
   label.textContent = "Mündlich";
   const text = document.createElement("p");
   text.className = "hint";
-  text.textContent = "Der Knopf „Mündlich“ in den Lektionen startet ein Gespräch, das das Kapitel schon kennt. ChatGPT und Claude (eigene App) öffnen einen Chat, in dem du das Gespräch selbst startest, zum Beispiel mit dem Sprachmodus. ChatGPT öffnet dabei einen temporären Chat. „Claude hier in der Seite“ führt das Gespräch direkt hier: Du sprichst Italienisch, Claude antwortet und die gewählte Stimme liest vor. Dafür braucht die Seite einen eigenen Anthropic-API-Schlüssel; jede Antwort kostet etwas API-Guthaben.";
+  text.textContent = "Der Knopf „Mündlich“ in den Lektionen öffnet einen Chat, der das Kapitel schon kennt. Dort das Gespräch selbst starten, zum Beispiel mit dem Sprachmodus der App. ChatGPT öffnet einen temporären Chat. Claude öffnet einen neuen Chat in deinem Claude-Konto.";
   const select = document.createElement("select");
   select.setAttribute("aria-label", "Mündlich üben mit");
   Object.entries(oralProviders).forEach(([id, provider]) => {
     const option = document.createElement("option");
     option.value = id;
-    option.textContent = provider.label;
+    option.textContent = provider.name;
     select.append(option);
   });
   select.value = oralProviderId();
-  const keyBox = renderClaudeKey();
-  const paintKey = () => { keyBox.hidden = select.value !== "claude-seite"; };
   select.addEventListener("change", () => {
     saveSetting("muendlich", select.value);
-    paintKey();
-    announce(`Mündlich mit ${oralProvider().label}.`);
+    announce(`Mündlich mit ${oralProvider().name}.`);
   });
-  paintKey();
-  section.append(label, text, select, keyBox);
+  section.append(label, text, select);
   return section;
 }
 
@@ -2169,7 +2165,13 @@ function renderChatHandoff() {
   const hint = document.createElement("p");
   hint.className = "hint";
   hint.textContent = chatHint();
-  box.append(heading, hint, oralButton());
+  const voice = document.createElement("a");
+  voice.className = "grok-account";
+  voice.href = oralUrl();
+  voice.target = "_blank";
+  voice.rel = "noopener";
+  voice.textContent = "Mündlich";
+  box.append(heading, hint, voice);
   return box;
 }
 
@@ -2243,12 +2245,18 @@ function renderGrok() {
   heading.textContent = "Üben mit OpenAI";
   const hint = document.createElement("p");
   hint.className = "hint";
-  hint.textContent = `OpenAI kennt dieses Kapitel und korrigiert dich im Text. ${chatHint().replace("selbst absenden", "absenden")}`;
+  hint.textContent = `OpenAI kennt dieses Kapitel und korrigiert dich. ${chatHint().replace("selbst absenden", "absenden")}`;
   const openKey = document.createElement("button");
   openKey.type = "button";
   openKey.className = "grok-account";
   openKey.textContent = "Schlüssel";
-  const voice = oralButton();
+  const voice = document.createElement("a");
+  voice.className = "grok-account";
+  voice.href = oralUrl();
+  voice.target = "_blank";
+  voice.rel = "noopener";
+  voice.textContent = "Mündlich";
+  voice.title = `Mündlich mit ${oralProvider().name}`;
   const toolRow = document.createElement("div");
   toolRow.className = "grok-actions";
   toolRow.append(openKey, voice);
@@ -2464,483 +2472,6 @@ function renderGrok() {
   box.append(heading, hint, toolRow, log, compose, keyDialog);
   refreshKey();
   return box;
-}
-
-// Sprachgespräch mit Claude direkt in der Seite.
-// Die Seite ruft die Anthropic-API aus dem Browser auf. Der Schlüssel liegt nur im localStorage dieses Geräts
-// (und auf Wunsch in Safaris Passwörtern). Er steht nie im Code, im Repository oder im Gist.
-const claudeKeyName = "italienisch-anthropic-key";
-const claudeModel = "claude-opus-5-5";
-const claudeHistory = [];
-
-function claudeKey() {
-  return storageGet(claudeKeyName).trim().replace(/^["']|["']$/g, "");
-}
-
-const claudeReplySchema = {
-  type: "object",
-  properties: {
-    italienisch: { type: "string", description: "Deine Antwort auf Italienisch, ein bis zwei kurze Sätze. Wird mit italienischer Stimme vorgelesen." },
-    aussprache: { type: "string", description: "Deutsche Lautstütze zu italienisch, betonte Silbe in GROSSBUCHSTABEN." },
-    deutsch: { type: "string", description: "Deutsche Übersetzung von italienisch." },
-    hinweis: { type: "string", description: "Kurze Korrektur oder Hilfe auf Deutsch. Leer, wenn nichts zu sagen ist." },
-  },
-  required: ["italienisch", "aussprache", "deutsch", "hinweis"],
-  additionalProperties: false,
-};
-
-function claudeTalkSystemPrompt() {
-  return [
-    grokSystemPrompt(),
-    oralTask(),
-    [
-      "Dies ist ein Sprachgespräch. Der Lernende spricht, eine Spracherkennung (Italienisch) schreibt es auf. Kleine Erkennungsfehler wie fehlende Akzente, Groß- und Kleinschreibung oder Satzzeichen nicht korrigieren.",
-      "Antworte immer im vorgegebenen JSON-Format.",
-      "Im Feld italienisch steht nur Italienisch, ohne Lautstütze und ohne Deutsch, denn es wird mit einer italienischen Stimme vorgelesen. Halte es kurz und ende meist mit einer Frage oder Aufforderung, damit das Gespräch weitergeht.",
-      "Korrekturen und Erklärungen gehören auf Deutsch in das Feld hinweis.",
-    ].join("\n"),
-  ].join("\n\n");
-}
-
-function claudeFailure(status, data) {
-  const detail = data && data.error && typeof data.error.message === "string" ? data.error.message : "";
-  if (status === 401) return "Claude kennt diesen Schlüssel nicht. Bitte prüfen oder neu eintragen.";
-  if (status === 403) return `Der Schlüssel darf das nicht. ${detail}`.trim();
-  if (status === 429) return "Zu viele Anfragen in kurzer Zeit. Bitte gleich noch einmal versuchen.";
-  if (status === 529 || status === 503) return "Claude ist gerade überlastet. Bitte gleich noch einmal versuchen.";
-  if (/credit balance/i.test(detail)) return "Das API-Guthaben ist aufgebraucht. Unter platform.claude.com Guthaben aufladen.";
-  return detail ? `Claude ${status}: ${detail.replace(/sk-ant-[A-Za-z0-9_-]+/g, "sk-ant-…").slice(0, 280)}` : `Claude antwortet mit Fehler ${status}.`;
-}
-
-async function askClaude(text) {
-  const key = claudeKey();
-  if (!key) throw new Error("Bitte zuerst einen Anthropic-API-Schlüssel eintragen.");
-  const messages = [...claudeHistory, { role: "user", content: text }];
-  let response;
-  try {
-    response = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: {
-        "content-type": "application/json",
-        "x-api-key": key,
-        "anthropic-version": "2026-10-21",
-        "anthropic-beta": "server-side-fallback-2026-07-01",
-        // Ohne diesen Header lehnt die API Aufrufe direkt aus dem Browser ab (CORS).
-        "anthropic-dangerous-direct-browser-access": "true",
-      },
-      body: JSON.stringify({
-        model: claudeModel,
-        max_tokens: 4000,
-        system: claudeTalkSystemPrompt(),
-        messages,
-        cache_control: { type: "ephemeral" },
-        output_config: { effort: "low", format: { type: "json_schema", schema: claudeReplySchema } },
-        fallbacks: "default",
-      }),
-    });
-  } catch {
-    throw new Error("Keine Verbindung zu Claude.");
-  }
-  const data = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(claudeFailure(response.status, data));
-  if (data.stop_reason === "refusal") throw new Error("Claude hat diese Antwort abgelehnt. Bitte anders formulieren.");
-  const content = Array.isArray(data.content) ? data.content : [];
-  const raw = content.filter((block) => block.type === "text").map((block) => block.text).join("");
-  let reply;
-  try {
-    reply = JSON.parse(raw);
-  } catch {
-    reply = { italienisch: "", aussprache: "", deutsch: "", hinweis: raw.trim() };
-  }
-  if (!reply.italienisch && !reply.hinweis) throw new Error("Claude hat keine Antwort geschickt.");
-  // Die Antwort geht unverändert (mit Denkblöcken) in den Verlauf zurück, wie es die API verlangt.
-  claudeHistory.push({ role: "user", content: text }, { role: "assistant", content });
-  return reply;
-}
-
-// Safari spielt Sprache erst ab, nachdem die Seite einmal bei einem Fingertipp gesprochen hat.
-function unlockSpeech() {
-  if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") return;
-  const silent = new SpeechSynthesisUtterance(" ");
-  silent.volume = 0;
-  speechSynthesis.speak(silent);
-}
-
-function speakItalian(text, onDone = () => {}) {
-  if (!text || !("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
-    onDone();
-    return;
-  }
-  const voice = italianVoice();
-  if (!voice) {
-    announce("Keine italienische Stimme gefunden. Die Antwort steht im Text.");
-    onDone();
-    return;
-  }
-  speakGeneration += 1;
-  speechSynthesis.cancel();
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = "it-IT";
-  utterance.voice = voice;
-  activeUtterance = utterance;
-  utterance.onend = onDone;
-  utterance.onerror = onDone;
-  speechSynthesis.speak(utterance);
-}
-
-function speechRecognitionClass() {
-  return window.SpeechRecognition || window.webkitSpeechRecognition || null;
-}
-
-// Eingabefeld für den Schlüssel, als Passwort markiert wie der GitHub-Token,
-// damit Safari ihn in „Passwörter“ sichern und mit Face ID wieder einsetzen kann.
-function renderClaudeKey(onChange = () => {}) {
-  const box = document.createElement("div");
-  box.className = "claude-key";
-  const status = document.createElement("p");
-  status.className = "hint";
-  const form = document.createElement("form");
-  form.className = "grok-key";
-  form.action = "#";
-  form.method = "post";
-  const account = document.createElement("input");
-  account.type = "text";
-  account.name = "username";
-  account.autocomplete = "username";
-  account.value = "Italienisch Anthropic-Schlüssel";
-  account.readOnly = true;
-  account.tabIndex = -1;
-  account.className = "gist-account";
-  account.setAttribute("aria-hidden", "true");
-  const field = document.createElement("input");
-  field.type = "password";
-  field.name = "password";
-  field.autocomplete = "current-password";
-  field.spellcheck = false;
-  field.setAttribute("autocapitalize", "off");
-  field.placeholder = "sk-ant-…";
-  field.setAttribute("aria-label", "Anthropic-API-Schlüssel");
-  const save = document.createElement("button");
-  save.type = "submit";
-  save.textContent = "Speichern";
-  form.append(account, field, save);
-  const help = document.createElement("p");
-  help.className = "hint";
-  const link = document.createElement("a");
-  link.href = "https://platform.claude.com/settings/keys";
-  link.target = "_blank";
-  link.rel = "noopener noreferrer";
-  link.textContent = "platform.claude.com";
-  help.append("Den Schlüssel legst du unter ", link, " an (eigenes API-Konto mit Guthaben, getrennt vom Claude-Abo). Er bleibt auf diesem Gerät und kommt nicht ins Gist.");
-  const remove = document.createElement("button");
-  remove.type = "button";
-  remove.className = "source-link";
-  remove.textContent = "Schlüssel entfernen";
-
-  function paint() {
-    const on = Boolean(claudeKey());
-    status.textContent = on ? "Ein Anthropic-Schlüssel ist auf diesem Gerät gespeichert." : "Für das Sprachgespräch braucht die Seite einen Anthropic-API-Schlüssel.";
-    form.hidden = on;
-    help.hidden = on;
-    remove.hidden = !on;
-  }
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const value = field.value.trim().replace(/^["']|["']$/g, "");
-    if (!value) return;
-    storageSet(claudeKeyName, value);
-    if (!claudeKey()) {
-      status.textContent = "Dieser Browser speichert den Schlüssel hier nicht.";
-      return;
-    }
-    field.value = "";
-    announce("Schlüssel gespeichert.");
-    paint();
-    onChange();
-  });
-  remove.addEventListener("click", () => {
-    storageSet(claudeKeyName, "");
-    announce("Schlüssel entfernt.");
-    paint();
-    onChange();
-  });
-  paint();
-  box.append(status, form, help, remove);
-  return box;
-}
-
-let claudeTalkDialog = null;
-
-function openClaudeTalk(opener) {
-  if (!claudeTalkDialog) claudeTalkDialog = buildClaudeTalk();
-  claudeTalkDialog.open(opener);
-}
-
-function buildClaudeTalk() {
-  const dialogBox = document.createElement("dialog");
-  dialogBox.className = "key-dialog claude-talk";
-  dialogBox.setAttribute("aria-labelledby", "claudeTalkTitle");
-  const head = document.createElement("div");
-  head.className = "pop-head";
-  const intro = document.createElement("div");
-  const label = document.createElement("div");
-  label.className = "section-label";
-  label.textContent = "Mündlich";
-  const title = document.createElement("h2");
-  title.id = "claudeTalkTitle";
-  title.tabIndex = -1;
-  title.textContent = "Gespräch mit Claude";
-  intro.append(label, title);
-  const close = document.createElement("button");
-  close.type = "button";
-  close.className = "close";
-  close.setAttribute("aria-label", "Schließen");
-  close.textContent = "×";
-  head.append(intro, close);
-  const body = document.createElement("div");
-  body.className = "pop-body";
-  const keyArea = document.createElement("div");
-  const log = document.createElement("div");
-  log.className = "grok-log";
-  log.setAttribute("role", "log");
-  log.setAttribute("aria-live", "polite");
-  const heard = document.createElement("p");
-  heard.className = "hint claude-heard";
-  heard.lang = "it";
-  const talk = document.createElement("button");
-  talk.type = "button";
-  talk.className = "grok-send claude-mic";
-  const compose = document.createElement("form");
-  compose.className = "grok-compose";
-  const field = document.createElement("input");
-  field.type = "text";
-  field.lang = "it";
-  field.placeholder = "Oder hier tippen";
-  field.setAttribute("aria-label", "Dein Satz an Claude");
-  const actions = document.createElement("div");
-  actions.className = "grok-actions";
-  const send = document.createElement("button");
-  send.type = "submit";
-  send.className = "grok-send";
-  send.textContent = "Senden";
-  const repeat = document.createElement("button");
-  repeat.type = "button";
-  repeat.className = "grok-clear";
-  repeat.textContent = "Nochmal hören";
-  const restart = document.createElement("button");
-  restart.type = "button";
-  restart.className = "grok-clear";
-  restart.textContent = "Neu beginnen";
-  actions.append(send, repeat, restart);
-  compose.append(field, actions);
-  body.append(keyArea, log, heard, talk, compose);
-  dialogBox.append(head, body);
-  document.body.append(dialogBox);
-
-  const Recognition = speechRecognitionClass();
-  let recognition = null;
-  let listening = false;
-  let busy = false;
-  let lastItalian = "";
-  let opener = null;
-
-  function paint() {
-    const hasKey = Boolean(claudeKey());
-    keyArea.hidden = hasKey;
-    log.hidden = !hasKey;
-    compose.hidden = !hasKey;
-    talk.hidden = !hasKey || !Recognition;
-    heard.hidden = !hasKey;
-    talk.textContent = listening ? "Ich höre zu … (tippen zum Beenden)" : busy ? "Claude antwortet …" : "Sprechen";
-    talk.disabled = busy;
-    send.disabled = busy || listening;
-    field.disabled = busy;
-    repeat.disabled = !lastItalian;
-    talk.setAttribute("aria-pressed", String(listening));
-  }
-
-  function addLine(role, reply) {
-    const line = document.createElement("div");
-    line.className = `grok-line ${role}`;
-    const who = document.createElement("span");
-    who.className = "grok-who";
-    who.textContent = role === "user" ? "Du" : role === "error" ? "Hinweis" : "Claude";
-    line.append(who);
-    if (typeof reply === "string") {
-      const text = document.createElement("span");
-      text.textContent = reply;
-      if (role === "user") text.lang = "it";
-      line.append(text);
-    } else {
-      [["italienisch", "claude-it", "it"], ["aussprache", "claude-pron", "de"], ["deutsch", "claude-de", "de"], ["hinweis", "claude-note", "de"]]
-        .forEach(([fieldName, className, lang]) => {
-          if (!reply[fieldName]) return;
-          const part = document.createElement("span");
-          part.className = className;
-          part.lang = lang;
-          part.textContent = reply[fieldName];
-          line.append(part);
-        });
-    }
-    log.append(line);
-    log.scrollTop = log.scrollHeight;
-    return line;
-  }
-
-  async function sendText(text) {
-    if (!text || busy) return;
-    if (text !== "__start__") addLine("user", text);
-    busy = true;
-    paint();
-    const pending = addLine("assistant", "…");
-    try {
-      const prompt = text === "__start__" ? "Ciao! Fangen wir an." : text;
-      const reply = await askClaude(prompt);
-      pending.remove();
-      addLine("assistant", reply);
-      lastItalian = reply.italienisch || "";
-      busy = false;
-      paint();
-      speakItalian(lastItalian);
-    } catch (error) {
-      pending.remove();
-      addLine("error", error instanceof Error ? error.message : "Claude hat nicht geantwortet.");
-      busy = false;
-      paint();
-    }
-  }
-
-  function startListening() {
-    if (!Recognition || busy) return;
-    if ("speechSynthesis" in window) speechSynthesis.cancel();
-    recognition = new Recognition();
-    recognition.lang = "it-IT";
-    recognition.interimResults = true;
-    recognition.continuous = false;
-    recognition.maxAlternatives = 1;
-    let finalText = "";
-    heard.textContent = "";
-    recognition.onresult = (event) => {
-      let interim = "";
-      for (let i = event.resultIndex; i < event.results.length; i += 1) {
-        const result = event.results[i];
-        if (result.isFinal) finalText += result[0].transcript;
-        else interim += result[0].transcript;
-      }
-      heard.textContent = (finalText + interim).trim();
-    };
-    recognition.onerror = (event) => {
-      if (event.error === "not-allowed" || event.error === "service-not-allowed") {
-        heard.textContent = "Kein Zugriff aufs Mikrofon. In Safari unter aA → Website-Einstellungen das Mikrofon erlauben, oder unten tippen.";
-      } else if (event.error === "no-speech") {
-        heard.textContent = "Nichts gehört. Noch einmal auf Sprechen tippen.";
-      } else if (event.error !== "aborted") {
-        heard.textContent = "Die Spracherkennung hat nicht geklappt. Noch einmal versuchen oder unten tippen.";
-      }
-    };
-    recognition.onend = () => {
-      listening = false;
-      recognition = null;
-      const text = (finalText || heard.textContent || "").trim();
-      paint();
-      if (finalText.trim()) {
-        heard.textContent = "";
-        sendText(text);
-      }
-    };
-    listening = true;
-    paint();
-    try {
-      recognition.start();
-    } catch {
-      listening = false;
-      recognition = null;
-      paint();
-    }
-  }
-
-  talk.addEventListener("click", () => {
-    unlockSpeech();
-    if (listening && recognition) {
-      recognition.stop();
-      return;
-    }
-    startListening();
-  });
-  compose.addEventListener("submit", (event) => {
-    event.preventDefault();
-    unlockSpeech();
-    const text = field.value.trim();
-    if (!text) return;
-    field.value = "";
-    sendText(text);
-  });
-  repeat.addEventListener("click", () => speakItalian(lastItalian));
-  restart.addEventListener("click", () => {
-    unlockSpeech();
-    if (recognition) recognition.abort();
-    claudeHistory.splice(0, claudeHistory.length);
-    log.replaceChildren();
-    lastItalian = "";
-    sendText("__start__");
-  });
-  close.addEventListener("click", () => dialogBox.close());
-  dialogBox.addEventListener("click", (event) => {
-    if (event.target !== dialogBox) return;
-    const rect = dialogBox.getBoundingClientRect();
-    const inside = event.clientX >= rect.left && event.clientX <= rect.right
-      && event.clientY >= rect.top && event.clientY <= rect.bottom;
-    if (!inside) dialogBox.close();
-  });
-  dialogBox.addEventListener("close", () => {
-    if (recognition) recognition.abort();
-    if ("speechSynthesis" in window) speechSynthesis.cancel();
-    if (opener) window.setTimeout(() => opener.focus(), 0);
-  });
-
-  function begin() {
-    paint();
-    if (claudeKey() && !claudeHistory.length && !busy) sendText("__start__");
-  }
-
-  keyArea.append(renderClaudeKey(begin));
-  if (!Recognition) {
-    const note = document.createElement("p");
-    note.className = "hint";
-    note.textContent = "Dieser Browser bietet keine Spracherkennung an. Du kannst unten tippen; Claude antwortet trotzdem mit Stimme.";
-    body.prepend(note);
-  }
-
-  return {
-    open(from) {
-      opener = from || null;
-      unlockSpeech();
-      if (!dialogBox.open) dialogBox.showModal();
-      title.focus();
-      begin();
-    },
-  };
-}
-
-// Der Knopf „Mündlich“: ein Link zu ChatGPT oder Claude, oder bei „Claude hier in der Seite“ ein Knopf fürs Gespräch.
-function oralButton() {
-  if (oralProviderId() === "claude-seite") {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "grok-account";
-    button.textContent = "Mündlich";
-    button.title = "Sprachgespräch mit Claude";
-    button.addEventListener("click", () => openClaudeTalk(button));
-    return button;
-  }
-  const link = document.createElement("a");
-  link.className = "grok-account";
-  link.href = oralUrl();
-  link.target = "_blank";
-  link.rel = "noopener";
-  link.textContent = "Mündlich";
-  link.title = `Mündlich mit ${oralProvider().name}`;
-  return link;
 }
 
 function renderPronounLesson() {

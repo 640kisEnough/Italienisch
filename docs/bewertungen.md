@@ -36,9 +36,9 @@ Ablauf:
 
 Einstellungen im Gist:
 
-- Dasselbe Gist sichert auch die Einstellungen: die gewählte Stimme (`italienisch-stimme`), die Sortierung der Übersicht (`italienisch-sortierung`) und mit wem „Mündlich“ üben soll (`italienisch-muendlich`: `chatgpt`, `claude` oder `claude-seite`).
+- Dasselbe Gist sichert auch die Einstellungen: die gewählte Stimme (`italienisch-stimme`), die Sortierung der Übersicht (`italienisch-sortierung`) und mit wem „Mündlich“ üben soll (`italienisch-muendlich`, `chatgpt` oder `claude`).
 - Jede Einstellung hat einen eigenen Zeitstempel (`italienisch-einstellungen-zeit`). Beim Abgleich gewinnt pro Einstellung die jüngere Änderung. Hat keine Seite einen Zeitstempel, gilt das Gist.
-- Tokens und Schlüssel (GitHub-Token, OpenAI- und Anthropic-Schlüssel) stehen nie im Gist.
+- Tokens und Schlüssel stehen nie im Gist.
 
 Gist-Format:
 

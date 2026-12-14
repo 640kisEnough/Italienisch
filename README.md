@@ -16,13 +16,7 @@ Beim Üben bleiben die deutsche Übersetzung und die Aussprache sichtbar. Italie
 
 ## Mündlich üben
 
-Der Knopf „Mündlich“ in einer Lektion startet ein Gespräch, das das Kapitel schon kennt. Die Wahl steht auf der Übersicht unter „Einstellungen“ → „Mündlich“ und wird mit der automatischen Sicherung zwischen den Geräten abgeglichen:
-
-- **ChatGPT (eigene App)**: öffnet einen temporären Chat bei ChatGPT.
-- **Claude (eigene App)**: öffnet einen neuen Chat bei Claude (`claude.ai/new?q=…`).
-- **Claude hier in der Seite**: Sprachgespräch direkt in der Seite. „Sprechen“ nimmt einen Satz über die Spracherkennung des Browsers auf (`it-IT`), die Seite schickt ihn an die Anthropic-API (Modell `claude-opus-5-5`, Aufwand `low`, Antwort als JSON mit Italienisch, Aussprache, Deutsch und Hinweis), und die gewählte Stimme liest den italienischen Teil vor. Ohne Spracherkennung lässt sich tippen.
-
-Für „Claude hier in der Seite“ braucht es einen eigenen API-Schlüssel von https://platform.claude.com/settings/keys (API-Konto mit Guthaben, getrennt vom Claude-Abo). Er liegt nur im `localStorage` des Geräts (`italienisch-anthropic-key`) und ist wie der GitHub-Token als Passwortfeld markiert, damit Safari ihn in „Passwörter“ sichert. Er steht nie im Code, im Repository oder im Gist. Die Seite ruft die API direkt aus dem Browser auf; dafür setzt sie den Header `anthropic-dangerous-direct-browser-access: true`. Wer das entsperrte Gerät hat, kann den Schlüssel auslesen; ein Ausgabenlimit in der Claude-Konsole begrenzt den Schaden.
+Der Knopf „Mündlich“ in einer Lektion öffnet einen Chat, der das Kapitel schon kennt, wahlweise bei ChatGPT (temporärer Chat) oder bei Claude (`claude.ai/new?q=…`, neuer Chat im eigenen Konto). Die Wahl steht auf der Übersicht unter „Einstellungen“ → „Mündlich“ und wird mit der automatischen Sicherung zwischen den Geräten abgeglichen.
 
 ## Neue Lektion hinzufügen
 
