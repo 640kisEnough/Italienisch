@@ -694,6 +694,46 @@ button:focus-visible {
   text-transform: uppercase;
 }
 
+.claude-talk .grok-compose input {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.claude-talk .grok-compose { margin-top: 12px; }
+
+.claude-talk .grok-log { max-height: 45vh; }
+
+.claude-mic {
+  display: block;
+  width: 100%;
+  min-height: 56px;
+  margin-top: 8px;
+  font-size: 1.05rem;
+}
+
+.claude-mic[aria-pressed="true"] { background: var(--deep); }
+
+.claude-mic:disabled { opacity: 0.7; cursor: default; }
+
+.claude-heard { min-height: 1.4em; margin: 10px 0 0; }
+
+.claude-it { display: block; font-size: 1.1rem; font-weight: 700; }
+
+.claude-pron { display: block; color: var(--muted); }
+
+.claude-de { display: block; }
+
+.claude-note { display: block; margin-top: 6px; font-style: italic; }
+
+
+
+.claude-key { margin-top: 10px; }
+
 .vocab { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
 .vocab-card {
@@ -837,7 +877,7 @@ button.source-link {
 
 button.source-link:disabled { color: var(--muted); text-decoration: none; cursor: default; }
 
-.voice select { display: block; max-width: 100%; margin: 6px 0 2px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: white; font: inherit; }
+.voice select, .oral-provider select { display: block; max-width: 100%; margin: 6px 0 2px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: white; font: inherit; }
 
 .origin {
   margin-top: 8px;
