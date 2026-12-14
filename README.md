@@ -12,7 +12,7 @@ Die Übersicht ist `index.html`. Ein Kapitel öffnet sich als `index.html?kapite
 4. Auf ein Wort tippen, wenn Artikel, Form oder Herkunft unklar sind.
 5. Dieselben Sätze in einem kurzen Rollenspiel noch einmal verwenden. Neue Varianten nur ergänzen, wenn das Gespräch sie braucht.
 
-Beim Üben bleiben die deutsche Übersetzung und die Aussprache sichtbar. Italienisch in Vokabeln und Grammatik bleibt sichtbar. Die Seite speichert nichts und hat kein Konto.
+Beim Üben bleiben die deutsche Übersetzung und die Aussprache sichtbar. Italienisch in Vokabeln und Grammatik bleibt sichtbar. Die Seite hat kein Konto. Bewertungen liegen im Browser und lassen sich automatisch in ein privates GitHub Gist sichern (siehe `docs/bewertungen.md`).
 
 ## Neue Lektion hinzufügen
 

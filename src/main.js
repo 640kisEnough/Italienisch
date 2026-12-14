@@ -120,6 +120,7 @@ function mountReloadButton() {
 
 const ratingStorageKey = "italienisch-bewertung";
 const backupStorageKey = "italienisch-sicherung";
+const ratingTimeStorageKey = "italienisch-bewertung-zeit";
 
 const ratingState = {
   name: "NLM",
@@ -141,6 +142,31 @@ function readLocalRatings() {
   } catch {
     return {};
   }
+}
+
+function cleanTimeMap(times) {
+  const clean = {};
+  if (!times || typeof times !== "object") return clean;
+  for (const [id, value] of Object.entries(times)) {
+    if (typeof value === "string" && !Number.isNaN(Date.parse(value))) clean[id] = value;
+  }
+  return clean;
+}
+
+function readLocalTimes() {
+  try {
+    return cleanTimeMap(JSON.parse(localStorage.getItem(ratingTimeStorageKey) || "{}"));
+  } catch {
+    return {};
+  }
+}
+
+function writeLocalTimes(ids, stamp) {
+  const times = readLocalTimes();
+  ids.forEach((id) => {
+    times[id] = stamp;
+  });
+  localStorage.setItem(ratingTimeStorageKey, JSON.stringify(times));
 }
 
 function applyRatings(name, bewertungen) {
@@ -177,6 +203,7 @@ async function saveLessonRating(id, value, options = {}) {
     const local = readLocalRatings();
     local[id] = value;
     localStorage.setItem(ratingStorageKey, JSON.stringify(local));
+    writeLocalTimes([id], new Date().toISOString());
   } catch {
     if (previous === undefined) delete ratingState.bewertungen[id];
     else ratingState.bewertungen[id] = previous;
@@ -184,6 +211,7 @@ async function saveLessonRating(id, value, options = {}) {
     return false;
   }
   if (!options.quiet) announce(`Bewertung ${value} von 10.`);
+  scheduleGistSync();
   return true;
 }
 
@@ -234,6 +262,7 @@ async function importRatings(file) {
   const merged = { ...readLocalRatings(), ...incoming };
   try {
     localStorage.setItem(ratingStorageKey, JSON.stringify(merged));
+    writeLocalTimes(Object.keys(incoming), new Date().toISOString());
   } catch {
     announce("Die Bewertungen konnten nicht übernommen werden.");
     return;
@@ -241,6 +270,395 @@ async function importRatings(file) {
   applyRatings(ratingState.name, merged);
   announce(`${Object.keys(incoming).length} Bewertungen übernommen.`);
   renderHome();
+  scheduleGistSync(0);
+}
+
+// Automatische Sicherung in ein privates GitHub Gist.
+// Der Token bleibt im localStorage dieses Geräts. Er steht nie im Code oder im Repository.
+const gistTokenKey = "italienisch-github-token";
+const gistIdKey = "italienisch-gist-id";
+const gistStampKey = "italienisch-gist-stand";
+const gistPendingKey = "italienisch-gist-offen";
+const gistFileName = "italienisch-bewertungen.json";
+const gistApi = "https://api.github.com";
+const gistState = { timer: null, running: null, again: false, message: "", error: false, listeners: new Set() };
+
+function storageGet(key) {
+  try {
+    return localStorage.getItem(key) || "";
+  } catch {
+    return "";
+  }
+}
+
+function storageSet(key, value) {
+  try {
+    if (value) localStorage.setItem(key, value);
+    else localStorage.removeItem(key);
+  } catch {
+    // Ohne Speicher bleibt nur dieser Seitenaufruf.
+  }
+}
+
+function gistToken() {
+  return storageGet(gistTokenKey).trim();
+}
+
+function gistStatusText() {
+  if (!gistToken()) return gistState.error ? gistState.message : "Automatische Sicherung ist aus.";
+  if (gistState.message) return gistState.message;
+  const stamp = storageGet(gistStampKey);
+  const date = stamp ? new Date(stamp) : null;
+  if (!date || Number.isNaN(date.getTime())) return "Automatische Sicherung ist an.";
+  const time = date.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
+  const days = Math.floor((new Date().setHours(0, 0, 0, 0) - new Date(date).setHours(0, 0, 0, 0)) / 86400000);
+  const day = days <= 0 ? "heute" : days === 1 ? "gestern" : date.toLocaleDateString("de-DE");
+  return `Automatisch gesichert: ${day}, ${time} Uhr.`;
+}
+
+function setGistStatus(message, error = false) {
+  gistState.message = message;
+  gistState.error = error;
+  gistState.listeners.forEach((listener) => listener());
+}
+
+class GistError extends Error {
+  constructor(message, status) {
+    super(message);
+    this.status = status;
+  }
+}
+
+async function gistRequest(path, options = {}) {
+  const token = gistToken();
+  if (!token) throw new GistError("Kein Token eingetragen.", 0);
+  let response;
+  try {
+    response = await fetch(`${gistApi}${path}`, {
+      ...options,
+      cache: "no-store",
+      headers: {
+        Accept: "application/vnd.github+json",
+        Authorization: `Bearer ${token}`,
+        ...(options.body ? { "Content-Type": "application/json" } : {}),
+      },
+    });
+  } catch {
+    throw new GistError("Keine Verbindung zu GitHub. Die Sicherung wird nachgeholt.", 0);
+  }
+  if (response.status === 401) throw new GistError("GitHub kennt diesen Token nicht oder er ist abgelaufen. Bitte neu eintragen.", 401);
+  if (response.status === 403) throw new GistError("Der Token darf keine Gists bearbeiten. Bei GitHub „Gists: Read and write“ erlauben.", 403);
+  if (response.status === 404) throw new GistError("Die Gist-Datei wurde nicht gefunden.", 404);
+  if (!response.ok) throw new GistError(`GitHub antwortet mit Fehler ${response.status}. Die Sicherung wird nachgeholt.`, response.status);
+  return response.status === 204 ? null : response.json();
+}
+
+function gistPayload(ratings, times) {
+  return JSON.stringify({
+    aktualisiert: new Date().toISOString(),
+    name: ratingState.name,
+    bewertungen: ratings,
+    zeiten: times,
+  }, null, 2) + "\n";
+}
+
+function parseGistFile(gist) {
+  const file = gist && gist.files && gist.files[gistFileName];
+  if (!file || typeof file.content !== "string") return { bewertungen: {}, zeiten: {} };
+  try {
+    const data = JSON.parse(file.content);
+    return { bewertungen: cleanRatingMap(data.bewertungen), zeiten: cleanTimeMap(data.zeiten) };
+  } catch {
+    return { bewertungen: {}, zeiten: {} };
+  }
+}
+
+async function findOrCreateGist() {
+  for (let pageNumber = 1; pageNumber <= 5; pageNumber += 1) {
+    const list = await gistRequest(`/gists?per_page=100&page=${pageNumber}`);
+    if (!Array.isArray(list)) break;
+    const match = list.find((gist) => gist.files && gist.files[gistFileName]);
+    if (match) return match.id;
+    if (list.length < 100) break;
+  }
+  let created;
+  try {
+    created = await gistRequest("/gists", {
+      method: "POST",
+      body: JSON.stringify({
+        description: "Italienisch: Bewertungen der Lektionen (automatische Sicherung)",
+        public: false,
+        files: { [gistFileName]: { content: gistPayload(readLocalRatings(), readLocalTimes()) } },
+      }),
+    });
+  } catch (error) {
+    if (error instanceof GistError && error.status === 404) {
+      throw new GistError("Der Token darf keine Gists anlegen. Bei GitHub „Gists: Read and write“ erlauben.", 403);
+    }
+    throw error;
+  }
+  return created.id;
+}
+
+// Pro Lektion gewinnt die jüngere Bewertung. Ohne Zeitstempel gilt der Stand dieses Geräts.
+function mergeRatingStates(local, remote) {
+  const ratings = {};
+  const times = {};
+  const ids = new Set([...Object.keys(local.bewertungen), ...Object.keys(remote.bewertungen)]);
+  ids.forEach((id) => {
+    const hasLocal = id in local.bewertungen;
+    const hasRemote = id in remote.bewertungen;
+    const localTime = Date.parse(local.zeiten[id] || "") || 0;
+    const remoteTime = Date.parse(remote.zeiten[id] || "") || 0;
+    const useRemote = hasRemote && (!hasLocal || remoteTime > localTime);
+    const source = useRemote ? remote : local;
+    ratings[id] = source.bewertungen[id];
+    if (source.zeiten[id]) times[id] = source.zeiten[id];
+  });
+  return { bewertungen: ratings, zeiten: times };
+}
+
+function sameRatingState(a, b) {
+  const key = (state) => JSON.stringify(Object.keys(state.bewertungen).sort()
+    .map((id) => [id, state.bewertungen[id], state.zeiten[id] || ""]));
+  return key(a) === key(b);
+}
+
+let refreshRatingView = () => {};
+
+async function runGistSync() {
+  let gistId = storageGet(gistIdKey);
+  if (!gistId) {
+    gistId = await findOrCreateGist();
+    storageSet(gistIdKey, gistId);
+  }
+  let gist;
+  try {
+    gist = await gistRequest(`/gists/${gistId}`);
+  } catch (error) {
+    if (!(error instanceof GistError) || error.status !== 404) throw error;
+    gistId = await findOrCreateGist();
+    storageSet(gistIdKey, gistId);
+    gist = await gistRequest(`/gists/${gistId}`);
+  }
+  const remote = parseGistFile(gist);
+  const local = { bewertungen: readLocalRatings(), zeiten: readLocalTimes() };
+  const merged = mergeRatingStates(local, remote);
+  if (!sameRatingState(merged, local)) {
+    localStorage.setItem(ratingStorageKey, JSON.stringify(merged.bewertungen));
+    localStorage.setItem(ratingTimeStorageKey, JSON.stringify(merged.zeiten));
+    applyRatings(ratingState.name, merged.bewertungen);
+    refreshRatingView();
+  }
+  if (!sameRatingState(merged, remote)) {
+    await gistRequest(`/gists/${gistId}`, {
+      method: "PATCH",
+      body: JSON.stringify({ files: { [gistFileName]: { content: gistPayload(merged.bewertungen, merged.zeiten) } } }),
+    });
+  }
+  storageSet(gistPendingKey, "");
+  storageSet(gistStampKey, new Date().toISOString());
+}
+
+async function syncGist() {
+  if (!gistToken()) return false;
+  if (gistState.running) {
+    gistState.again = true;
+    return gistState.running;
+  }
+  gistState.running = (async () => {
+    let ok = false;
+    do {
+      gistState.again = false;
+      try {
+        await runGistSync();
+        ok = true;
+        setGistStatus("");
+      } catch (error) {
+        ok = false;
+        setGistStatus(error instanceof GistError ? error.message : "Die Sicherung bei GitHub hat nicht geklappt.", true);
+        break;
+      }
+    } while (gistState.again);
+    gistState.running = null;
+    return ok;
+  })();
+  return gistState.running;
+}
+
+function scheduleGistSync(delay = 2000) {
+  if (!gistToken()) return;
+  storageSet(gistPendingKey, "1");
+  window.clearTimeout(gistState.timer);
+  gistState.timer = window.setTimeout(() => {
+    gistState.timer = null;
+    syncGist();
+  }, delay);
+}
+
+function flushGistSync() {
+  if (gistState.timer === null) return;
+  window.clearTimeout(gistState.timer);
+  gistState.timer = null;
+  syncGist();
+}
+
+let gistListening = false;
+
+function startGistSync() {
+  if (!gistToken()) return;
+  syncGist();
+  if (gistListening) return;
+  gistListening = true;
+  let lastVisible = Date.now();
+  document.addEventListener("visibilitychange", () => {
+    if (!gistToken()) return;
+    if (document.visibilityState === "hidden") {
+      flushGistSync();
+      return;
+    }
+    if (Date.now() - lastVisible > 30000 || storageGet(gistPendingKey)) syncGist();
+    lastVisible = Date.now();
+  });
+  window.addEventListener("pagehide", flushGistSync);
+}
+
+function renderGistSync() {
+  const box = document.createElement("div");
+  box.className = "gist-sync";
+  const status = document.createElement("p");
+  status.className = "hint gist-status";
+  status.setAttribute("role", "status");
+  const actions = document.createElement("div");
+  actions.className = "backup-actions";
+  const setup = document.createElement("button");
+  setup.type = "button";
+  setup.className = "source-link";
+  setup.setAttribute("aria-expanded", "false");
+  setup.setAttribute("aria-controls", "gistSetup");
+  const now = document.createElement("button");
+  now.type = "button";
+  now.className = "source-link";
+  now.textContent = "Jetzt abgleichen";
+  const off = document.createElement("button");
+  off.type = "button";
+  off.className = "source-link";
+  off.textContent = "Automatische Sicherung beenden";
+  actions.append(setup, now, off);
+
+  const panel = document.createElement("div");
+  panel.className = "gist-setup";
+  panel.id = "gistSetup";
+  panel.hidden = true;
+  const intro = document.createElement("p");
+  intro.textContent = "Die Seite schreibt deine Bewertungen nach jeder Änderung in eine private Datei (ein „Gist“) in deinem GitHub-Konto. Dafür braucht sie einmal einen Token, der nur Gists bearbeiten darf. Er bleibt auf diesem Gerät.";
+  const steps = document.createElement("ol");
+  steps.className = "gist-steps";
+  const link = document.createElement("a");
+  link.href = "https://github.com/settings/personal-access-tokens/new";
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.textContent = "Token bei GitHub anlegen";
+  const first = document.createElement("li");
+  first.append(link, " öffnen und bei GitHub anmelden.");
+  steps.append(first);
+  [
+    "„Token name“: zum Beispiel Italienisch. „Expiration“: ein spätes Datum, zum Beispiel in einem Jahr.",
+    "„Repository access“ auf „Public repositories“ lassen.",
+    "Bei „Permissions“ unter „Account“ die Berechtigung „Gists“ hinzufügen und auf „Read and write“ stellen. Sonst nichts.",
+    "„Generate token“ tippen, den Token (beginnt mit github_pat_) kopieren und hier einfügen.",
+  ].forEach((text) => {
+    const item = document.createElement("li");
+    item.textContent = text;
+    steps.append(item);
+  });
+  const devices = document.createElement("p");
+  devices.className = "hint";
+  devices.textContent = "Auf iPhone und iPad jeweils einmal einen Token eintragen, gern denselben. Beide Geräte finden dieselbe Datei. Pro Lektion gilt dann die zuletzt vergebene Bewertung.";
+  const form = document.createElement("form");
+  form.className = "grok-key";
+  const field = document.createElement("input");
+  field.type = "password";
+  field.autocomplete = "off";
+  field.spellcheck = false;
+  field.setAttribute("autocapitalize", "off");
+  field.placeholder = "github_pat_…";
+  field.setAttribute("aria-label", "GitHub-Token");
+  const connect = document.createElement("button");
+  connect.type = "submit";
+  connect.textContent = "Verbinden";
+  form.append(field, connect);
+  panel.append(intro, steps, devices, form);
+
+  function paint() {
+    const on = Boolean(gistToken());
+    status.textContent = gistStatusText();
+    status.classList.toggle("gist-error", on && gistState.error);
+    setup.hidden = on && !gistState.error;
+    setup.textContent = on ? "Token neu eintragen" : "Automatisch sichern einrichten";
+    now.hidden = !on;
+    off.hidden = !on;
+    now.disabled = Boolean(gistState.running);
+    setup.setAttribute("aria-expanded", String(!panel.hidden));
+  }
+
+  setup.addEventListener("click", () => {
+    panel.hidden = !panel.hidden;
+    paint();
+    if (!panel.hidden) field.focus();
+  });
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const value = field.value.trim().replace(/^bearer\s+/i, "").replace(/^["']|["']$/g, "");
+    if (!value) return;
+    const hadToken = Boolean(gistToken());
+    storageSet(gistTokenKey, value);
+    if (!gistToken()) {
+      setGistStatus("Dieser Browser speichert den Token hier nicht.", true);
+      return;
+    }
+    field.value = "";
+    connect.disabled = true;
+    setGistStatus("Verbinde mit GitHub …");
+    const ok = await syncGist();
+    connect.disabled = false;
+    if (ok) {
+      panel.hidden = true;
+      announce("Automatische Sicherung ist eingerichtet.");
+      if (!hadToken) startGistSync();
+    } else if (!hadToken) {
+      storageSet(gistTokenKey, "");
+      storageSet(gistIdKey, "");
+      setGistStatus(gistState.message, true);
+    }
+    paint();
+  });
+  now.addEventListener("click", async () => {
+    setGistStatus("Gleiche mit GitHub ab …");
+    paint();
+    const ok = await syncGist();
+    if (ok) announce("Abgeglichen.");
+  });
+  off.addEventListener("click", () => {
+    storageSet(gistTokenKey, "");
+    storageSet(gistIdKey, "");
+    storageSet(gistPendingKey, "");
+    window.clearTimeout(gistState.timer);
+    gistState.timer = null;
+    setGistStatus("");
+    announce("Automatische Sicherung beendet. Die Datei bei GitHub bleibt erhalten.");
+  });
+  const listener = () => {
+    if (!box.isConnected) {
+      gistState.listeners.delete(listener);
+      return;
+    }
+    paint();
+  };
+  gistState.listeners.add(listener);
+  paint();
+  box.append(status, actions, panel);
+  return box;
 }
 
 function renderBackup() {
@@ -252,7 +670,7 @@ function renderBackup() {
   label.textContent = "Sicherung";
   const text = document.createElement("p");
   text.className = "hint";
-  text.textContent = `Die Bewertungen liegen nur in diesem Browser. ${lastBackupText()}`;
+  text.textContent = `Zusätzlich als Datei. ${lastBackupText()}`;
   const actions = document.createElement("div");
   actions.className = "backup-actions";
   const save = document.createElement("button");
@@ -261,7 +679,7 @@ function renderBackup() {
   save.textContent = "Bewertungen sichern";
   save.addEventListener("click", () => {
     exportRatings();
-    text.textContent = `Die Bewertungen liegen nur in diesem Browser. ${lastBackupText()}`;
+    text.textContent = `Zusätzlich als Datei. ${lastBackupText()}`;
   });
   const load = document.createElement("button");
   load.type = "button";
@@ -278,7 +696,7 @@ function renderBackup() {
     input.value = "";
   });
   actions.append(save, load, input);
-  section.append(label, text, actions);
+  section.append(label, renderGistSync(), text, actions);
   return section;
 }
 
@@ -364,6 +782,12 @@ function renderRatingControl() {
   high.textContent = "10 sicher";
   scale.append(low, high);
   panel.append(label, input, scale);
+
+  refreshRatingView = () => {
+    const current = lessonRating(kapitel.id);
+    input.value = current === null ? "0" : String(current);
+    paint();
+  };
 
   function paint() {
     const value = lessonRating(kapitel.id);
@@ -2055,6 +2479,12 @@ function render() {
 }
 
 await loadRatings();
+if (!kapitelId) {
+  refreshRatingView = () => {
+    if (page.querySelector(".backup")?.contains(document.activeElement)) return;
+    renderHome();
+  };
+}
 if ("speechSynthesis" in window) speechSynthesis.getVoices();
 mountReloadButton();
 mountBackButton();
@@ -2062,3 +2492,4 @@ mountQuizButton();
 bindDialog();
 bindQuiz();
 render();
+startGistSync();
