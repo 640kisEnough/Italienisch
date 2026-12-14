@@ -890,7 +890,10 @@ function voiceName(voice) {
       const name = last.charAt(0).toUpperCase() + last.slice(1);
       // Apple hat dieselbe Stimme in mehreren Stufen: super-compact, compact, enhanced, premium.
       const quality = (uri.match(/[.-](super-compact|compact|enhanced|premium)\b/i) || [])[1] || "";
-      const tag = { "super-compact": "einfach", enhanced: "erweitert", premium: "Premium" }[quality.toLowerCase()];
+      // Die super-compact-Stufe spielt iOS nicht selbst ab, sondern ersetzt sie durch die
+      // italienische Stimme aus den Einstellungen (beim Test auf dem iPhone: Luca).
+      if (quality.toLowerCase() === "super-compact") return "iOS-Stimme aus den Einstellungen";
+      const tag = { enhanced: "erweitert", premium: "Premium" }[quality.toLowerCase()];
       return tag ? `${name}, ${tag}` : name;
     }
   }
@@ -948,7 +951,7 @@ function renderVoice() {
   label.textContent = "Stimme";
   const text = document.createElement("p");
   text.className = "hint";
-  text.textContent = "Die Stimme für die italienischen Sätze. Safari auf iPhone und iPad gibt nur die fest eingebauten Stimmen an Webseiten weiter. Stimmen, die du in den Einstellungen nachlädst (zum Beispiel Luca), erscheinen hier deshalb nicht.";
+  text.textContent = "Die Stimme für die italienischen Sätze. Safari auf iPhone und iPad gibt nur die fest eingebauten Stimmen an Webseiten weiter. Stimmen, die du in den Einstellungen nachlädst (zum Beispiel Luca), erscheinen hier deshalb nicht mit Namen. Du hörst sie aber über „iOS-Stimme aus den Einstellungen“: Unter Bedienungshilfen, Gesprochene Inhalte, Stimmen, Italienisch die gewünschte Stimme auswählen.";
   const select = document.createElement("select");
   select.setAttribute("aria-label", "Italienische Stimme");
   const status = document.createElement("p");
