@@ -899,8 +899,17 @@ function voiceName(voice) {
 // Zeigt den echten Namen der Stimme. Kommt ein Name doppelt vor, hilft die Nummer beim Unterscheiden.
 function voiceLabel(voices, index) {
   const voice = voices[index];
-  const name = voiceName(voice) || `Stimme ${index + 1}`;
-  const twins = voices.filter((other) => voiceName(other) === name);
+  let name = voiceName(voice) || `Stimme ${index + 1}`;
+  let twins = voices.filter((other) => voiceName(other) === name);
+  // Gleicher Name trotz verschiedener Kennung: dann den letzten Teil der Kennung zeigen.
+  const tail = (voice.voiceURI || "").split(/[./]/).pop().trim();
+  if (twins.length > 1 && tail) {
+    const tails = twins.map((other) => (other.voiceURI || "").split(/[./]/).pop().trim().toLowerCase());
+    if (new Set(tails).size === tails.length) {
+      name = tail.charAt(0).toUpperCase() + tail.slice(1);
+      twins = [voice];
+    }
+  }
   const suffix = twins.length > 1 ? ` ${twins.indexOf(voice) + 1}` : "";
   return `${name}${suffix} (${voice.lang})`;
 }
@@ -944,6 +953,14 @@ function renderVoice() {
   const status = document.createElement("p");
   status.className = "hint";
   status.setAttribute("aria-live", "polite");
+  // Zeigt die interne Kennung der gewählten Stimme. Hilft, wenn der Browser falsche Namen meldet.
+  const detail = document.createElement("p");
+  detail.className = "hint voice-detail";
+  const showDetail = () => {
+    const voices = supported ? italianVoices() : [];
+    const voice = voices[voiceKeys(voices).indexOf(select.value)];
+    detail.textContent = voice ? `Kennung: ${voice.voiceURI || "–"} · Name laut Browser: ${voice.name || "–"}` : "";
+  };
   const supported = "speechSynthesis" in window;
   const showCount = (count) => {
     status.textContent = count === 1 ? "1 italienische Stimme gefunden." : `${count} italienische Stimmen gefunden.`;
@@ -971,10 +988,12 @@ function renderVoice() {
     const savedIndex = keys.indexOf(saved);
     const activeIndex = savedIndex >= 0 ? savedIndex : voices.indexOf(active);
     if (activeIndex >= 0) select.selectedIndex = activeIndex;
+    showDetail();
     return voices.length;
   };
   select.addEventListener("change", () => {
     localStorage.setItem(voiceStorageKey, select.value);
+    showDetail();
     const voices = italianVoices();
     const index = voiceKeys(voices).indexOf(select.value);
     announce(`${index >= 0 ? voiceLabel(voices, index) : "Stimme"} gewählt.`);
@@ -1031,7 +1050,7 @@ function renderVoice() {
   const actions = document.createElement("div");
   actions.className = "backup-actions voice-actions";
   actions.append(test, refresh);
-  section.append(label, text, select, actions, status);
+  section.append(label, text, select, detail, actions, status);
   if (supported) {
     showCount(fill());
     refreshVoiceList = () => {
