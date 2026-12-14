@@ -857,8 +857,16 @@ let activeUtterance = null;
 
 const voiceStorageKey = "italienisch-stimme";
 
+// Safari liefert dieselbe Stimme manchmal mehrfach. Gleiche Einträge zählen nur einmal.
 function italianVoices() {
-  return speechSynthesis.getVoices().filter((voice) => (voice.lang || "").toLowerCase().startsWith("it"));
+  const seen = new Set();
+  return speechSynthesis.getVoices().filter((voice) => {
+    if (!(voice.lang || "").toLowerCase().startsWith("it")) return false;
+    const id = `${voice.name}|${voice.voiceURI}|${voice.lang}|${voice.localService}`;
+    if (seen.has(id)) return false;
+    seen.add(id);
+    return true;
+  });
 }
 
 // Gleiche Kennungen kommen vor. Der Schlüssel zählt deshalb das Vorkommen mit.
@@ -869,6 +877,15 @@ function voiceKeys(voices) {
     count[base] = (count[base] || 0) + 1;
     return `${base}|${count[base]}`;
   });
+}
+
+// Zeigt den echten Namen der Stimme. Kommt ein Name doppelt vor, hilft die Nummer beim Unterscheiden.
+function voiceLabel(voices, index) {
+  const voice = voices[index];
+  const name = (voice.name || "").trim() || `Stimme ${index + 1}`;
+  const twins = voices.filter((other) => (other.name || "").trim() === name);
+  const suffix = twins.length > 1 ? ` ${twins.indexOf(voice) + 1}` : "";
+  return `${name}${suffix} (${voice.lang})`;
 }
 
 function italianVoice() {
@@ -923,7 +940,7 @@ function renderVoice() {
     const options = voices.map((voice, index) => {
       const option = document.createElement("option");
       option.value = keys[index];
-      option.textContent = `Stimme ${index + 1} (${voice.lang})`;
+      option.textContent = voiceLabel(voices, index);
       return option;
     });
     if (!options.length) {
@@ -941,7 +958,9 @@ function renderVoice() {
   };
   select.addEventListener("change", () => {
     localStorage.setItem(voiceStorageKey, select.value);
-    announce(`Stimme ${select.selectedIndex + 1} gewählt.`);
+    const voices = italianVoices();
+    const index = voiceKeys(voices).indexOf(select.value);
+    announce(`${index >= 0 ? voiceLabel(voices, index) : "Stimme"} gewählt.`);
   });
   const refresh = document.createElement("button");
   refresh.type = "button";
