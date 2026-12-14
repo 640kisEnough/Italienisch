@@ -879,11 +879,28 @@ function voiceKeys(voices) {
   });
 }
 
+// Safari auf iPad und Mac meldet bei mehreren Stimmen oft denselben falschen Namen
+// (zum Beispiel zweimal „Alice“). Die Kennung voiceURI stimmt aber, etwa
+// „com.apple.voice.compact.it-IT.Luca“ oder „com.apple.ttsbundle.Luca-compact“.
+// Bei Apple-Stimmen kommt der Name deshalb aus der Kennung.
+function voiceName(voice) {
+  const uri = voice.voiceURI || "";
+  if (/^com\.apple\./i.test(uri)) {
+    const last = uri.split(".").pop().replace(/[-_](super-compact|compact|enhanced|premium)$/i, "");
+    if (/^[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ-]*$/.test(last)) {
+      const name = last.charAt(0).toUpperCase() + last.slice(1);
+      if (/[.-](enhanced|premium)\b/i.test(uri)) return `${name}, erweitert`;
+      return name;
+    }
+  }
+  return (voice.name || "").trim();
+}
+
 // Zeigt den echten Namen der Stimme. Kommt ein Name doppelt vor, hilft die Nummer beim Unterscheiden.
 function voiceLabel(voices, index) {
   const voice = voices[index];
-  const name = (voice.name || "").trim() || `Stimme ${index + 1}`;
-  const twins = voices.filter((other) => (other.name || "").trim() === name);
+  const name = voiceName(voice) || `Stimme ${index + 1}`;
+  const twins = voices.filter((other) => voiceName(other) === name);
   const suffix = twins.length > 1 ? ` ${twins.indexOf(voice) + 1}` : "";
   return `${name}${suffix} (${voice.lang})`;
 }
