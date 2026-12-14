@@ -16,6 +16,7 @@ const page = document.getElementById("page");
 const dialog = document.getElementById("wordDialog");
 const live = document.getElementById("liveStatus");
 const kapitelId = new URLSearchParams(location.search).get("kapitel") || "";
+const kartenView = !kapitelId && new URLSearchParams(location.search).has("karten");
 const kapitel = kapitelId
   ? kapitelListe.find((item) => item.id === kapitelId && item.ready)
   : null;
@@ -983,13 +984,20 @@ function renderHome() {
   } else {
     ready.slice().sort(byRating).forEach((item) => list.append(lessonCard(item)));
   }
+  const own = document.createElement("section");
+  own.className = "lesson-group";
+  const ownHeading = document.createElement("h2");
+  ownHeading.className = "section-label";
+  ownHeading.textContent = "Eigene Karten";
+  own.append(ownHeading, cardsLink());
+  list.append(own);
   page.replaceChildren(hero, sortBar, list);
 }
 
 // Stimme und Sicherung liegen hinter dem Knopf „Einstellungen“ in einem eigenen Fenster.
 // Der Inhalt wird bei jedem Öffnen neu aufgebaut, damit Stimmenliste und Sicherungsstand aktuell sind.
 function mountSettingsButton() {
-  if (kapitelId) return;
+  if (kapitelId || kartenView) return;
   const settings = document.createElement("dialog");
   settings.id = "settingsDialog";
   settings.setAttribute("aria-labelledby", "settingsTitle");
@@ -1040,12 +1048,13 @@ function mountSettingsButton() {
 }
 
 function mountBackButton() {
-  if (!kapitel) return;
+  if (!kapitel && !kartenView) return;
   const link = document.createElement("a");
   link.className = "back";
   link.href = withReloadStamp("index.html");
   link.textContent = "Zurück";
   link.setAttribute("aria-label", "Zurück zu den Lektionen");
+  if (kartenView) link.setAttribute("aria-label", "Zurück zur Übersicht");
   document.body.append(link);
 }
 
@@ -1778,6 +1787,397 @@ function bindDialog() {
     if (!opener || !document.contains(opener)) return;
     window.setTimeout(() => opener.focus(), 0);
   });
+}
+
+// Eigene Karten: Frage und Antwort selbst anlegen und mit Eintippen abfragen.
+// Die Karten liegen im localStorage dieses Geräts. Bewertungen und Gist-Sicherung bleiben davon unberührt.
+const cardStorageKey = "italienisch-karten";
+
+function readCards() {
+  try {
+    const list = JSON.parse(localStorage.getItem(cardStorageKey) || "[]");
+    if (!Array.isArray(list)) return [];
+    return list.filter((card) => card && typeof card.frage === "string" && typeof card.antwort === "string"
+      && card.frage.trim() && card.antwort.trim());
+  } catch {
+    return [];
+  }
+}
+
+function writeCards(cards) {
+  try {
+    localStorage.setItem(cardStorageKey, JSON.stringify(cards));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+// Groß-/Kleinschreibung und überflüssige Leerzeichen zählen nicht.
+// iPhone und iPad setzen beim Tippen oft ein typografisches Apostroph (’); es gilt wie '.
+function normalizeAnswer(text) {
+  return String(text)
+    .normalize("NFC")
+    .replace(/[’‘`´]/g, "'")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLocaleLowerCase("it-IT");
+}
+
+function answerMatches(input, answer) {
+  return normalizeAnswer(input) === normalizeAnswer(answer);
+}
+
+function cardCountText(count) {
+  if (count === 0) return "Noch keine Karte angelegt";
+  return count === 1 ? "1 Karte" : `${count} Karten`;
+}
+
+function cardsLink() {
+  const count = readCards().length;
+  const link = document.createElement("a");
+  link.className = "lesson-card";
+  link.href = withReloadStamp("index.html?karten=1");
+  const num = document.createElement("span");
+  num.className = "num num-karten";
+  num.setAttribute("aria-hidden", "true");
+  num.textContent = "?";
+  const text = document.createElement("span");
+  text.className = "lesson-text";
+  const kind = document.createElement("span");
+  kind.className = "lesson-kind";
+  kind.textContent = "Eigene Karten";
+  const title = document.createElement("span");
+  title.className = "it";
+  title.lang = "de";
+  title.textContent = "Frage und Antwort";
+  const gloss = document.createElement("span");
+  gloss.className = "lesson-summary";
+  gloss.textContent = `${cardCountText(count)} · selbst anlegen und abfragen`;
+  text.append(kind, title, gloss);
+  link.append(num, text);
+  return link;
+}
+
+let cardQuiz = { cards: [], index: 0, checked: false, right: 0, wrong: 0, opener: null };
+let cardDialog = null;
+
+function cardQuizParts() {
+  if (cardDialog) return cardDialog;
+  const box = document.createElement("dialog");
+  box.id = "cardDialog";
+  box.setAttribute("aria-labelledby", "cardPrompt");
+  const head = document.createElement("div");
+  head.className = "pop-head";
+  const headText = document.createElement("div");
+  const kind = document.createElement("div");
+  kind.className = "section-label";
+  kind.textContent = "Eigene Karte";
+  const progress = document.createElement("p");
+  progress.className = "quiz-progress";
+  const prompt = document.createElement("h2");
+  prompt.id = "cardPrompt";
+  prompt.tabIndex = -1;
+  headText.append(kind, progress, prompt);
+  const close = document.createElement("button");
+  close.type = "button";
+  close.className = "close";
+  close.setAttribute("aria-label", "Schließen");
+  close.textContent = "×";
+  close.addEventListener("click", () => box.close());
+  head.append(headText, close);
+
+  const body = document.createElement("div");
+  body.className = "pop-body";
+  const form = document.createElement("form");
+  form.className = "card-answer";
+  form.autocomplete = "off";
+  const label = document.createElement("label");
+  label.className = "section-label";
+  label.htmlFor = "cardInput";
+  label.textContent = "Deine Antwort";
+  const input = document.createElement("input");
+  input.id = "cardInput";
+  input.type = "text";
+  input.autocomplete = "off";
+  input.spellcheck = false;
+  input.setAttribute("autocapitalize", "off");
+  input.setAttribute("autocorrect", "off");
+  input.setAttribute("enterkeyhint", "go");
+  const feedback = document.createElement("div");
+  feedback.className = "card-feedback";
+  feedback.setAttribute("role", "status");
+  feedback.hidden = true;
+  const actions = document.createElement("div");
+  actions.className = "quiz-actions";
+  const check = document.createElement("button");
+  check.type = "submit";
+  check.className = "quiz-next";
+  check.textContent = "Prüfen";
+  const next = document.createElement("button");
+  next.type = "button";
+  next.className = "quiz-skip";
+  next.textContent = "Überspringen";
+  actions.append(check, next);
+  const score = document.createElement("p");
+  score.className = "hint card-score";
+  form.append(label, input, feedback, actions, score);
+  body.append(form);
+  box.append(head, body);
+  document.body.append(box);
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    // Nach dem Prüfen führt die Eingabetaste der Tastatur zur nächsten Karte.
+    if (cardQuiz.checked) nextCard();
+    else checkCard();
+  });
+  next.addEventListener("click", nextCard);
+  box.addEventListener("click", (event) => {
+    if (event.target !== box) return;
+    const rect = box.getBoundingClientRect();
+    const inside = event.clientX >= rect.left && event.clientX <= rect.right
+      && event.clientY >= rect.top && event.clientY <= rect.bottom;
+    if (!inside) box.close();
+  });
+  box.addEventListener("close", () => {
+    const opener = cardQuiz.opener;
+    cardQuiz.opener = null;
+    if (!opener || !document.contains(opener)) return;
+    window.setTimeout(() => opener.focus(), 0);
+  });
+  cardDialog = { box, progress, prompt, input, feedback, check, next, score };
+  return cardDialog;
+}
+
+function paintCardScore() {
+  const parts = cardQuizParts();
+  const total = cardQuiz.right + cardQuiz.wrong;
+  parts.score.textContent = total ? `${cardQuiz.right} richtig, ${cardQuiz.wrong} falsch` : "";
+}
+
+function showCard() {
+  const parts = cardQuizParts();
+  const card = cardQuiz.cards[cardQuiz.index];
+  cardQuiz.checked = false;
+  parts.progress.textContent = `${cardQuiz.index + 1} von ${cardQuiz.cards.length}`;
+  parts.prompt.textContent = card.frage;
+  parts.input.value = "";
+  parts.input.classList.remove("is-right", "is-wrong");
+  parts.feedback.hidden = true;
+  parts.feedback.replaceChildren();
+  parts.check.textContent = "Prüfen";
+  parts.next.hidden = false;
+  paintCardScore();
+  parts.input.focus();
+}
+
+function checkCard() {
+  const parts = cardQuizParts();
+  const card = cardQuiz.cards[cardQuiz.index];
+  if (!parts.input.value.trim()) {
+    parts.input.focus();
+    return;
+  }
+  const right = answerMatches(parts.input.value, card.antwort);
+  cardQuiz.checked = true;
+  if (right) cardQuiz.right += 1;
+  else cardQuiz.wrong += 1;
+  parts.input.classList.toggle("is-right", right);
+  parts.input.classList.toggle("is-wrong", !right);
+  const verdict = document.createElement("p");
+  verdict.className = right ? "card-verdict card-right" : "card-verdict card-wrong";
+  verdict.textContent = right ? "Richtig!" : "Leider falsch.";
+  parts.feedback.replaceChildren(verdict);
+  if (!right) {
+    const solution = document.createElement("p");
+    solution.className = "card-solution";
+    solution.append("Richtig ist: ");
+    const strong = document.createElement("strong");
+    strong.textContent = card.antwort;
+    solution.append(strong);
+    parts.feedback.append(solution);
+  }
+  parts.feedback.hidden = false;
+  // Derselbe Knopf blättert danach weiter. So bleibt „Los“ auf der iPhone-Tastatur wirksam.
+  parts.check.textContent = "Weiter";
+  parts.next.hidden = true;
+  paintCardScore();
+  // Fokus im Feld lassen, damit die Tastatur auf iPhone und iPad offen bleibt und „Los“ weiterblättert.
+  parts.input.focus({ preventScroll: true });
+}
+
+function nextCard() {
+  if (cardQuiz.index + 1 >= cardQuiz.cards.length) {
+    const summary = `Runde fertig: ${cardQuiz.right} richtig, ${cardQuiz.wrong} falsch.`;
+    cardQuiz.cards = shuffle(readCards());
+    cardQuiz.index = 0;
+    cardQuiz.right = 0;
+    cardQuiz.wrong = 0;
+    if (cardQuiz.cards.length === 0) {
+      cardQuizParts().box.close();
+      return;
+    }
+    showCard();
+    announce(`${summary} Neue Runde, neu gemischt.`);
+    return;
+  }
+  cardQuiz.index += 1;
+  showCard();
+}
+
+function openCardQuiz(opener) {
+  const cards = readCards();
+  if (cards.length === 0) return;
+  const parts = cardQuizParts();
+  cardQuiz = { cards: shuffle(cards), index: 0, checked: false, right: 0, wrong: 0, opener };
+  if (!parts.box.open) parts.box.showModal();
+  showCard();
+}
+
+function renderCards() {
+  document.title = "Eigene Karten — Italienisch";
+  const hero = document.createElement("header");
+  hero.className = "hero";
+  const site = document.createElement("p");
+  site.className = "site-name";
+  site.textContent = "Italienisch";
+  const eyebrow = document.createElement("div");
+  eyebrow.className = "eyebrow";
+  eyebrow.textContent = "Selbst angelegt";
+  const heading = document.createElement("h1");
+  heading.lang = "de";
+  heading.textContent = "Eigene Karten";
+  const summary = document.createElement("p");
+  summary.textContent = "Lege eine Frage mit Antwort an. Beim Abfragen siehst du die Frage und tippst die Antwort ein.";
+  const sun = document.createElement("div");
+  sun.className = "sun";
+  sun.setAttribute("aria-hidden", "true");
+  hero.append(site, eyebrow, heading, summary, sun);
+
+  const cards = readCards();
+
+  const start = document.createElement("div");
+  start.className = "card-start";
+  const quiz = document.createElement("button");
+  quiz.type = "button";
+  quiz.className = "quiz-next";
+  quiz.textContent = "Abfragen";
+  quiz.disabled = cards.length === 0;
+  quiz.addEventListener("click", () => openCardQuiz(quiz));
+  const count = document.createElement("span");
+  count.className = "hint";
+  count.textContent = cardCountText(cards.length);
+  start.append(quiz, count);
+
+  const form = document.createElement("form");
+  form.className = "panel white card-form";
+  form.autocomplete = "off";
+  const formTitle = document.createElement("h2");
+  formTitle.textContent = "Neue Karte";
+  const fields = [
+    ["cardFrage", "Frage", "zum Beispiel: der Hund", "de"],
+    ["cardAntwort", "Antwort", "zum Beispiel: il cane", "it"],
+  ].map(([id, name, placeholder, lang]) => {
+    const label = document.createElement("label");
+    label.className = "section-label";
+    label.htmlFor = id;
+    label.textContent = name;
+    const input = document.createElement("input");
+    input.id = id;
+    input.type = "text";
+    input.lang = lang;
+    input.placeholder = placeholder;
+    input.autocomplete = "off";
+    input.spellcheck = false;
+    input.setAttribute("autocapitalize", "off");
+    input.setAttribute("autocorrect", "off");
+    input.required = true;
+    return [label, input];
+  });
+  const [[frageLabel, frageInput], [antwortLabel, antwortInput]] = fields;
+  frageInput.setAttribute("enterkeyhint", "next");
+  antwortInput.setAttribute("enterkeyhint", "done");
+  const add = document.createElement("button");
+  add.type = "submit";
+  add.className = "quiz-reveal";
+  add.textContent = "Anlegen";
+  const status = document.createElement("p");
+  status.className = "hint";
+  status.setAttribute("role", "status");
+  form.append(formTitle, frageLabel, frageInput, antwortLabel, antwortInput, add, status);
+  frageInput.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter") return;
+    event.preventDefault();
+    antwortInput.focus();
+  });
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const frage = frageInput.value.replace(/\s+/g, " ").trim();
+    const antwort = antwortInput.value.replace(/\s+/g, " ").trim();
+    if (!frage || !antwort) {
+      status.textContent = "Bitte Frage und Antwort eintragen.";
+      (frage ? antwortInput : frageInput).focus();
+      return;
+    }
+    const list = readCards();
+    list.push({ id: `k${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, frage, antwort, angelegt: new Date().toISOString() });
+    if (!writeCards(list)) {
+      status.textContent = "Dieser Browser kann die Karte hier nicht speichern.";
+      return;
+    }
+    renderCards();
+    announce(`Karte angelegt: ${frage}`);
+    const again = document.getElementById("cardFrage");
+    if (again) again.focus();
+  });
+
+  const listSection = document.createElement("section");
+  listSection.className = "card-list";
+  listSection.setAttribute("aria-label", "Deine Karten");
+  if (cards.length) {
+    const listLabel = document.createElement("h2");
+    listLabel.className = "section-label";
+    listLabel.textContent = "Deine Karten";
+    listSection.append(listLabel);
+  }
+  cards.slice().reverse().forEach((card) => {
+    const row = document.createElement("article");
+    row.className = "card-row";
+    const text = document.createElement("div");
+    text.className = "card-text";
+    const frage = document.createElement("div");
+    frage.className = "card-frage";
+    frage.textContent = card.frage;
+    const antwort = document.createElement("div");
+    antwort.className = "card-antwort";
+    antwort.textContent = card.antwort;
+    text.append(frage, antwort);
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "source-link card-remove";
+    remove.textContent = "Löschen";
+    remove.setAttribute("aria-label", `Karte ${card.frage} löschen`);
+    let armed = null;
+    remove.addEventListener("click", () => {
+      if (!armed) {
+        remove.textContent = "Wirklich löschen?";
+        armed = window.setTimeout(() => {
+          armed = null;
+          remove.textContent = "Löschen";
+        }, 4000);
+        return;
+      }
+      window.clearTimeout(armed);
+      writeCards(readCards().filter((item) => item.id !== card.id));
+      renderCards();
+      announce(`Karte gelöscht: ${card.frage}`);
+    });
+    row.append(text, remove);
+    listSection.append(row);
+  });
+
+  page.replaceChildren(hero, start, form, listSection);
 }
 
 function renderMissing() {
@@ -2515,6 +2915,10 @@ function renderUnsupported() {
 }
 
 function render() {
+  if (kartenView) {
+    renderCards();
+    return;
+  }
   if (!kapitelId) {
     renderHome();
     return;
@@ -2532,7 +2936,7 @@ function render() {
 }
 
 await loadRatings();
-if (!kapitelId) {
+if (!kapitelId && !kartenView) {
   refreshRatingView = () => {
     if (page.querySelector(".backup")?.contains(document.activeElement)) return;
     renderHome();

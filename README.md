@@ -14,6 +14,10 @@ Die Übersicht ist `index.html`. Ein Kapitel öffnet sich als `index.html?kapite
 
 Beim Üben bleiben die deutsche Übersetzung und die Aussprache sichtbar. Italienisch in Vokabeln und Grammatik bleibt sichtbar. Die Seite hat kein Konto. Bewertungen liegen im Browser und lassen sich automatisch in ein privates GitHub Gist sichern (siehe `docs/bewertungen.md`).
 
+## Eigene Karten
+
+Unter „Eigene Karten“ (`index.html?karten=1`) legst du selbst Karten mit Frage und Antwort an, zum Beispiel „der Hund“ und „il cane“. Beim Abfragen erscheint die Frage, du tippst die Antwort ein und siehst, ob sie richtig war, bei einem Fehler mit der richtigen Antwort. Groß-/Kleinschreibung, überflüssige Leerzeichen und die Art des Apostrophs (’ oder ') zählen nicht; Akzente schon. Die Karten liegen im Browser dieses Geräts (`localStorage`, Schlüssel `italienisch-karten`) und gehören nicht zur Gist-Sicherung der Bewertungen.
+
 ## Neue Lektion hinzufügen
 
 Der Text steht in `src/data/inhalt.json`. Die Form `dialog` steht in `index.html`, `src/main.js` und `styles.css`. Eine Änderung daran gilt für alle Kapitel mit `"struktur": "dialog"`. Die Übersicht listet jedes Kapitel mit `ready: true`.
