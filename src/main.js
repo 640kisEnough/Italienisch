@@ -879,43 +879,10 @@ function voiceKeys(voices) {
   });
 }
 
-// Safari meldet bei Apple-Stimmen nur den Namen, nicht die Stufe. Auf dem iPad stehen
-// so zweimal „Alice“ in der Liste: com.apple.voice.compact.it-IT.Alice und
-// com.apple.voice.super-compact.it-IT.Alice. Name und Stufe kommen deshalb aus der Kennung.
-function voiceName(voice) {
-  const uri = voice.voiceURI || "";
-  if (/^com\.apple\./i.test(uri)) {
-    const last = uri.split(".").pop().replace(/[-_](super-compact|compact|enhanced|premium)$/i, "");
-    if (/^[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ-]*$/.test(last)) {
-      const name = last.charAt(0).toUpperCase() + last.slice(1);
-      // Apple hat dieselbe Stimme in mehreren Stufen: super-compact, compact, enhanced, premium.
-      const quality = (uri.match(/[.-](super-compact|compact|enhanced|premium)\b/i) || [])[1] || "";
-      // Die super-compact-Stufe spielt iOS nicht selbst ab, sondern ersetzt sie durch die
-      // italienische Stimme aus den Einstellungen (beim Test auf dem iPhone: Luca).
-      if (quality.toLowerCase() === "super-compact") return "iOS-Stimme aus den Einstellungen";
-      const tag = { enhanced: "erweitert", premium: "Premium" }[quality.toLowerCase()];
-      return tag ? `${name}, ${tag}` : name;
-    }
-  }
-  return (voice.name || "").trim();
-}
-
-// Zeigt den echten Namen der Stimme. Kommt ein Name doppelt vor, hilft die Nummer beim Unterscheiden.
+// Die Namen, die Safari meldet, stimmen oft nicht mit dem Klang überein.
+// Die Auswahl nummeriert die Stimmen deshalb nur.
 function voiceLabel(voices, index) {
-  const voice = voices[index];
-  let name = voiceName(voice) || `Stimme ${index + 1}`;
-  let twins = voices.filter((other) => voiceName(other) === name);
-  // Gleicher Name trotz verschiedener Kennung: dann den letzten Teil der Kennung zeigen.
-  const tail = (voice.voiceURI || "").split(/[./]/).pop().trim();
-  if (twins.length > 1 && tail) {
-    const tails = twins.map((other) => (other.voiceURI || "").split(/[./]/).pop().trim().toLowerCase());
-    if (new Set(tails).size === tails.length) {
-      name = tail.charAt(0).toUpperCase() + tail.slice(1);
-      twins = [voice];
-    }
-  }
-  const suffix = twins.length > 1 ? ` ${twins.indexOf(voice) + 1}` : "";
-  return `${name}${suffix} (${voice.lang})`;
+  return `Stimme ${index + 1} (${voices[index].lang})`;
 }
 
 function italianVoice() {
@@ -951,20 +918,12 @@ function renderVoice() {
   label.textContent = "Stimme";
   const text = document.createElement("p");
   text.className = "hint";
-  text.textContent = "Die Stimme für die italienischen Sätze. Safari auf iPhone und iPad gibt nur die fest eingebauten Stimmen an Webseiten weiter. Stimmen, die du in den Einstellungen nachlädst (zum Beispiel Luca), erscheinen hier deshalb nicht mit Namen. Du hörst sie aber über „iOS-Stimme aus den Einstellungen“: Unter Bedienungshilfen, Gesprochene Inhalte, Stimmen, Italienisch die gewünschte Stimme auswählen.";
+  text.textContent = "Die Stimme für die italienischen Sätze. Safari auf iPhone und iPad gibt nur die fest eingebauten Stimmen an Webseiten weiter. Stimmen, die du in den Einstellungen nachlädst (zum Beispiel Luca), erscheinen hier deshalb nicht als eigene Stimme. Eine der Stimmen hier spielt aber oft die Stimme ab, die du unter Bedienungshilfen, Gesprochene Inhalte, Stimmen, Italienisch ausgewählt hast.";
   const select = document.createElement("select");
   select.setAttribute("aria-label", "Italienische Stimme");
   const status = document.createElement("p");
   status.className = "hint";
   status.setAttribute("aria-live", "polite");
-  // Zeigt die interne Kennung der gewählten Stimme. Hilft, wenn der Browser falsche Namen meldet.
-  const detail = document.createElement("p");
-  detail.className = "hint voice-detail";
-  const showDetail = () => {
-    const voices = supported ? italianVoices() : [];
-    const voice = voices[voiceKeys(voices).indexOf(select.value)];
-    detail.textContent = voice ? `Kennung: ${voice.voiceURI || "–"} · Name laut Browser: ${voice.name || "–"}` : "";
-  };
   const supported = "speechSynthesis" in window;
   const showCount = (count) => {
     status.textContent = count === 1 ? "1 italienische Stimme gefunden." : `${count} italienische Stimmen gefunden.`;
@@ -992,12 +951,10 @@ function renderVoice() {
     const savedIndex = keys.indexOf(saved);
     const activeIndex = savedIndex >= 0 ? savedIndex : voices.indexOf(active);
     if (activeIndex >= 0) select.selectedIndex = activeIndex;
-    showDetail();
     return voices.length;
   };
   select.addEventListener("change", () => {
     localStorage.setItem(voiceStorageKey, select.value);
-    showDetail();
     const voices = italianVoices();
     const index = voiceKeys(voices).indexOf(select.value);
     announce(`${index >= 0 ? voiceLabel(voices, index) : "Stimme"} gewählt.`);
@@ -1054,7 +1011,7 @@ function renderVoice() {
   const actions = document.createElement("div");
   actions.className = "backup-actions voice-actions";
   actions.append(test, refresh);
-  section.append(label, text, select, detail, actions, status);
+  section.append(label, text, select, actions, status);
   if (supported) {
     showCount(fill());
     refreshVoiceList = () => {

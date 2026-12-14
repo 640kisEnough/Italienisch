@@ -809,8 +809,6 @@ button.source-link {
 /* Abstand über margin statt gap: ältere Safari-Versionen kennen gap bei Flexbox nicht. */
 .backup-actions > button:not(:last-child) { margin-right: 28px; }
 
-.voice-detail { font-size: 0.8rem; word-break: break-all; }
-
 button.source-link:disabled { color: var(--muted); text-decoration: none; cursor: default; }
 
 .voice select { display: block; max-width: 100%; margin: 6px 0 2px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: white; font: inherit; }
