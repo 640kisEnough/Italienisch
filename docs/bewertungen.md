@@ -24,6 +24,8 @@ Einrichten auf der Übersicht über den Knopf „Einstellungen“ (oben links) u
 
 Der Token liegt nur im `localStorage` des Geräts (`italienisch-github-token`), nie im Code oder im Repository. Wer das entsperrte Gerät hat, kann ihn auslesen; er erlaubt aber nur Zugriff auf die eigenen Gists.
 
+Safari löscht den `localStorage` mitunter, zum Beispiel nach längerer Pause. Damit der Token dann nicht neu bei GitHub erzeugt werden muss, ist das Eingabefeld als Passwortfeld markiert (`autocomplete="current-password"`, mit festem Benutzernamen „Italienisch GitHub-Token“). Safari bietet an, den Token in „Passwörter“ zu sichern. Fehlt er später, setzt Safari ihn nach Face ID oder Touch ID wieder ein. Über den iCloud-Schlüsselbund steht er auch auf dem anderen Gerät bereit.
+
 Ablauf:
 
 - Beim Verbinden sucht die Seite ein vorhandenes Gist mit der Datei `italienisch-bewertungen.json`. Gibt es keins, legt sie ein privates an. So finden iPhone und iPad dieselbe Datei.

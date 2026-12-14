@@ -575,11 +575,17 @@ function renderGistSync() {
   const devices = document.createElement("p");
   devices.className = "hint";
   devices.textContent = "Auf iPhone und iPad jeweils einmal einen Token eintragen, gern denselben. Beide Geräte finden dieselbe Datei. Pro Lektion gilt dann die zuletzt vergebene Bewertung.";
+  const keychain = document.createElement("p");
+  keychain.className = "hint";
+  keychain.textContent = "Fragt Safari nach dem Verbinden, ob es das Passwort sichern soll, tippe auf „Passwort sichern“. Hat der Browser den Token später vergessen, tippe hier ins Feld und wähle „Italienisch GitHub-Token“. Face ID setzt ihn dann ein. Über iCloud steht er so auch auf dem anderen Gerät bereit.";
   const form = document.createElement("form");
   form.className = "grok-key";
   const field = document.createElement("input");
   field.type = "password";
-  field.autocomplete = "off";
+  // Als Passwort markiert, damit Safari den Token in „Passwörter“ sichern und nach dem Vergessen
+  // mit Face ID oder Touch ID wieder einsetzen kann. Der feste Benutzername gibt dem Eintrag einen Namen.
+  field.name = "password";
+  field.autocomplete = "current-password";
   field.spellcheck = false;
   field.setAttribute("autocapitalize", "off");
   field.placeholder = "github_pat_…";
@@ -587,8 +593,19 @@ function renderGistSync() {
   const connect = document.createElement("button");
   connect.type = "submit";
   connect.textContent = "Verbinden";
-  form.append(field, connect);
-  panel.append(intro, steps, devices, form);
+  const account = document.createElement("input");
+  account.type = "text";
+  account.name = "username";
+  account.autocomplete = "username";
+  account.value = "Italienisch GitHub-Token";
+  account.readOnly = true;
+  account.tabIndex = -1;
+  account.className = "gist-account";
+  account.setAttribute("aria-hidden", "true");
+  form.action = "#";
+  form.method = "post";
+  form.append(account, field, connect);
+  panel.append(intro, steps, devices, keychain, form);
 
   function paint() {
     const on = Boolean(gistToken());

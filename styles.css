@@ -1004,3 +1004,14 @@ button.source-link:disabled { color: var(--muted); text-decoration: none; cursor
 .gist-steps li { margin-bottom: 6px; }
 
 .gist-steps a { color: var(--green); font-weight: 750; }
+
+/* Unsichtbarer Benutzername, damit Safari den Token als Passwort „Italienisch GitHub-Token“ sichert. */
+.gist-account {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
