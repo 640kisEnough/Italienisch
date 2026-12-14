@@ -948,7 +948,7 @@ function renderVoice() {
   label.textContent = "Stimme";
   const text = document.createElement("p");
   text.className = "hint";
-  text.textContent = "Die Stimme für die italienischen Sätze. Auf dem iPad gibt es in den Einstellungen unter Bedienungshilfen, Gesprochene Inhalte, Stimmen, Italienisch oft bessere Stimmen zum Herunterladen. Danach erscheinen sie hier.";
+  text.textContent = "Die Stimme für die italienischen Sätze. Safari auf iPhone und iPad gibt nur die fest eingebauten Stimmen an Webseiten weiter. Stimmen, die du in den Einstellungen nachlädst (zum Beispiel Luca), erscheinen hier deshalb nicht.";
   const select = document.createElement("select");
   select.setAttribute("aria-label", "Italienische Stimme");
   const status = document.createElement("p");
@@ -1027,7 +1027,7 @@ function renderVoice() {
       }
       showCount(count);
       if (count === before) {
-        status.textContent += " Neu geladene Stimmen erscheinen in Safari oft erst, wenn du die Seite neu lädst.";
+        status.textContent += " Keine neuen Stimmen.";
       }
     };
     step();
