@@ -879,18 +879,19 @@ function voiceKeys(voices) {
   });
 }
 
-// Safari auf iPad und Mac meldet bei mehreren Stimmen oft denselben falschen Namen
-// (zum Beispiel zweimal „Alice“). Die Kennung voiceURI stimmt aber, etwa
-// „com.apple.voice.compact.it-IT.Luca“ oder „com.apple.ttsbundle.Luca-compact“.
-// Bei Apple-Stimmen kommt der Name deshalb aus der Kennung.
+// Safari meldet bei Apple-Stimmen nur den Namen, nicht die Stufe. Auf dem iPad stehen
+// so zweimal „Alice“ in der Liste: com.apple.voice.compact.it-IT.Alice und
+// com.apple.voice.super-compact.it-IT.Alice. Name und Stufe kommen deshalb aus der Kennung.
 function voiceName(voice) {
   const uri = voice.voiceURI || "";
   if (/^com\.apple\./i.test(uri)) {
     const last = uri.split(".").pop().replace(/[-_](super-compact|compact|enhanced|premium)$/i, "");
     if (/^[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ-]*$/.test(last)) {
       const name = last.charAt(0).toUpperCase() + last.slice(1);
-      if (/[.-](enhanced|premium)\b/i.test(uri)) return `${name}, erweitert`;
-      return name;
+      // Apple hat dieselbe Stimme in mehreren Stufen: super-compact, compact, enhanced, premium.
+      const quality = (uri.match(/[.-](super-compact|compact|enhanced|premium)\b/i) || [])[1] || "";
+      const tag = { "super-compact": "einfach", enhanced: "erweitert", premium: "Premium" }[quality.toLowerCase()];
+      return tag ? `${name}, ${tag}` : name;
     }
   }
   return (voice.name || "").trim();
