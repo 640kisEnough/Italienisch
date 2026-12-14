@@ -14,7 +14,7 @@ Jede Bewertung wird sofort im `localStorage` des Browsers gespeichert, unter dem
 
 GitHub Pages liefert nur statische Dateien aus. Die Seite schreibt deshalb direkt aus dem Browser über die GitHub-API in ein privates Gist im eigenen Konto. Die Datei heißt `italienisch-bewertungen.json`.
 
-Einrichten unten auf der Übersicht unter „Sicherung“ → „Automatisch sichern einrichten“. Die Seite zeigt dort die Anleitung:
+Einrichten auf der Übersicht über den Knopf „Einstellungen“ (oben links) unter „Sicherung“ → „Automatisch sichern einrichten“. Die Seite zeigt dort die Anleitung:
 
 1. https://github.com/settings/personal-access-tokens/new öffnen (Fine-grained Token).
 2. Name zum Beispiel „Italienisch“, ein spätes Ablaufdatum.
@@ -45,7 +45,7 @@ Gist-Format:
 
 ## Sicherung als Datei
 
-Unten auf der Übersicht gibt es im Bereich „Sicherung“ zusätzlich:
+Auf der Übersicht gibt es unter „Einstellungen“ im Bereich „Sicherung“ zusätzlich:
 
 - **Bewertungen sichern** lädt eine Datei `italienisch-bewertungen-JJJJ-MM-TT.json` herunter. Auf dem iPad speichert Chrome sie in seinen Downloads; sie ist in der App „Dateien“ zu finden.
 - **Sicherung einlesen** übernimmt die Bewertungen aus einer solchen Datei. Bei gleicher Lektion gewinnt die Datei; andere Lektionen bleiben erhalten.

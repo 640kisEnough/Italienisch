@@ -983,7 +983,60 @@ function renderHome() {
   } else {
     ready.slice().sort(byRating).forEach((item) => list.append(lessonCard(item)));
   }
-  page.replaceChildren(hero, sortBar, list, renderVoice(), renderBackup());
+  page.replaceChildren(hero, sortBar, list);
+}
+
+// Stimme und Sicherung liegen hinter dem Knopf „Einstellungen“ in einem eigenen Fenster.
+// Der Inhalt wird bei jedem Öffnen neu aufgebaut, damit Stimmenliste und Sicherungsstand aktuell sind.
+function mountSettingsButton() {
+  if (kapitelId) return;
+  const settings = document.createElement("dialog");
+  settings.id = "settingsDialog";
+  settings.setAttribute("aria-labelledby", "settingsTitle");
+  const head = document.createElement("div");
+  head.className = "pop-head";
+  const title = document.createElement("h2");
+  title.id = "settingsTitle";
+  title.tabIndex = -1;
+  title.textContent = "Einstellungen";
+  const close = document.createElement("button");
+  close.type = "button";
+  close.className = "close";
+  close.setAttribute("aria-label", "Schließen");
+  close.textContent = "×";
+  close.addEventListener("click", () => settings.close());
+  head.append(title, close);
+  const body = document.createElement("div");
+  body.className = "pop-body settings-body";
+  settings.append(head, body);
+  document.body.append(settings);
+
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "settings-open";
+  button.textContent = "Einstellungen";
+  button.setAttribute("aria-haspopup", "dialog");
+  button.addEventListener("click", () => {
+    body.replaceChildren(renderVoice(), renderBackup());
+    if (!settings.open) settings.showModal();
+    body.scrollTop = 0;
+    settings.scrollTop = 0;
+    title.focus();
+  });
+  document.body.append(button);
+
+  settings.addEventListener("click", (event) => {
+    if (event.target !== settings) return;
+    const rect = settings.getBoundingClientRect();
+    const inside = event.clientX >= rect.left && event.clientX <= rect.right
+      && event.clientY >= rect.top && event.clientY <= rect.bottom;
+    if (!inside) settings.close();
+  });
+  settings.addEventListener("close", () => {
+    // Inhalt leeren, damit Stimmenliste und Gist-Status nicht im Hintergrund weiterlaufen.
+    body.replaceChildren();
+    window.setTimeout(() => button.focus(), 0);
+  });
 }
 
 function mountBackButton() {
@@ -2487,6 +2540,7 @@ if (!kapitelId) {
 }
 if ("speechSynthesis" in window) speechSynthesis.getVoices();
 mountReloadButton();
+mountSettingsButton();
 mountBackButton();
 mountQuizButton();
 bindDialog();
