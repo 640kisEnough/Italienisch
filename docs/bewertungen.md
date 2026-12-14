@@ -34,6 +34,12 @@ Ablauf:
 - Ohne Netz merkt sich die Seite, dass noch etwas offen ist (`italienisch-gist-offen`), und holt es beim nächsten Öffnen nach.
 - „Automatische Sicherung beenden“ entfernt den Token vom Gerät. Das Gist bleibt bei GitHub.
 
+Einstellungen im Gist:
+
+- Dasselbe Gist sichert auch die Einstellungen: die gewählte Stimme (`italienisch-stimme`), die Sortierung der Übersicht (`italienisch-sortierung`) und mit wem „Mündlich“ üben soll (`italienisch-muendlich`, `chatgpt` oder `claude`).
+- Jede Einstellung hat einen eigenen Zeitstempel (`italienisch-einstellungen-zeit`). Beim Abgleich gewinnt pro Einstellung die jüngere Änderung. Hat keine Seite einen Zeitstempel, gilt das Gist.
+- Tokens und Schlüssel stehen nie im Gist.
+
 Gist-Format:
 
 ```json
@@ -41,7 +47,11 @@ Gist-Format:
   "aktualisiert": "2026-12-14T09:00:00.000Z",
   "name": "NLM",
   "bewertungen": { "al-bar": 7 },
-  "zeiten": { "al-bar": "2026-12-14T08:59:58.000Z" }
+  "zeiten": { "al-bar": "2026-12-14T08:59:58.000Z" },
+  "einstellungen": {
+    "werte": { "stimme": "…", "sortierung": "bewertung", "muendlich": "claude" },
+    "zeiten": { "muendlich": "2026-12-14T09:00:00.000Z" }
+  }
 }
 ```
 

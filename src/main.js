@@ -300,6 +300,86 @@ function storageSet(key, value) {
   }
 }
 
+// Einstellungen, die das Gist zwischen den Geräten abgleicht. Geheimnisse (Tokens, Schlüssel) gehören nie hierher.
+// Jede Einstellung hat einen eigenen Zeitstempel; beim Abgleich gewinnt pro Einstellung die jüngere Änderung.
+const settingsTimeKey = "italienisch-einstellungen-zeit";
+const syncedSettings = {
+  stimme: "italienisch-stimme",
+  sortierung: "italienisch-sortierung",
+  muendlich: "italienisch-muendlich",
+};
+
+function readLocalSettings() {
+  let times = {};
+  try {
+    times = JSON.parse(storageGet(settingsTimeKey) || "{}") || {};
+  } catch {
+    times = {};
+  }
+  const werte = {};
+  const zeiten = {};
+  Object.entries(syncedSettings).forEach(([name, key]) => {
+    const value = storageGet(key);
+    if (value) werte[name] = value;
+    if (typeof times[name] === "string" && Date.parse(times[name])) zeiten[name] = times[name];
+  });
+  return { werte, zeiten };
+}
+
+function cleanSettings(data) {
+  const werte = {};
+  const zeiten = {};
+  const source = data && typeof data === "object" ? data : {};
+  Object.keys(syncedSettings).forEach((name) => {
+    const value = source.werte && source.werte[name];
+    const time = source.zeiten && source.zeiten[name];
+    if (typeof value === "string" && value.length <= 500) werte[name] = value;
+    if (typeof time === "string" && Date.parse(time)) zeiten[name] = time;
+  });
+  return { werte, zeiten };
+}
+
+function saveSetting(name, value) {
+  storageSet(syncedSettings[name], value);
+  let times = {};
+  try {
+    times = JSON.parse(storageGet(settingsTimeKey) || "{}") || {};
+  } catch {
+    times = {};
+  }
+  times[name] = new Date().toISOString();
+  storageSet(settingsTimeKey, JSON.stringify(times));
+  scheduleGistSync();
+}
+
+// Pro Einstellung gewinnt die jüngere Änderung. Haben beide Seiten keinen Zeitstempel, gilt das Gist,
+// damit sich iPhone und iPad beim ersten Abgleich auf einen Stand einigen.
+function mergeSettings(local, remote) {
+  const werte = {};
+  const zeiten = {};
+  Object.keys(syncedSettings).forEach((name) => {
+    const hasLocal = name in local.werte || name in local.zeiten;
+    const hasRemote = name in remote.werte || name in remote.zeiten;
+    const localTime = Date.parse(local.zeiten[name] || "") || 0;
+    const remoteTime = Date.parse(remote.zeiten[name] || "") || 0;
+    const source = hasRemote && (!hasLocal || remoteTime >= localTime) ? remote : local;
+    if (name in source.werte) werte[name] = source.werte[name];
+    if (source.zeiten[name]) zeiten[name] = source.zeiten[name];
+  });
+  return { werte, zeiten };
+}
+
+function sameSettings(a, b) {
+  const key = (state) => JSON.stringify(Object.keys(syncedSettings)
+    .map((name) => [name, state.werte[name] || "", state.zeiten[name] || ""]));
+  return key(a) === key(b);
+}
+
+function writeLocalSettings(state) {
+  Object.entries(syncedSettings).forEach(([name, key]) => storageSet(key, state.werte[name] || ""));
+  storageSet(settingsTimeKey, JSON.stringify(state.zeiten));
+}
+
 function gistToken() {
   return storageGet(gistTokenKey).trim();
 }
@@ -353,23 +433,29 @@ async function gistRequest(path, options = {}) {
   return response.status === 204 ? null : response.json();
 }
 
-function gistPayload(ratings, times) {
+function gistPayload(ratings, times, settings = readLocalSettings()) {
   return JSON.stringify({
     aktualisiert: new Date().toISOString(),
     name: ratingState.name,
     bewertungen: ratings,
     zeiten: times,
+    einstellungen: settings,
   }, null, 2) + "\n";
 }
 
 function parseGistFile(gist) {
   const file = gist && gist.files && gist.files[gistFileName];
-  if (!file || typeof file.content !== "string") return { bewertungen: {}, zeiten: {} };
+  const empty = { bewertungen: {}, zeiten: {}, einstellungen: { werte: {}, zeiten: {} } };
+  if (!file || typeof file.content !== "string") return empty;
   try {
     const data = JSON.parse(file.content);
-    return { bewertungen: cleanRatingMap(data.bewertungen), zeiten: cleanTimeMap(data.zeiten) };
+    return {
+      bewertungen: cleanRatingMap(data.bewertungen),
+      zeiten: cleanTimeMap(data.zeiten),
+      einstellungen: cleanSettings(data.einstellungen),
+    };
   } catch {
-    return { bewertungen: {}, zeiten: {} };
+    return empty;
   }
 }
 
@@ -386,7 +472,7 @@ async function findOrCreateGist() {
     created = await gistRequest("/gists", {
       method: "POST",
       body: JSON.stringify({
-        description: "Italienisch: Bewertungen der Lektionen (automatische Sicherung)",
+        description: "Italienisch: Bewertungen und Einstellungen (automatische Sicherung)",
         public: false,
         files: { [gistFileName]: { content: gistPayload(readLocalRatings(), readLocalTimes()) } },
       }),
@@ -444,16 +530,21 @@ async function runGistSync() {
   const remote = parseGistFile(gist);
   const local = { bewertungen: readLocalRatings(), zeiten: readLocalTimes() };
   const merged = mergeRatingStates(local, remote);
-  if (!sameRatingState(merged, local)) {
+  const localSettings = readLocalSettings();
+  const mergedSettings = mergeSettings(localSettings, remote.einstellungen);
+  const ratingsChanged = !sameRatingState(merged, local);
+  const settingsChanged = !sameSettings(mergedSettings, localSettings);
+  if (ratingsChanged) {
     localStorage.setItem(ratingStorageKey, JSON.stringify(merged.bewertungen));
     localStorage.setItem(ratingTimeStorageKey, JSON.stringify(merged.zeiten));
     applyRatings(ratingState.name, merged.bewertungen);
-    refreshRatingView();
   }
-  if (!sameRatingState(merged, remote)) {
+  if (settingsChanged) writeLocalSettings(mergedSettings);
+  if (ratingsChanged || settingsChanged) refreshRatingView();
+  if (!sameRatingState(merged, remote) || !sameSettings(mergedSettings, remote.einstellungen)) {
     await gistRequest(`/gists/${gistId}`, {
       method: "PATCH",
-      body: JSON.stringify({ files: { [gistFileName]: { content: gistPayload(merged.bewertungen, merged.zeiten) } } }),
+      body: JSON.stringify({ files: { [gistFileName]: { content: gistPayload(merged.bewertungen, merged.zeiten, mergedSettings) } } }),
     });
   }
   storageSet(gistPendingKey, "");
@@ -551,7 +642,7 @@ function renderGistSync() {
   panel.id = "gistSetup";
   panel.hidden = true;
   const intro = document.createElement("p");
-  intro.textContent = "Die Seite schreibt deine Bewertungen nach jeder Änderung in eine private Datei (ein „Gist“) in deinem GitHub-Konto. Dafür braucht sie einmal einen Token, der nur Gists bearbeiten darf. Er bleibt auf diesem Gerät.";
+  intro.textContent = "Die Seite schreibt deine Bewertungen und Einstellungen (Stimme, Sortierung, Mündlich mit) nach jeder Änderung in eine private Datei (ein „Gist“) in deinem GitHub-Konto. Dafür braucht sie einmal einen Token, der nur Gists bearbeiten darf. Er bleibt auf diesem Gerät.";
   const steps = document.createElement("ol");
   steps.className = "gist-steps";
   const link = document.createElement("a");
@@ -884,11 +975,7 @@ function currentSort() {
 }
 
 function saveSort(mode) {
-  try {
-    localStorage.setItem(sortStorageKey, mode);
-  } catch {
-    announce("Die Sortierung konnte nicht gespeichert werden.");
-  }
+  saveSetting("sortierung", mode);
 }
 
 function lessonCard(item) {
@@ -1034,7 +1121,7 @@ function mountSettingsButton() {
   button.textContent = "Einstellungen";
   button.setAttribute("aria-haspopup", "dialog");
   button.addEventListener("click", () => {
-    body.replaceChildren(renderVoice(), renderBackup());
+    body.replaceChildren(renderVoice(), renderOralProvider(), renderBackup());
     if (!settings.open) settings.showModal();
     body.scrollTop = 0;
     settings.scrollTop = 0;
@@ -1448,7 +1535,7 @@ function renderVoice() {
     return voices.length;
   };
   select.addEventListener("change", () => {
-    localStorage.setItem(voiceStorageKey, select.value);
+    saveSetting("stimme", select.value);
     const voices = italianVoices();
     const index = voiceKeys(voices).indexOf(select.value);
     announce(`${index >= 0 ? voiceLabel(voices, index) : "Stimme"} gewählt.`);
@@ -1935,6 +2022,12 @@ function oralTask() {
 }
 
 function chatHint() {
+  const provider = oralProvider();
+  const base = chatHintBase();
+  return provider.temporary ? base : base.replace("einen temporären Chat", `einen neuen Chat bei ${provider.name}`);
+}
+
+function chatHintBase() {
   if (kapitel.struktur === "pronomen") {
     return "Mündlich öffnet einen temporären Chat zu diesen Pronomen. Dort die Nachricht selbst absenden.";
   }
@@ -1991,6 +2084,59 @@ function teacherLines() {
   ];
 }
 
+// Der Knopf „Mündlich“ öffnet wahlweise ChatGPT oder Claude. Die Wahl steht in den Einstellungen.
+const oralProviders = {
+  chatgpt: { name: "ChatGPT", temporary: true },
+  claude: { name: "Claude", temporary: false },
+};
+
+function oralProviderId() {
+  const value = storageGet(syncedSettings.muendlich);
+  return value in oralProviders ? value : "chatgpt";
+}
+
+function oralProvider() {
+  return oralProviders[oralProviderId()];
+}
+
+function claudeUrl() {
+  const prompt = [grokSystemPrompt(), oralTask()].join("\n\n");
+  const params = new URLSearchParams();
+  params.set("q", prompt);
+  return `https://claude.ai/new?${params.toString()}`;
+}
+
+function oralUrl() {
+  return oralProviderId() === "claude" ? claudeUrl() : chatGptUrl();
+}
+
+function renderOralProvider() {
+  const section = document.createElement("section");
+  section.className = "backup oral-provider";
+  section.setAttribute("aria-label", "Mündlich üben mit");
+  const label = document.createElement("div");
+  label.className = "section-label";
+  label.textContent = "Mündlich";
+  const text = document.createElement("p");
+  text.className = "hint";
+  text.textContent = "Der Knopf „Mündlich“ in den Lektionen öffnet einen Chat, der das Kapitel schon kennt. Dort das Gespräch selbst starten, zum Beispiel mit dem Sprachmodus der App. ChatGPT öffnet einen temporären Chat. Claude öffnet einen neuen Chat in deinem Claude-Konto.";
+  const select = document.createElement("select");
+  select.setAttribute("aria-label", "Mündlich üben mit");
+  Object.entries(oralProviders).forEach(([id, provider]) => {
+    const option = document.createElement("option");
+    option.value = id;
+    option.textContent = provider.name;
+    select.append(option);
+  });
+  select.value = oralProviderId();
+  select.addEventListener("change", () => {
+    saveSetting("muendlich", select.value);
+    announce(`Mündlich mit ${oralProvider().name}.`);
+  });
+  section.append(label, text, select);
+  return section;
+}
+
 function chatGptUrl() {
   const prompt = [grokSystemPrompt(), oralTask()].join("\n\n");
   const params = new URLSearchParams();
@@ -2011,15 +2157,15 @@ function grokSystemPrompt() {
 function renderChatHandoff() {
   const box = document.createElement("section");
   box.className = "grok-box";
-  box.setAttribute("aria-label", "Üben mit ChatGPT");
+  box.setAttribute("aria-label", `Üben mit ${oralProvider().name}`);
   const heading = document.createElement("h2");
-  heading.textContent = "Üben mit ChatGPT";
+  heading.textContent = `Üben mit ${oralProvider().name}`;
   const hint = document.createElement("p");
   hint.className = "hint";
   hint.textContent = chatHint();
   const voice = document.createElement("a");
   voice.className = "grok-account";
-  voice.href = chatGptUrl();
+  voice.href = oralUrl();
   voice.target = "_blank";
   voice.rel = "noopener";
   voice.textContent = "Mündlich";
@@ -2097,17 +2243,18 @@ function renderGrok() {
   heading.textContent = "Üben mit OpenAI";
   const hint = document.createElement("p");
   hint.className = "hint";
-  hint.textContent = "OpenAI kennt dieses Kapitel und korrigiert dich. Mündlich öffnet einen temporären Chat. Dort die Nachricht absenden.";
+  hint.textContent = `OpenAI kennt dieses Kapitel und korrigiert dich. ${chatHint().replace("selbst absenden", "absenden")}`;
   const openKey = document.createElement("button");
   openKey.type = "button";
   openKey.className = "grok-account";
   openKey.textContent = "Schlüssel";
   const voice = document.createElement("a");
   voice.className = "grok-account";
-  voice.href = chatGptUrl();
+  voice.href = oralUrl();
   voice.target = "_blank";
   voice.rel = "noopener";
   voice.textContent = "Mündlich";
+  voice.title = `Mündlich mit ${oralProvider().name}`;
   const toolRow = document.createElement("div");
   toolRow.className = "grok-actions";
   toolRow.append(openKey, voice);

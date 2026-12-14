@@ -14,6 +14,10 @@ Die Übersicht ist `index.html`. Ein Kapitel öffnet sich als `index.html?kapite
 
 Beim Üben bleiben die deutsche Übersetzung und die Aussprache sichtbar. Italienisch in Vokabeln und Grammatik bleibt sichtbar. Die Seite hat kein Konto. Bewertungen liegen im Browser und lassen sich automatisch in ein privates GitHub Gist sichern (siehe `docs/bewertungen.md`).
 
+## Mündlich üben
+
+Der Knopf „Mündlich“ in einer Lektion öffnet einen Chat, der das Kapitel schon kennt, wahlweise bei ChatGPT (temporärer Chat) oder bei Claude (`claude.ai/new?q=…`, neuer Chat im eigenen Konto). Die Wahl steht auf der Übersicht unter „Einstellungen“ → „Mündlich“ und wird mit der automatischen Sicherung zwischen den Geräten abgeglichen.
+
 ## Neue Lektion hinzufügen
 
 Der Text steht in `src/data/inhalt.json`. Die Form `dialog` steht in `index.html`, `src/main.js` und `styles.css`. Eine Änderung daran gilt für alle Kapitel mit `"struktur": "dialog"`. Die Übersicht listet jedes Kapitel mit `ready: true`.
