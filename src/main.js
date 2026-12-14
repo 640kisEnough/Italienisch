@@ -882,6 +882,19 @@ function italianVoice() {
     || null;
 }
 
+// Die Stimmenliste ist nur einmal auf der Seite. Diese Funktion zeichnet sie neu,
+// wenn der Browser neue Stimmen meldet (voiceschanged) oder die Seite wieder sichtbar wird.
+let refreshVoiceList = null;
+
+if ("speechSynthesis" in window) {
+  const onVoicesChanged = () => { if (refreshVoiceList) refreshVoiceList(); };
+  // Die Eigenschaft statt addEventListener, damit es auch in älterem Safari greift.
+  speechSynthesis.onvoiceschanged = onVoicesChanged;
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") onVoicesChanged();
+  });
+}
+
 function renderVoice() {
   const section = document.createElement("section");
   section.className = "backup voice";
@@ -894,45 +907,75 @@ function renderVoice() {
   text.textContent = "Die Stimme für die italienischen Sätze. Auf dem iPad gibt es in den Einstellungen unter Bedienungshilfen, Gesprochene Inhalte, Stimmen, Italienisch oft bessere Stimmen zum Herunterladen. Danach erscheinen sie hier.";
   const select = document.createElement("select");
   select.setAttribute("aria-label", "Italienische Stimme");
+  const status = document.createElement("p");
+  status.className = "hint";
+  status.setAttribute("aria-live", "polite");
+  const supported = "speechSynthesis" in window;
+  const showCount = (count) => {
+    status.textContent = count === 1 ? "1 italienische Stimme gefunden." : `${count} italienische Stimmen gefunden.`;
+  };
+  // Baut die Auswahl jedes Mal neu auf, statt Einträge anzuhängen.
   const fill = () => {
-    const current = localStorage.getItem(voiceStorageKey) || "";
-    const voices = italianVoices();
+    const voices = supported ? italianVoices() : [];
     const keys = voiceKeys(voices);
-    voices.forEach((voice, index) => {
+    const saved = localStorage.getItem(voiceStorageKey) || "";
+    const active = supported ? italianVoice() : null;
+    const options = voices.map((voice, index) => {
       const option = document.createElement("option");
       option.value = keys[index];
       option.textContent = `Stimme ${index + 1} (${voice.lang})`;
-      if (keys[index] === current) option.selected = true;
-      select.append(option);
+      return option;
     });
+    if (!options.length) {
+      const empty = document.createElement("option");
+      empty.value = "";
+      empty.textContent = "Keine italienische Stimme gefunden";
+      options.push(empty);
+    }
+    select.replaceChildren(...options);
+    select.disabled = !voices.length;
+    const savedIndex = keys.indexOf(saved);
+    const activeIndex = savedIndex >= 0 ? savedIndex : voices.indexOf(active);
+    if (activeIndex >= 0) select.selectedIndex = activeIndex;
+    return voices.length;
   };
-  fill();
-  if ("speechSynthesis" in window) speechSynthesis.addEventListener("voiceschanged", fill);
-  document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "visible") fill();
-  });
   select.addEventListener("change", () => {
     localStorage.setItem(voiceStorageKey, select.value);
-    const list = italianVoices();
-    const chosen = list[voiceKeys(list).indexOf(select.value)];
-    announce(`Stimme ${chosen ? italianVoices().indexOf(chosen) + 1 : ""} gewählt.`);
+    announce(`Stimme ${select.selectedIndex + 1} gewählt.`);
   });
   const refresh = document.createElement("button");
   refresh.type = "button";
   refresh.className = "source-link";
   refresh.textContent = "Liste aktualisieren";
-  const status = document.createElement("p");
-  status.className = "hint";
-  const showCount = () => {
-    const count = italianVoices().length;
-    status.textContent = count === 1 ? "1 italienische Stimme gefunden." : `${count} italienische Stimmen gefunden.`;
-  };
+  refresh.disabled = !supported;
+  // Safari liefert die Stimmen oft erst mit Verzögerung und ohne voiceschanged.
+  // Deshalb fragt der Knopf einige Male nach, bis die Liste sich nicht mehr ändert.
+  let polling = 0;
   refresh.addEventListener("click", () => {
-    speechSynthesis.getVoices();
-    fill();
-    showCount();
+    const run = ++polling;
+    const before = italianVoices().length;
+    status.textContent = "Suche Stimmen …";
+    let tries = 0;
+    let last = -1;
+    let stable = 0;
+    const step = () => {
+      if (run !== polling) return;
+      speechSynthesis.getVoices();
+      const count = fill();
+      stable = count === last ? stable + 1 : 0;
+      last = count;
+      tries += 1;
+      if (tries < 12 && (count === 0 || stable < 3)) {
+        setTimeout(step, 250);
+        return;
+      }
+      showCount(count);
+      if (count === before) {
+        status.textContent += " Neu geladene Stimmen erscheinen in Safari oft erst, wenn du die Seite neu lädst.";
+      }
+    };
+    step();
   });
-  showCount();
   const test = document.createElement("button");
   test.type = "button";
   test.className = "source-link";
@@ -950,9 +993,19 @@ function renderVoice() {
     speechSynthesis.speak(utterance);
   });
   const actions = document.createElement("div");
-  actions.className = "backup-actions";
+  actions.className = "backup-actions voice-actions";
   actions.append(test, refresh);
   section.append(label, text, select, actions, status);
+  if (supported) {
+    showCount(fill());
+    refreshVoiceList = () => {
+      if (!section.isConnected) return;
+      showCount(fill());
+    };
+  } else {
+    fill();
+    status.textContent = "Vorlesen wird von diesem Browser nicht unterstützt.";
+  }
   return section;
 }
 
